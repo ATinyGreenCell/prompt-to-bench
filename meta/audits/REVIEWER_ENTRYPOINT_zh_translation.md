@@ -61,3 +61,15 @@ This deliberately finite contradiction dictionary is a **targeted safety regress
 ### Author-credit evidence
 
 This is a substantive extension of the same 16-task localization contribution: 48 positive technical semantics anchors, explicit coordinate-value binding, 12 contradictory-phrase guards, validated backwards-compatible multilingual dispatch, and a fail-closed evaluation runner. The existing request for corresponding-author consideration under the next tagged living paper and the CRediT roles above remains unchanged. Upstream merge and paper author consent are still outstanding.
+
+## Paired model diagnostic and Claude baseline (2026-12-01)
+
+The earlier statement that no Chinese-language model evaluation had been run is superseded by the completed paired pilot in [zh-standard-qwen25-coder-7b-20261121.md](../../bench/reports/zh-standard-qwen25-coder-7b-20261121.md).
+
+- **Matched Qwen2.5-Coder 7B pilot:** 16 tasks per language, same model digest, system prompt, task IDs, seeds, temperature, context, generation cap, and up to two repair rounds. English: 0/16 full passes, 0/16 valid first-pass renders, mean best score 0.0000. Chinese: 0/16 full passes, 1/16 rendered candidates, mean best score 0.0170.
+- The only Chinese render passed 3/11 checks (0.2727), with incorrect bounding box/body count and all ten required slots missing. Fifteen tasks in each language condition returned parser errors.
+- **Interpretation:** the +0.0170 descriptive score difference is not evidence of a language effect. There was one sample per task, both conditions were at the floor, and no run-to-run uncertainty estimate is available. This pilot diagnoses this model/runtime combination; it does not validate translation quality or establish Chinese-versus-English parity.
+- **Claude baseline in the living paper:** the upstream [README](https://github.com/ATinyGreenCell/prompt-to-bench#what-this-means-for-your-lab) reports Claude Sonnet 5.5 passing 16/16 original tasks and 16/16 new tasks on English prompts on the first try; Claude Haiku 4.5 passed 14/16 within three attempts. These are different models and the cited runs are not a matched Chinese-prompt experiment.
+- **No direct Claude bilingual run is claimed.** A fair Claude comparison would require the same Claude model, task IDs, language pair, system prompt, seeds, repair budget, and OpenSCAD version on both English and Chinese prompts. No such paid/API run is included here.
+
+The current evidence therefore supports a validated 16-task Chinese prompt package, semantic regression guards, and a completed low-capacity paired diagnostic—not a claim that Chinese prompts improve performance or that Qwen matches Claude.
