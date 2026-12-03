@@ -3,7 +3,7 @@ Floating-point geometric check, not an interval-arithmetic certificate.
 """
 import numpy as np
 from shapely.geometry import MultiPoint, Polygon
-from clearance_sweep import sweep_candidate_pairs as candidate_pairs
+from clearance_sweep import adaptive_candidate_pairs as candidate_pairs
 
 
 def clip(poly, z, above):

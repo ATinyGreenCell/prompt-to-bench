@@ -5,7 +5,7 @@ import time
 import unittest
 import numpy as np
 from clearance_axis import candidate_pairs
-from clearance_sweep import sweep_candidate_pairs
+from clearance_sweep import sweep_candidate_pairs, adaptive_candidate_pairs
 
 
 def brute(a, c, b, d):
@@ -20,6 +20,9 @@ class SweepTests(unittest.TestCase):
         self.assertEqual(set(got), expected)
         self.assertEqual(len(got), len(expected))
         self.assertEqual(set(candidate_pairs(a, c, b, d)), expected)
+        adaptive = list(adaptive_candidate_pairs(a, c, b, d))
+        self.assertEqual(set(adaptive), expected)
+        self.assertEqual(len(adaptive), len(expected))
         if stats['axis'] is not None:
             j = stats['axis']
             counts = [int(((c[:, None, k] >= b[:, k]) & (d[:, k] >= a[:, None, k])).sum()) for k in range(3)]
@@ -50,6 +53,15 @@ class SweepTests(unittest.TestCase):
         for bad in (np.full((1, 3), np.nan), np.full((1, 3), np.inf), b - 1):
             with self.assertRaises(ValueError):
                 list(sweep_candidate_pairs(b, bad, b, b))
+
+    def test_dispatch(self):
+        a = np.zeros((100, 3)); c = a + 1; stats = {}
+        self.assertEqual(len(list(adaptive_candidate_pairs(a, c, a, c, stats))), 10000)
+        self.assertEqual(stats['strategy'], 'prefix')
+        x = np.arange(100.) * 4
+        a = np.column_stack((x, x, x)); c = a + 1; stats = {}
+        self.assertEqual(len(list(adaptive_candidate_pairs(a, c, a, c, stats))), 100)
+        self.assertEqual(stats['strategy'], 'sweep')
 
     def test_axis_permutation_and_swap(self):
         rng = np.random.default_rng(18)

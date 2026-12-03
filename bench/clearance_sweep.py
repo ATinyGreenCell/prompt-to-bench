@@ -7,7 +7,7 @@ of the subsequent triangle narrow phase.
 import numpy as np
 
 
-def sweep_candidate_pairs(alo, ahi, blo, bhi, stats=None):
+def sweep_candidate_pairs(alo, ahi, blo, bhi, stats=None, *, sparse_only=False):
     """Yield each overlapping (a,b) pair once; order is unspecified.
 
     Choose the axis with the fewest *actual* interval overlaps, then sweep
@@ -36,6 +36,16 @@ def sweep_candidate_pairs(alo, ahi, blo, bhi, stats=None):
         stats.update(axis=axis, interval_candidates=counts[axis], root_rejected=False)
     if counts[axis] == 0:
         return
+    # Empirical conservative dispatch: avoid Python active-set overhead
+    # for non-sparse inputs. Both backends return the same candidate set.
+    if sparse_only and counts[axis] > 4 * (len(alo) + len(blo)):
+        from clearance_axis import candidate_pairs
+        if stats is not None:
+            stats['strategy'] = 'prefix'
+        yield from candidate_pairs(alo, ahi, blo, bhi, stats)
+        return
+    if stats is not None:
+        stats['strategy'] = 'sweep'
     # Index into a single array: A starts, B starts, A ends, B ends.
     # Stable sorting ensures all starts precede all ends at equal coordinates.
     n, m = len(alo), len(blo)
@@ -64,3 +74,8 @@ def sweep_candidate_pairs(alo, ahi, blo, bhi, stats=None):
             for j in ids[mask]:
                 yield (int(j), i) if side else (i, int(j))
         active[side].add(i)
+
+
+def adaptive_candidate_pairs(alo, ahi, blo, bhi, stats=None):
+    """Use sweep only for sparse projections; preserve the old dense backend."""
+    yield from sweep_candidate_pairs(alo, ahi, blo, bhi, stats, sparse_only=True)
