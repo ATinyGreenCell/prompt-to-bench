@@ -62,13 +62,19 @@ def _components_intersect(mesh):
         tri = np.asarray(part.triangles, dtype=float)
         triangles.append(tri)
         bounds.append((tri.min(axis=1) - tol, tri.max(axis=1) + tol))
-    for i in range(len(parts)):
+    # The union of inflated triangle bounds is the component's conservative
+    # AABB. A component pair can contain an overlapping triangle pair only
+    # if these enclosing AABBs overlap. Self-join and retain i < j.
+    clo = np.asarray([lo.min(axis=0) for lo, _ in bounds])
+    chi = np.asarray([hi.max(axis=0) for _, hi in bounds])
+    for i, j in candidate_pairs(clo, chi, clo, chi):
+        if i >= j:
+            continue
         ta, (alo, ahi) = triangles[i], bounds[i]
-        for j in range(i + 1, len(parts)):
-            tb, (blo, bhi) = triangles[j], bounds[j]
-            for k, q in candidate_pairs(alo, ahi, blo, bhi):
-                if _triangles_overlap(ta[k], tb[q], tol):
-                    return True
+        tb, (blo, bhi) = triangles[j], bounds[j]
+        for k, q in candidate_pairs(alo, ahi, blo, bhi):
+            if _triangles_overlap(ta[k], tb[q], tol):
+                return True
     return False
 
 def clearance(mesh, footprint, z0, z1):
@@ -86,10 +92,10 @@ def clearance(mesh, footprint, z0, z1):
         raise ValueError('need a nonempty convex prism')
     if not mesh.is_watertight or not mesh.is_winding_consistent:
         return False,'invalid closed oriented mesh'
-    if _components_intersect(mesh):
-        return False,'intersecting disconnected surface components'
     tri=np.asarray(mesh.triangles,float)
     if not len(tri) or not np.isfinite(tri).all():return False,'invalid triangles'
+    if _components_intersect(mesh):
+        return False,'intersecting disconnected surface components'
     lo=tri.min(axis=1);hi=tri.max(axis=1);x0,y0,x1,y1=footprint.bounds
     keep=(hi[:,2]>=z0)&(lo[:,2]<=z1)&(hi[:,0]>=x0)&(lo[:,0]<=x1)&(hi[:,1]>=y0)&(lo[:,1]<=y1)
     for t in tri[keep]:
