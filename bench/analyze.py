@@ -498,7 +498,10 @@ def table_failures(rows):
     return "\n".join(out)
 
 
-RUNS_ON = {"tiiny": "Tiiny NPU box", None: "laptop CPU"}
+RUNS_ON = {"tiiny": "Tiiny NPU box", "vllm": "rented GPU (vLLM)", None: "laptop CPU"}
+# Table 16 sets the GPU-served model beside these box rows (from Table 12): the box's best model and an
+# earlier Qwen of the same size class (35B, 3B active)
+GPU_COMPARE = ("tiiny/google/gemma-4-26B-A4B-it", "tiiny/Qwen/Qwen3.6-35B-A3B")
 
 
 def params_text(m):
@@ -825,6 +828,9 @@ def main():
                     help="run folders with several samples per task (Tiiny NPU box), reported per sample")
     ap.add_argument("--think-runs", nargs="+", default=["think-tiiny"],
                     help="thinking-on ablation folders, reported next to the same models' --box-runs")
+    ap.add_argument("--gpu-runs", nargs="+", default=[f"gpu-qwen4-fp8-s{k}" for k in range(4)],
+                    help="open models served on a rented GPU (vLLM), several samples per task, reported like "
+                         "--box-runs in Table 16 (section 6.8); the default is Qwen4 35B-A3B's four task shards")
     args = ap.parse_args()
     tasks = yaml.safe_load(open(os.path.join(HERE, "tasks.yaml"), encoding="utf-8"))
     models_meta = {m["id"]: m for m in yaml.safe_load(open(os.path.join(HERE, "models.yaml"), encoding="utf-8"))}
@@ -833,7 +839,7 @@ def main():
         if run not in runs:
             ap.error(f"--runs: no results for {run!r} (expected bench/results/{run}/results.jsonl; folders "
                      "named smoke*, calib* or _* are ignored)")
-    for opt in ("lang_runs", "box_runs", "think_runs"):
+    for opt in ("lang_runs", "box_runs", "think_runs", "gpu_runs"):
         given = getattr(args, opt)
         if given != ap.get_default(opt):
             for run in (r for r in given if r not in runs):
@@ -881,6 +887,9 @@ def main():
     box_recs, think_recs = box_records(args.box_runs), box_records(args.think_runs)
     box_rows = summarise_box(box_recs, models_meta, tasks)
     think_rows = summarise_box(think_recs, models_meta, tasks)
+    gpu_recs = box_records(args.gpu_runs)
+    gpu_rows = summarise_box(gpu_recs, models_meta, tasks)
+    gpu_table_rows = gpu_rows + [r for r in box_rows if r["model"] in GPU_COMPARE]
     if box_rows:
         write_box_csv(os.path.join(HERE, "results", "summary_tiiny.csv"), box_rows, box_recs)
         for mode, th in THEMES.items():
@@ -890,6 +899,8 @@ def main():
                       "Tasks passed vs model size, laptop and NPU box", len(tasks))
     if think_rows:
         write_box_csv(os.path.join(HERE, "results", "summary_tiiny_think.csv"), think_rows, think_recs)
+    if gpu_rows:
+        write_box_csv(os.path.join(HERE, "results", "summary_gpu.csv"), gpu_rows, gpu_recs)
 
     print(table_main(rows))
     print()
@@ -898,6 +909,9 @@ def main():
         print()
     if think_rows:
         print(table_think(think_rows, box_rows, len(tasks)))
+        print()
+    if gpu_rows:
+        print(table_box(gpu_table_rows, len(tasks)))
         print()
     print(table_categories(main_recs, rows))
     print()
@@ -912,7 +926,7 @@ def main():
         readme = os.path.join(ROOT, "README.md")
         if os.path.exists(readme):
             text = open(readme, encoding="utf-8").read()
-            present = {r["model"] for r in main_recs + lang_recs + box_recs + think_recs}
+            present = {r["model"] for r in main_recs + lang_recs + box_recs + think_recs + gpu_recs}
             text = replace_block(text, "table-models", table_models(models_meta, present))
             text = replace_block(text, "table-prints", table_prints())
             text = replace_block(text, "table-main", table_main(rows))
@@ -929,6 +943,8 @@ def main():
                 text = replace_block(text, "fig-scale", picture("fig_scale", "Scatter of tasks passed against total parameters for laptop and NPU-box models, with hosted models and the viability bar as reference lines"))
             if think_rows:
                 text = replace_block(text, "table-tiiny-think", table_think(think_rows, box_rows, len(tasks)))
+            if gpu_rows:
+                text = replace_block(text, "table-gpu", table_box(gpu_table_rows, len(tasks)))
             tmp = readme + ".tmp"  # write-then-rename: an error can never leave a truncated paper
             with open(tmp, "w", encoding="utf-8") as fh:
                 fh.write(text)

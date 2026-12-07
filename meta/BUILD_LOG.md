@@ -28270,3 +28270,405 @@ Re-exporting the build log one last time, then committing on the release branch:
 
 </details>
 
+Committed as `911ad9a` on the release branch. Now the release itself: fast-forward `main`, tag, and push. First confirming the remote hasn't moved:
+
+<details><summary>2 tool call(s)</summary>
+
+- `Bash` Fetch, then fast-forward main to the release commit — `git fetch -q origin && git rev-parse origin/main && git merge-base --is-ancestor origin/main v0.4 && echo "origin/main is an ancestor of v0. …`
+- `Bash` Tag v0.4.0 and push main with the tag — `git tag -a v0.4.0 -m "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" main && git show --no-patch --format='%H %s …`
+
+</details>
+
+The push was blocked by the permission system as creating a public surface. That's the user's call, so I won't try another route. Checking what state that leaves locally:
+
+<details><summary>1 tool call(s)</summary>
+
+- `Bash` Check the local tag, branches and tree — `git tag -l "v0.4*"; git log --oneline -1 main; git log --oneline -1 origin/main; git status --short | head -5`
+
+</details>
+
+Nothing was tagged or pushed. The release commit `911ad9a` is on `v0.4`, and `main` has been fast-forwarded to it locally only. Saving the state to memory before reporting:
+
+<details><summary>4 tool call(s)</summary>
+
+- `Read` ~/.claude/projects/-home-seb-printpaper/memory/printpaper-project.md
+- `Read` ~/.claude/projects/-home-seb-printpaper/memory/printpaper-project.md
+- `Edit` ~/.claude/projects/-home-seb-printpaper/memory/printpaper-project.md
+- `Edit` ~/.claude/projects/-home-seb-printpaper/memory/MEMORY.md
+
+</details>
+
+The v0.4.0 release is committed locally, but I couldn't publish it: the permission system blocked the push to GitHub, so that step is yours.
+
+**The cut-off check, redone.** The last session's final check of the audit fixes was cut off when that session closed, and it left no findings. I re-ran it as three separate checks: the numbers, the text and links, and the other documents and code. I confirmed each finding against the records before fixing it.
+- Every number the earlier fixes added reproduced from the records.
+- **Two older numbers in §6.4 were wrong.** The box's v5 won its gel-comb pass on the third attempt, not the second. v10's mean score is 0.51, not 0.52.
+- **One claim was too strong.** "HO-16 was written by an AI session that saw no model results" now says it was written before any model was run on the tasks. That session was told not to open the results, but it read a few lines of the paper, and later ran the Opus check itself.
+- **Qualifiers and wording.** The first abstract rewrite had dropped "within three attempts" for Gemma. It's restored, with the first-try counts, so the abstract is now 528 words rather than 470. About 40 smaller wording, caption and term fixes went in too.
+- **Figure 7** still had three leader lines crossing other labels. Each label now connects at its near end and nothing crosses, in both themes.
+- **Code.** Two analysis scripts still printed a believable wrong number when a run was missing; they now stop with an error. One option in the held-out analysis script crashed; it's fixed. Outputs on the real data are unchanged.
+
+All four test suites pass, and regenerating the tables leaves the README unchanged. The full record is in `meta/audits/2026-10-22_v0.4.0.md`.
+
+**To publish:** run this in the prompt (the `!` runs it in this session):
+```
+! cd ~/printpaper && git tag -a v0.4.0 -m "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" main && git push --atomic origin main refs/tags/v0.4.0
+```
+Then create the GitHub release:
+```
+! cd ~/printpaper && gh release create v0.4.0 --verify-tag --title "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" --notes-file [scratch]
+```
+Publish before 8 pm Eastern (midnight UTC) if you want Zenodo to date it 22 October. After that, I'll look up the new DOI and add it to "How to cite" in a small follow-up commit, which will also need pushing.
+
+### 🧑 23:51 UTC
+
+> This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+> 
+> <tools-used-before-summary>Agent, Bash, Edit, Read, ReadNotifications, Write</tools-used-before-summary>
+> Summary:
+> 1. Primary Request and Intent:
+>    - This session began with Seb running `/effort max`, then typing only "continue". The task being continued comes from the previous session (1c90c996), where Seb asked: "lets audit the whole paper, trim the abstract, and check prose in general for clear informative writing style for the biologist unfamiliar with both Ai and CAD. Then edgecase, harden, and release." (Quoted in the audit record's Context.)
+>    - The previous session had done four audits and their fixes, set CITATION.cff to 0.4.0 and the README version line to v0.4.0 (22 October 2026), and drafted the audit record and release notes. It then started a fifth verification agent, which was cut off when Seb typed /exit, so its report never arrived. That session's last message said: "When it reports back I'll apply its fixes, then commit and release v0.4.0 with a new DOI."
+>    - Intent for this session: finish the final verification, apply the fixes, commit, and release v0.4.0. Releasing means fast-forwarding main, tagging, pushing, creating the GitHub release, getting the Zenodo DOI and adding it to "How to cite".
+> 
+> 2. Key Technical Concepts:
+>    - The repository is ~/printpaper (public GitHub ATinyGreenCell/prompt-to-bench). README.md is the paper; it uses British English and spaced hyphens " - " as dashes.
+>    - `bench/analyze.py` regenerates the AUTO blocks in README.md, the figures and the CSVs. The defaults are the paper's run set: `.venv/bin/python -I bench/analyze.py`.
+>    - Record loading rule: the newest record per (model, task, sample, lang, feedback); records flagged `needs_rerun` are left out.
+>    - HO-16 is the held-out task set (bench/heldout/), frozen by FROZEN.sha256 (141 files) and HARNESS.sha256 (35). R4 is the pre-registered test on it.
+>    - Release recipe: ff-merge main ← v0.4, `git tag -a v0.4.0`, push main and the tag, `gh release create --verify-tag`. The GitHub-Zenodo integration then creates a version DOI. Query it with `https://zenodo.org/api/records?q=conceptrecid:23198097&all_versions=true&sort=mostrecent&size=5`. Add the DOI to the README's "How to cite" in a follow-up commit, as 95fd54d did.
+>    - Existing DOIs:
+>      - v0.1.0: 23198098
+>      - v0.2.0: 23212435
+>      - v0.3.0: 23487513
+>      - v0.3.1: 23507821
+>      - concept DOI: 10.5281/zenodo.23198097
+>    - Build log: a Stop hook in `~/printpaper/.claude/settings.local.json` runs `meta/build_log.py` after every turn. The exporter dedupes human prompts across sessions, so "continue" is not shown.
+>    - Figure 7 label placement (matplotlib annotate): leaders now attach to the label's near end (relpos), and labels move in half-line (5.5 pt) shifts. A leader may not pass through a label or another marker (4 pt) or cross another leader, and no label may sit on a leader. Labels keep a 1.5 pt gap. A strict pass runs first, then a lenient pass without the leader rules, then a fallback beside the marker.
+>    - Three verification agents ran: A (numbers), B (text, links, terms), C (docs and code). I verified each finding against the records before applying it.
+> 
+> 3. Files and Code Sections:
+>    - **README.md**: 43 scripted replacements plus one blank line (`$S/readme_fixes.py`), then one Edit to the near-miss sentence.
+>      - Abstract:
+>        - Gemma now "passed 7-12 of the 16 tasks within three attempts in each of three repeat runs, about half (about 3 on the first try)".
+>        - The fine-tuning/prompts/fixes sentence is split. Only the seven fixes are "tested under a protocol written in advance". New sentence: "The fine-tuned models largely ignored error feedback; trained on their own failed attempts, they used it again but still rarely fixed a part."
+>        - New tasks: "written by a separate AI session before any model was run on them".
+>        - "a prompt that had more than doubled Gemma's first-try passes on the original tasks did not help on the new ones".
+>        - "All 37 near-misses (failed parts that missed only one check, or met at least 80% of them) departed from the request, 30 in a way that would stop the part working".
+>        - Abstract is now 528 words (HEAD 873).
+>      - Lab box:
+>        - blank line added before the list;
+>        - Sonnet: "(and all 16 new ones)"; Haiku: "(10 of the new ones)";
+>        - "coordinate frame (for example, "the base lies on the bed at z = 0")";
+>        - Gemma: "within three attempts (about a fifth on the first try)".
+>      - Glossary (now 45 entries):
+>        - note added to the Token entry about token Jaccard;
+>        - harness entry: "in §6.4, the harnesses h0-h4 are packages of a prompt and its feedback";
+>        - new entries: Coordinate frame, Near-miss (links #67-new-tasks), Token Jaccard.
+>      - §1: HO-16 "by a separate AI session before any model was run on them".
+>      - §5 margins: "Checks of sizes and positions allow a fixed margin of 0.15-0.9 mm (...), and checks of areas and volumes 4-35%."
+>      - Blank line added before the list after the 14 October audit paragraph.
+>      - "1e-5 mm" → "0.00001 mm".
+>      - Ceiling link adds `bench/heldout/harness/bench/results/ceiling-opus/`.
+>      - §5.6:
+>        - "list of nineteen";
+>        - "calling no model and told not to open the benchmark's results";
+>        - "run as the ceiling after the freeze (by the same agent), passed all 16 on the first attempt, so no task needed changing";
+>        - "at most 37% by token Jaccard (the share of the distinct words and numbers in either text that both contain, as in §6.4), though up to about half (51%) of a new request's distinct words and numbers appear in its closest original one".
+>      - Glance caption: "Selected results in each setting (the standard prompt unless stated), from Tables 3, 7, 12, 13 and 15 and §6.4."
+>      - §6.4:
+>        - "(Tables 3 and 7)"; "the best prompt raised";
+>        - "a token Jaccard of at most 36% against every benchmark prompt";
+>        - Table 8 caption "(token Jaccard 56-86%) ... (at most 41%)";
+>        - "On both repair measures, the two runs...";
+>        - v11 repairs "(v11: the gel comb twice and the 1.5 mL rack; v11, seed 1: the gel comb, the sowing template and the slide rack)";
+>        - "leave out four of the first seven";
+>        - h2 "have a token Jaccard of at most 17% with every task";
+>        - removed the duplicate bold lead under "#### Choosing among samples without the answer key";
+>        - 502 sentence: "(HTTP 502): after the box had been switched off and on, its model service did not answer until the vendor's app was logged in again.";
+>        - "(the gel comb, on its third attempt)";
+>        - "(0.51 / 0.39".
+>      - §6.5: blank line added before the In brief list.
+>      - Table 13 caption: "(decided before the third standard samples ran, except Gemma 4 26B's)".
+>      - §6.6: "...were specified before any of them ran on the 16 tasks. The other two were specified after four of those five results (the grammar test was still running) and before they ran: the syntax fixer run live in the loop on Qwen3.8 27B, the model it had helped most offline, and fresh samples." Also "... valid code is accepted, and the funnel's once to try the request check's measurements".
+>      - §6.7:
+>        - blank lines added before the three lists;
+>        - "with a separate baseline for each of the six pooled runs (Haiku and the five box runs)".
+>      - §9: "by a separate agent that was told not to open the benchmark's results and ran no model while writing them".
+>      - §10:
+>        - "before any model was run on them";
+>        - "often spatial errors";
+>        - "On the box, the full prompt more than doubled".
+>        - Conclusion is 638 words in 5 paragraphs.
+>    - **bench/results/main-tiiny/README.md**:
+>      - "707\n  records here (704 conversations; three superseded records stay beside their redos, flagged `needs_rerun`) and 224\n  conversations in [`think-tiiny`]";
+>      - "15:38 to 04:18";
+>      - "707 + 224 records".
+>    - **bench/printcheck/README.md**: "# copies the sources to scad/ and writes estimates.csv here; STL and G-code go to build/printcheck/".
+>    - **bench/smallmodels/grammar/README.md**:
+>      - table row: "The `--grammar FILE` option for `bench/ollama_openai_shim.py`, as proposed; it was applied before the grammar test, and `PROTOCOL.md` records the shim's hash for that test";
+>      - heading: "## The shim change (`shim_grammar.patch`, since applied)".
+>    - **finetune/README.md**: "stays the test, never trained on" and "val from seeds kept out of training, never the 16 tasks".
+>    - **bench/models.yaml**: comment "# Figure 7, whose x axis gives the size".
+>    - **bench/finetune_table.py**: HELD_OUT → OUT_OF_FAMILY, and the column header "pass@8 out-of-family (8)".
+>    - **bench/smallmodels/heldout_unblind.py**:
+>      - `import sys` added;
+>      - load() counts damaged lines (`bad += bool(line.strip())`) and warns on stderr;
+>      - section 5 change:
+>        ```python
+>        pooled = [label for label, *_, g in MODELS if g == "pooled" and data["original"][label] and data["held-out"][label]]
+>        left = [...]; if left: print(f"- Left out, without records on both sets: {', '.join(left)}")
+>        if not pooled: print("- No pooled model has records on both sets; no model fitted."); return
+>        ...
+>        uncounted = sorted({f"{s}: {t}" for s, _, t, _ in convs if t not in n_items[s]})
+>        if uncounted: raise SystemExit("no checker-item count for " + ", ".join(uncounted))
+>        ```
+>    - **bench/smallmodels/round2_summary.py**:
+>      - load() raises SystemExit on a missing path ("{run}: no {path}") and on no records ("{run}: no records");
+>      - counts damaged lines;
+>      - the "no results yet" branch was removed.
+>    - **bench/smallmodels/summarize_test.py**:
+>      - load() counts damaged lines;
+>      - `if not base: sys.exit(f"no `main` records for {base_model}")`;
+>      - the comparison line is now unconditional.
+>    - **meta/redact_results.py**: `raise ValueError(f"two keys both redact to {nk!r}")`. The message no longer names the unredacted key.
+>    - **bench/rescore.py**: docstring rewrapped.
+>    - **bench/analyze.py**:
+>      - fig_scale's placement block was replaced with the v8 version (scratch: fig7/fig_scale_v8.py);
+>      - variables: `labels` list, `half, dot, gap`;
+>      - shifts = `[s for d in range(1, 13) for s in (-5.5 * d, 5.5 * d)]`;
+>      - helpers `through()`, `cross()`, `end()`, `free()`;
+>      - a candidates dict of measured bboxes and a two-pass `next(...)` choice;
+>      - `put()` arrowprops include `"relpos": (1, 0.5) if lft else (0, 0.5)`.
+>      - Output is byte-identical to the scratch v6/v8 renders. Only fig_scale_{light,dark}.png changed; README is unchanged after regeneration.
+>    - **meta/audits/2026-10-22_v0.4.0.md** (new):
+>      - Context rewritten: fifth agent cut off; three final-check agents.
+>      - Counts corrected: abstract 873→528 words, glossary 45 entries (~80 terms, "language model" to "±"), conclusion 638 words.
+>      - Figure 7 entry updated.
+>      - References note: "the same author and year: ITU 2025a/b and Prusa Research...; and Yang et al. 2026a/b, whose first authors share a surname".
+>      - Links: check B's counts (186 in-page, 96 relative).
+>      - Regeneration note added.
+>      - HO-16 bullet now points to the final checks.
+>      - New section "## Final checks (22 October)" covering numbers, claims, text, other documents and code.
+>      - "Left as is" adds: PROTOCOL.md keeps the old names; "v9 seed 1" in Tables 10-11; the build_log repeated-prompt limitation.
+>      - Tests section updated with the final runs.
+>    - **meta/BUILD_LOG.md**: regenerated (this session appended; scan clean).
+>    - **CITATION.cff**: version 0.4.0, date-released 2026-10-22 (done in the previous session).
+>    - Commit **911ad9a** on branch v0.4: "Paper v0.4.0: release audit, plain-language revision and final checks". 49 files; the 12 .lock deletions are included. The message is in `$S/commit_msg.txt` and ends with:
+>      ```
+>      Co-Authored-By: Claude Opus 5.5 <[email]>
+>      Claude-Session: https://claude.ai/code/session_01LW765Wco7GeMrsTk6yf53V
+>      ```
+>    - Release notes are in `[scratch]`.
+>    - Memory updated:
+>      - printpaper-project.md: the v0.4.0 state, the blocked push, and the build-log hook.
+>      - MEMORY.md line: "v0.4.0 release commit 911ad9a ready (10-22), push/tag blocked by permission - awaiting Seb".
+> 
+> 4. Errors and fixes:
+>    - **Cut-off fifth verifier (previous session).** Its thinking was redacted, so no findings could be recovered. Fix: three new checks (A, B, C) with split scopes.
+>    - **Figure 7 iterations:**
+>      - v1: strict marker margins caused fallbacks and overprinting.
+>      - v2: relaxed margins, but leaders still crossed.
+>      - v3: leaders attached to the label's near end, which worked.
+>      - v4: padding applied against everything caused fallbacks.
+>      - v5: gap only between labels, but Qwen3 30B fell back because the 11 pt steps wasted space (diagnosed with a debug log).
+>      - v6: 5.5 pt steps gave a clean result.
+>      - v7/v8: tidied code with identical output.
+>      - Edge-case "crowded" test (12 long labels) overprints, as the original code did, because the labels don't fit.
+>    - **Build-log mystery.** The log already held part of this session before my re-export. Cause: the Stop hook in .claude/settings.local.json.
+>    - **Push blocked.** `git tag -a v0.4.0 ... main && git push --atomic origin main refs/tags/v0.4.0` was denied by the auto-mode classifier ("Create Public Surface"). The whole command was blocked, so no tag exists. Per the instructions, I did not attempt a workaround.
+> 
+> 5. Problem Solving:
+>    - All agent findings were verified against records:
+>      - main-tiiny has 707 records but 704 conversations (3 flagged needs_rerun);
+>      - box-v5-k8 sample 2: the gel comb passed on attempt index 2 (the third attempt);
+>      - finetune_table box-v10: 0.51 / 0.39;
+>      - Gemma first-try passes: 9 of 48;
+>      - the HO-16 authoring agent's brief said "Do not read bench/results/" and no model calls; it later ran the ceiling-opus after the freeze;
+>      - round 2 was pre-registered at ~09:05 while the grammar runs were going (08:24-12:48);
+>      - the build log lists 19 proposed parts plus "A part from your lab";
+>      - v11 repair passes per run;
+>      - checks.py margins (material_area 0.04 → 4%).
+>    - Outputs of the changed scripts are identical on the committed data. Fail-loud cases were tested on a scratch fake-repo with symlinks.
+>    - Tests on the final tree:
+>      - test_harness.py ALL PASS (140, 31 s);
+>      - build_refs.py ALL OK;
+>      - build_refs_heldout.py ALL OK;
+>      - test_methods.py 20/20;
+>      - redact_results.py --check: 0 of 70;
+>      - analyze.py leaves README unchanged.
+>    - Privacy scan hits are all known false positives or deliberate: a reference author's surname, a model id that looks like an email, and the frozen seed path in docs.
+>    - Time at the last check was 18:51 EDT (22:51 UTC). To keep the Zenodo date as 22 Oct, the release must be published before 20:00 EDT.
+> 
+> 6. All user messages:
+>    - "/effort max" (local command)
+>    - "continue"
+>    - No other user messages. The agent reports and notifications are not user messages.
+>    - Security and privacy constraints:
+>      - Memory: "No client prints — never scan/open/include confidential client files from /home".
+>      - The previous session's agent rules: never print meta/redact.txt; do not copy IPs, device ids, serials, tokens or keys into output.
+>      - Email ([email]) is to be used only to identify the user.
+> 
+> 7. Pending Tasks:
+>    - Seb must authorize or run the push. Then:
+>      1. Create the tag v0.4.0 (annotated, message "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks") on main (911ad9a), and push main plus the tag.
+>      2. `gh release create v0.4.0 --verify-tag --title "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" --notes-file [scratch]`.
+>      3. Poll the Zenodo API for the new version DOI.
+>      4. Add it to README's "How to cite" line ("...v0.3.1: [10.5281/zenodo.23507821](...); v0.4.0: [...]"), commit ("Add the v0.4.0 version DOI" with attribution lines), and push.
+>      5. Update memory.
+> 
+> 8. Current Work:
+>    The release commit 911ad9a is on branch v0.4, and local main has been fast-forwarded to it. The working tree is clean, though the Stop hook may modify meta/BUILD_LOG.md after the turn. origin/main is still 95fd54d. No tag exists. The push was blocked by the permission classifier, and I updated memory to record this. I was about to report to Seb what was done and explain that the push needs their permission. Suggested command for Seb, using the `!` prefix: `! cd ~/printpaper && git tag -a v0.4.0 -m "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" main && git push --atomic origin main refs/tags/v0.4.0`, followed by the gh release command above. Alternatively, Seb can allow the action and ask me to proceed. Also mention that the 20:00 EDT cutoff keeps the Zenodo date at 22 October.
+> 
+> 9. Optional Next Step:
+>    Report to Seb, as text, that v0.4.0 is committed (911ad9a) and verified, summarize the final checks' fixes, and explain that the push was blocked ("Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Create Public Surface]"). Ask Seb to either run the tag, push and gh release commands themselves with `!`, or allow the action so I can finish: push, GitHub release, Zenodo DOI, and the DOI commit. Do not attempt the push again without Seb's go-ahead.
+> 
+> If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: ~/.claude/projects/-home-seb-printpaper/[uuid].jsonl
+> Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+> 
+> The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+
+### 🧑 01:52 UTC
+
+> ! cd ~/printpaper && git tag -a v0.4.0 -m "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" main && git push --atomic origin main refs/tags/v0.4.0
+
+<details><summary>3 tool call(s)</summary>
+
+- `Bash` Check the time, the tag and what reached GitHub — `date '+%F %T %Z' && date -u '+%F %T UTC' && git status -sb | head -5 && echo "--- local tag:" && git tag -l v0.4.0 && git rev-parse v0.4.0^{ …`
+- `Bash` Confirm main is the release commit and the push is a fast-forward — `git rev-parse --short main v0.4 && git log --oneline -1 main && git ls-remote origin refs/heads/main refs/heads/v0.4 'refs/tags/v0.4*' && gi …`
+- `Bash` Confirm main is the release commit and the push is a fast-forward — `git log --oneline -1 main && git log --oneline -1 v0.4 && git ls-remote origin refs/heads/main refs/heads/v0.4 'refs/tags/v0.4*' && git merg …`
+
+</details>
+
+Your command didn't run here: there's no tag, and GitHub's main is still at 95fd54d. It probably went through as a message rather than a shell command. I'll run it as you wrote it.
+
+<details><summary>1 tool call(s)</summary>
+
+- `Bash` Tag v0.4.0 on main and push main and the tag to GitHub — `cd ~/printpaper && git tag -a v0.4.0 -m "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" main && git push --atomi …`
+
+</details>
+
+Main and the tag are on GitHub. Before creating the release, I'll check the notes' summary claims against the published README.
+
+<details><summary>2 tool call(s)</summary>
+
+- `Bash` Check the release notes' claims against the README — `grep -n -o -i '.\{0,160\}a quarter.\{0,120\}' README.md | head -8; echo ---; grep -n -o -i '.\{0,200\}carried over.\{0,160\}' README.md | he …`
+- `Bash` Find the README passages behind the release notes' claims — `python3 -I - <<'EOF' …`
+
+</details>
+
+The notes match the README (§6.5, §6.7 and the conclusion). Next, the GitHub release, which triggers the Zenodo archive:
+
+<details><summary>1 tool call(s)</summary>
+
+- `Bash` Create the v0.4.0 GitHub release from the tag — `gh release create v0.4.0 --verify-tag --title "v0.4.0 - finished box sweep, cheaper fixes for small models, 16 new tasks" --notes-file [scra …`
+
+</details>
+
+The release is up: https://github.com/ATinyGreenCell/prompt-to-bench/releases/tag/v0.4.0. Next I'll check Zenodo for the new version DOI.
+
+<details><summary>1 tool call(s)</summary>
+
+- `Bash` List the Zenodo versions of the paper — `curl -s 'https://zenodo.org/api/records?q=conceptrecid:23198097&all_versions=true&sort=mostrecent&size=5' | python3 -I -c ' …`
+
+</details>
+
+Zenodo has minted **10.5281/zenodo.23584112** for v0.4.0. I'll add it to the README's "How to cite" line, as was done for the earlier versions.
+
+<details><summary>5 tool call(s)</summary>
+
+- `Bash` Find the How to cite line and the previous DOI commit — `python3 -I - <<'EOF' …`
+- `Bash` Find where the v0.3.1 DOI appears — `grep -nF 'zenodo.23507821' README.md CITATION.cff | cut -c1-300`
+- `Read` ~/printpaper/README.md
+- `Edit` ~/printpaper/README.md
+- `Bash` Show the earlier DOI commit and check the new DOI resolves — `git log -1 --format='%h %s%n%n%b' 95fd54d && git show --stat --format= 95fd54d && git diff --stat && curl -s -o /dev/null -w 'doi.org -> %{h …`
+
+</details>
+
+The DOI resolves to the Zenodo record. Next I'll commit the one-line change on main (README.md only, as in 95fd54d) and push it:
+
+<details><summary>2 tool call(s)</summary>
+
+- `Bash` Commit the v0.4.0 DOI line on main — `git checkout -q main && git add README.md && git commit -q -F - <<'EOF' && git log --oneline -3 && git show --stat --format= HEAD && git sta …`
+- `Bash` Push the DOI commit and move the v0.4 branch up to main — `git push origin main && git merge-base --is-ancestor v0.4 main && git branch -f v0.4 main && git log --oneline -1 v0.4 && git ls-remote orig …`
+
+</details>
+
+Everything is pushed. A last read-only check of the GitHub release and the Zenodo record's metadata:
+
+<details><summary>1 tool call(s)</summary>
+
+- `Bash` Check the GitHub release and the Zenodo record — `gh release view v0.4.0 --json tagName,name,isDraft,isPrerelease,publishedAt,url --jq '"\(.tagName) | \(.name) | draft=\(.isDraft) prerelease …`
+
+</details>
+
+Everything checks out. Now I'll update memory to record the release.
+
+<details><summary>2 tool call(s)</summary>
+
+- `Edit` ~/.claude/projects/-home-seb-printpaper/memory/printpaper-project.md
+- `Edit` ~/.claude/projects/-home-seb-printpaper/memory/MEMORY.md
+
+</details>
+
+v0.4.0 is released and archived.
+
+Your `!` command came through as a plain message and hadn't run, so I checked first: there was no tag, and GitHub's main was still at 95fd54d. Then I ran the command exactly as you wrote it.
+
+- **GitHub:** main (911ad9a) and the v0.4.0 tag are pushed. The release, with the notes we drafted, is at https://github.com/ATinyGreenCell/prompt-to-bench/releases/tag/v0.4.0. Before publishing I checked the notes' claims against the README.
+- **Zenodo:** this version's DOI is **10.5281/zenodo.23584112**, and it resolves. The record shows the right title, author, CC-BY-4.0 licence and v0.4.0 label, and the full repository is archived (50 MB). The main DOI, 10.5281/zenodo.23198097, now points to this version.
+- **How to cite:** the new DOI is added to the README's list in fc460a4, which changes only that line and is pushed.
+
+**Date:** the release went out at 9:54 pm Eastern, after the 8 pm cutoff, so Zenodo dates it 23 October. The README and CITATION.cff say 22 October, which is the local date you released it. v0.3.0 had the same one-day difference and we left it, so I've done the same here. Changing it now would only affect the live repository, not the archived copy.
+
+**Your local copy:** you're now on `main` instead of `v0.4`, because I switched branches to make the DOI commit. I then moved `v0.4` forward so the two match. `meta/BUILD_LOG.md` has the usual uncommitted changes from the log hook. My memory notes now record the release.
+
+### 🧑 07:28 UTC
+
+> Should we benchmark the models we trained?
+
+<details><summary>6 tool call(s)</summary>
+
+- `Bash` List the result runs, held-out set and fine-tune folders — `ls bench/results/ | tr '\n' ' ' && echo && echo "--- heldout:" && ls bench/heldout/ bench/heldout/harness/bench/results/ 2>/dev/null | tr '\ …`
+- `Bash` Size up the held-out and fine-tune docs and model outputs — `wc -l bench/heldout/README.md finetune/README.md finetune/RUNBOOK.md && ls bench/heldout/harness/ bench/heldout/harness/bench/ | tr '\n' ' ' …`
+- `Read` ~/printpaper/finetune/README.md
+- `Bash` Find what the paper and protocols say about fine-tunes on HO-16 — `echo "=== README:" && grep -n -i -F 'not retested' README.md | cut -c1-600 && echo "=== heldout README (fine-tune mentions):" && grep -n -i  …`
+- `Read` ~/printpaper/bench/smallmodels/PROTOCOL.md
+- `Read` ~/printpaper/bench/smallmodels/PROTOCOL.md
+
+</details>
+
+I'm checking what has already been run on the fine-tunes and what a run on the 16 new tasks would cost, so I can give you a concrete recommendation.
+
+<details><summary>6 tool call(s)</summary>
+
+- `Bash` Inspect the GPU fine-tune runs' layout and timings — `python3 -I - <<'EOF' …`
+- `Bash` Read a GPU run's metadata and the runbook's GPU-bench section headings — `python3 -I -c ' …`
+- `Read` ~/printpaper/finetune/RUNBOOK.md
+- `Bash` See what the fine-tune table script reports — `sed -n 1,40p bench/finetune_table.py | head -40; echo ...; .venv/bin/python -I bench/finetune_table.py --help 2>&1 | head -15`
+- `Bash` Print Table 8's per-model numbers and the models' freeze dates — `.venv/bin/python -I bench/finetune_table.py gpu-base gpu-v1 gpu-v2 gpu-v3 gpu-v4 gpu-v5 gpu-v5s1 gpu-v6 gpu-v7 gpu-v8 gpu-v9 gpu-v9s1 gpu-v1 …`
+- `Bash` Check the laptop fine-tune's results and whether it is still installed — `python3 -I - <<'EOF' …`
+
+</details>
+
+Yes, on the 16 new tasks. All the fine-tunes have already been benchmarked on the original 16 (Table 8), but none has been run on the new set; §6.7 says only "The fine-tunes were not retested."
+
+**Why it's worth doing**
+- **The reason for skipping them no longer holds.** The protocol skipped the fine-tunes because the out-of-family half of the original tasks already tested transfer. But that half was scored for every version while we designed v4 through v11, so it isn't really held out any more.
+- **It's a fair test.** The last fine-tune was frozen on 18 October and the new tasks were written on 20 October, so nothing could have been tuned on them. We've since looked at the per-task results, but that doesn't matter for frozen models, as long as we fix the models and measures before running.
+- **There's an effect to test.** On the original tasks, the fine-tunes' first files build 88-99% of the time, against 48% for the stock model. Does that carry over to new parts, as the syntax fixer's gain did? That bears directly on the paper's diagnosis that small models fail on the code itself.
+
+**What it won't show** is a useful model. Every open model lost half or more of its passes on the new tasks, so expect 0-2 tasks each. Passes would be a secondary measure.
+
+**Proposed runs**
+1. **Laptop, free, about 1.5 hours:** `scadcoder` (the Qwen2.5-Coder 7B fine-tune) is still installed. Its stock model was already run on the new tasks (0 passed, 0 of 16 first files built). On the original tasks scadcoder built 14 of 16 first files, against 1 of 16 for the stock model.
+2. **Rented GPU, Table 8's setup, about 7-8 hours, roughly $5:** the stock Qwen3.5 9B (never run on the new tasks) and all 14 of its fine-tunes, 8 samples per task. Running all of them means nobody chooses which to show. The cost is at the runbook's A40 rate of about $0.59 an hour; I'd check the live price first.
+
+**Before running**
+- Write the measures and predictions into PROTOCOL.md as R5.
+- Decide which new tasks resemble the training families, as Table 8 does for the originals.
+
+One fault found while checking: `bench/finetune_table.py` prints a row of zeros for a mistyped run name instead of stopping. Table 8's published numbers are unaffected; I reran it on the real runs. But the v0.4.0 notes' claim that the analysis scripts stop on a mistyped run doesn't cover this script, so I'd fix it before reusing it.
+
+Shall I draft R5 and start the laptop run? The GPU run needs your OK on the spend.
+

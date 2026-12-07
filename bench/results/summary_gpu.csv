@@ -1,0 +1,4 @@
+model,label,sample,n_tasks,pass3,pass1,render1,mean_best_score,minutes,gen_tok_s,attempts,cut_off,think
+qwen4-35b-a3b-fp8,Qwen4 35B-A3B (FP8),0,16,14,12,16,0.981,4.1,67.5,23,0,False
+qwen4-35b-a3b-fp8,Qwen4 35B-A3B (FP8),1,16,16,13,16,1.0,3.1,63.6,19,0,False
+qwen4-35b-a3b-fp8,Qwen4 35B-A3B (FP8),2,16,15,12,16,0.987,3.4,67.8,21,0,False

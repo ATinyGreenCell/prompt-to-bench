@@ -23,7 +23,9 @@ Sixteen biology-lab parts, described in words and numbers. A model writes OpenSC
 | [`self_consistency.py`](self_consistency.py) | picks one of k samples by agreement of the rendered parts' size and volume, no hidden checks (§6.4) |
 | [`spec_select.py`](spec_select.py) | picks one of k samples by checking each rendered part against the numbers in its own request (sizes, hole diameters, counts), agreement as a tie-breaker; no hidden checks (§6.4) |
 | [`harness_search.py`](harness_search.py) | compares harnesses (system prompt x feedback) on batch-C descriptions, scored against their reference files, never the 16 tasks (§6.4, Table 10) |
-| [`ollama_openai_shim.py`](ollama_openai_shim.py) | an Ollama-API front for an OpenAI-compatible server (vLLM or llama-server), so `run_bench.py` can drive such models unchanged; `--grammar` adds grammar-constrained decoding (§6.6) |
+| [`ollama_openai_shim.py`](ollama_openai_shim.py) | an Ollama-API front for an OpenAI-compatible server (vLLM or llama-server), so `run_bench.py` can drive such models unchanged; `--grammar` adds grammar-constrained decoding (§6.6); frozen by hash for that pre-registered test, so it stays as it was |
+| [`ollama_openai_shim2.py`](ollama_openai_shim2.py) | its hardened successor, used for Qwen4 (§6.8): `stream: false` and `format` (JSON schema) requests, an API key and its own User-Agent for proxy URLs (`--key-file`), `--think-off` modes, retries of gateway errors, and an error line, never a short reply, when the upstream stream breaks; tests: `test_shim.py` |
+| [`contamination.py`](contamination.py) | has a model seen the public answers? `probe` (a served model continues each reference design from its header), `rescore` (offline, from saved continuations) and `overlap` (offline: task-specific lines a run's passing designs share with the public answers) (§6.8) |
 | [`heldout/`](heldout/) | HO-16, sixteen more tasks written blind, with their references, known-wrong and known-right parts, a frozen copy of the harness and its runs (paper §5.6, §6.7) |
 | [`smallmodels/`](smallmodels/) | the pre-registered tests of seven cheaper fixes for small models and the held-out analyses: [`PROTOCOL.md`](smallmodels/PROTOCOL.md), the methods and their summaries (paper §6.6, §6.7) |
 | [`printcheck/`](printcheck/) | ten held-out parts to print and measure, with predictions written before printing |
@@ -86,6 +88,7 @@ sha256sum -c bench/heldout/FROZEN.sha256 bench/heldout/harness/HARNESS.sha256   
 - **No sleep.** `run_main_local.sh` and `run_lang.sh` hold a `systemd-inhibit` lock (where available), so the laptop does not suspend mid-run.
 - **Library use is flagged.** Attempts that `include`/`use` an external library are flagged (`uses_library`), because their result depends on what is installed locally.
 - `.venv/bin/python bench/test_harness.py` (or `make test`) exercises all of the above with a fake model.
+- `.venv/bin/python bench/test_shim.py` checks `ollama_openai_shim2.py` against a fake OpenAI-compatible server.
 - **Resume keys ignore settings.** A run folder is resumed by (model, task, sample, language, feedback); use a new `--run` name when you change `--num-predict`, `--think` or the temperature.
 - After any change to `checks.py` or `tasks.yaml`, run `.venv/bin/python bench/rescore.py <run> --dry-run` to see which verdicts would change, then without `--dry-run` to apply.
 
