@@ -71,11 +71,13 @@ an inconclusive case into a guessed result.
 
 ## Complexity and limits
 
-For (n) triangles and an (m)-edge footprint, the vectorized filter uses
-(O(nm)) arithmetic over the batch. If (k) triangles remain inconclusive,
-exact clipping costs (O(km)) half-plane steps, with integer operand sizes
-determined by the binary64 exponents and polygon complexity. Memory is
-(O(n)) for the batch intermediates.
+Let n be the triangle count and m the footprint edge count. The vectorized
+filter uses O(nm) arithmetic over the batch. A single exact fallback can
+retain at most m+3 vertices; each of the m+2 clipping passes can scan that
+polygon, giving a conservative O(m^2) worst-case bound per ambiguous triangle
+and O(k m^2) for k fallbacks. Integer operand sizes depend on binary64
+exponents and polygon complexity. Batch memory is O(n), plus O(m) working
+storage per exact fallback.
 
 The exactness claim is deliberately narrow: it applies to the represented
 binary64 coordinates supplied to the triangle–prism predicate. It does not
