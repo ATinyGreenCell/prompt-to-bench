@@ -2,7 +2,6 @@
 Fast vectorized interval certificates; exact integer homogeneous clipping fallback.
 Not a complete solid occupancy or mesh validity checker.
 """
-from fractions import Fraction
 from math import gcd, isfinite
 import numpy as np
 
@@ -16,7 +15,10 @@ def _integerize(values):
 def _validate_polygon(p):
     if len(p)<3 or any(len(v)!=2 for v in p) or len(set(p))!=len(p):
         raise ValueError('need distinct cyclic convex polygon vertices')
-    q=[tuple(map(Fraction,v)) for v in p]
+    # Exact dyadic scaling preserves all orientation signs and avoids
+    # repeated rational normalization during convexity validation.
+    coords=_integerize([x for v in p for x in v])
+    q=list(zip(coords[::2],coords[1::2]))
     area=sum(a[0]*b[1]-a[1]*b[0] for a,b in zip(q,q[1:]+q[:1]))
     if not area: raise ValueError('zero polygon area')
     if area<0: p=p[::-1]; q=q[::-1]
