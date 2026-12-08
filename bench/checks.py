@@ -12,7 +12,7 @@ Check types (see tasks.yaml):
   bbox, bodies, body_sizes, watertight, volume,
   slice (islands, holes, hole_d, hole_area, hole_rect, hole_rects, hole_centers,
          hole_grid, island_d, island_rects, material_area),
-  probes, line, arc, bores
+  probes, line, arc, bores, prism_clearance
 """
 import collections
 import math
@@ -64,9 +64,14 @@ def normalise(mesh):
 def to_model(pts, angle, mirror, dc):
     """Map design-frame XY points into the normalised model frame for (rotation in degrees, mirror)."""
     q = np.atleast_2d(np.asarray(pts, float))[:, :2] - np.asarray(dc, float)
-    a = -math.radians(angle)
-    c, s = math.cos(a), math.sin(a)
-    p = np.stack([c * q[:, 0] - s * q[:, 1], s * q[:, 0] + c * q[:, 1]], axis=1)
+    if angle % 90 == 0:
+        # A quarter turn is a signed permutation, not a trigonometric approximation.
+        x, y = q[:, 0], q[:, 1]
+        p = np.stack(((x,y), (y,-x), (-x,-y), (-y,x))[int(angle//90)%4], axis=1)
+    else:
+        a = -math.radians(angle)
+        c, s = math.cos(a), math.sin(a)
+        p = np.stack([c * q[:, 0] - s * q[:, 1], s * q[:, 0] + c * q[:, 1]], axis=1)
     if mirror:
         p[:, 0] = -p[:, 0]
     return p
@@ -279,6 +284,33 @@ def build_items(task, ref):
                 return not blocked, f"{len(blocked)} of {len(at)} blocked, e.g. at {at[blocked[0]]}" if blocked \
                     else f"{len(at)} open from z={z0} to {z1}"
             items.append((f"bores z={z0}-{z1}", f, True))
+
+        elif kind == "prism_clearance":
+            from clearance import clearance
+            from shapely.geometry import Point, Polygon, box
+            z0, z1 = spec["z"]
+            polygons = []
+            for r in spec.get("rectangles", []):
+                x, y = r["center"]
+                w, h = r["size"]
+                if w <= 0 or h <= 0:
+                    raise ValueError("invalid clearance rectangle")
+                polygons.append(box(x-w/2, y-h/2, x+w/2, y+h/2))
+            for d in spec.get("discs", []):
+                if d["radius"] <= 0:
+                    raise ValueError("invalid clearance radius")
+                polygons.append(Point(*d["center"]).buffer(d["radius"], quad_segs=32))
+            if not polygons:
+                raise ValueError("prism_clearance needs a footprint")
+
+            def f(ctx, k, m, z0=z0, z1=z1, polygons=polygons):
+                for i, p in enumerate(polygons):
+                    q = Polygon(to_model(np.asarray(p.exterior.coords), k, m, dc))
+                    ok, reason = clearance(ctx["mesh"], q, z0, z1)
+                    if not ok:
+                        return False, f"prism {i+1}: {reason}"
+                return True, f"{len(polygons)} clear prisms over z={z0}..{z1}"
+            items.append((f"prism_clearance z={z0}-{z1}", f, True))
 
         elif kind == "line":
             z, a, b = spec["z"], spec["from"], spec["to"]
