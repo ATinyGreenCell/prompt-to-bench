@@ -2,8 +2,9 @@
 Floating-point geometric check, not an interval-arithmetic certificate.
 """
 import numpy as np
-from shapely.geometry import MultiPoint, Polygon
+from shapely.geometry import Polygon
 from clearance_sweep import adaptive_candidate_pairs as candidate_pairs
+from adaptive_prism import Prism
 
 
 def clip(poly, z, above):
@@ -96,13 +97,13 @@ def clearance(mesh, footprint, z0, z1):
     if not len(tri) or not np.isfinite(tri).all():return False,'invalid triangles'
     if _components_intersect(mesh):
         return False,'intersecting disconnected surface components'
-    lo=tri.min(axis=1);hi=tri.max(axis=1);x0,y0,x1,y1=footprint.bounds
-    keep=(hi[:,2]>=z0)&(lo[:,2]<=z1)&(hi[:,0]>=x0)&(lo[:,0]<=x1)&(hi[:,1]>=y0)&(lo[:,1]<=y1)
-    for t in tri[keep]:
-        p=clip(t,z0,True)
-        if len(p):p=clip(p,z1,False)
-        if len(p) and footprint.intersects(MultiPoint(p[:,:2]).convex_hull):
-            return False,'surface intersects clearance prism'
+    # Exact closed-boundary predicate for represented binary64 coordinates.
+    ring = [tuple(v[:2]) for v in footprint.exterior.coords]
+    ring = [v for i, v in enumerate(ring[:-1]) if i == 0 or v != ring[i-1]]
+    if len(ring) > 1 and ring[-1] == ring[0]:
+        ring.pop()
+    if Prism(ring,z0,z1).batch(tri).any():
+        return False,'surface intersects clearance prism'
     point=np.array([footprint.centroid.x,footprint.centroid.y,(z0+z1)/2])
     a,b,c=np.moveaxis(tri-point,1,0)
     na,nb,nc=(np.linalg.norm(v,axis=1) for v in (a,b,c))
