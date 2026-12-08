@@ -252,3 +252,44 @@ Check a pod: `bash /usr/local/bin/pod_idle_guard.sh --self-test`, `cat /workspac
 `pod-action` in ~/.claude/settings.json), checks `list-pods` at the start of every session, and every chain
 ends by terminating its pod; on the account, keep auto-pay off so the prepaid balance is a hard ceiling (at $0
 RunPod stops every pod) and set a low-balance email alert.
+
+## B8. A model the box cannot run yet — vendor vLLM image on a rented GPU (paper §6.8)
+Qwen4 35B-A3B needs vLLM's own image (`vllm/vllm-openai:qwen4`, CUDA 13.2), which has no `/start.sh` and no
+runpodctl, so B7's body does not fit; `scripts/vllm_pod_body.py` keeps B7's guard and adds an absolute deadline, a
+boot counter and pinned revisions (its docstring says why). The harness is unchanged and talks to the pod's public
+proxy URL through the shim, behind a throwaway API key.
+```
+umask 077; python3 -c "import secrets; print(secrets.token_urlsafe(32))" > /tmp/vkey
+.venv/bin/python finetune/scripts/vllm_pod_body.py --name qwen4 --image vllm/vllm-openai:qwen4 \
+  --model Qwen/Qwen4-35B-A3B-FP8 --served qwen4-35b-a3b-fp8 --revision 4d35041fcd017a5608bd83bb65388757919d029c \
+  --gpu "NVIDIA RTX PRO 6000 Blackwell Server Edition" --min-cuda 13.2 --key-file /tmp/vkey \
+  --vllm-arg=--trust-remote-code --vllm-arg=--enable-prefix-caching --vllm-arg=--tensor-parallel-size --vllm-arg=1 \
+  --vllm-arg=--max-model-len --vllm-arg=131072 --vllm-arg=--disable-flashinfer-autotune \
+  --vllm-arg=--kv-cache-dtype --vllm-arg=nvfp4 --vllm-arg=--attention-config.indexer_kv_dtype --vllm-arg=fp8 \
+  --vllm-arg=--limit-mm-per-prompt '--vllm-arg={"image": 0, "video": 0}' > /tmp/body.json
+# /tmp, not the repository: the body holds the API key. Build it right before create-pod: its deadline (2.5 h by
+# default) counts from now. To pin the image, --image vllm/vllm-openai@sha256:63a160daa7b2c7eac713d2097c6d84d52d4ccf9a935788acdd610a563d39d286
+# (the tag's digest on 7 December 2026). create-pod with /tmp/body.json (MCP); /health on
+# https://<pod>-8000.proxy.runpod.net answers 200 after ~16 min
+# (image pull ~9, weights ~2, load and kernel compiles ~5)
+.venv/bin/python bench/ollama_openai_shim2.py --upstream https://<pod>-8000.proxy.runpod.net --key-file /tmp/vkey --port 11500 &
+# gate, one minute, before the run: "Reply with the single word OK." with chat_template_kwargs {"enable_thinking": false}
+# must come back as a couple of tokens with no <think> (else restart shim2 with --think-off effort); then one task
+OLLAMA_HOST=http://127.0.0.1:11500 .venv/bin/python bench/run_bench.py --run smoke-qwen4 --models qwen4-35b-a3b-fp8 --tasks tube_rack_1p5ml
+# the run: four shards of four tasks in parallel (the seed depends only on sample and attempt)
+for k in 0 1 2 3; do
+  OLLAMA_HOST=http://127.0.0.1:11500 .venv/bin/python bench/run_bench.py --run gpu-qwen4-fp8-s$k --models qwen4-35b-a3b-fp8 \
+    --samples 3 --tasks $(.venv/bin/python -c "import yaml; t = [x['id'] for x in yaml.safe_load(open('bench/tasks.yaml'))]; print(' '.join(t[$k::4]))") &
+done; wait
+# while the pod is still up: the memorisation probe; then delete the pod (MCP delete-pod; get-pod must answer 404)
+.venv/bin/python bench/contamination.py probe --base-url https://<pod>-8000.proxy.runpod.net --key-file /tmp/vkey \
+  --model qwen4-35b-a3b-fp8 --out bench/results/contamination_new.json
+```
+§6.8's runs used the frozen copy of the harness that ran the box sweep (same checker, prompts and protocol as this
+repository's `run_bench.py` under the standard protocol) and an earlier version of the pod body (relative cap, no
+pins; it loaded revision 4d35041 and never restarted). Traps met on 2026-12-06: Cloudflare in front of RunPod's
+proxy refuses urllib's default User-Agent with 403 "error code: 1010" (shim2, run_bench and contamination.py send
+their own; the frozen `bench/ollama_openai_shim.py` does not, so use shim2 over a proxy URL); the MCP log endpoint stalled for minutes while get-pod's runtime and /health kept answering; and without
+an API key in runpodctl on the laptop, only the MCP tools, the console or the pod itself can stop a pod. At
+these settings a 3B-active model finished 16 tasks x 3 samples in 2 min 47 s, so most of the US$1.07 went on
+the ~16-minute setup (RTX PRO 6000, Secure Cloud, US$2.69 an hour).

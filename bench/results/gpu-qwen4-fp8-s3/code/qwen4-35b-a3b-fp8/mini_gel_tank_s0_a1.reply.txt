@@ -1,0 +1,50 @@
+Looking at the report, the critical issue is at **z=21.50**: the slice shows only the wall ring (114×64 hole, area 1104 mm²) with **no platform visible**. The platform top is at z=13, so at z=21.5 it's already gone — but the real problem is that the platform was unioned with the outer shell *before* the cavity was subtracted, so the cavity cut carved right through it. The platform must be added *after* the cavity subtraction.
+
+```openscad
+// Buffer tank for mini horizontal gel-electrophoresis box
+
+// --- Dimensions ---
+tank_x = 120;          // Outer length (X)
+tank_y = 70;           // Outer width  (Y)
+tank_z = 40;           // Outer height (Z)
+wall   = 3;            // Wall thickness
+floor  = 3;            // Floor thickness
+
+plat_x = 60;           // Platform length in X (centred)
+plat_top_z = 13;       // Platform top surface z-coordinate
+
+elec_dia = 2;          // Electrode wire hole diameter
+elec_z   = 30;         // Electrode hole centre height (z)
+
+$fn = 64;
+
+// --- Derived values ---
+inner_x = tank_x - 2 * wall;   // Inner length  = 114
+inner_y = tank_y - 2 * wall;   // Inner width   =  64
+inner_z = tank_z - floor;      // Inner height  =  37
+
+// --- Model ---
+union() {
+    difference() {
+        // Outer shell (solid block)
+        translate([-tank_x / 2, -tank_y / 2, 0])
+            cube([tank_x, tank_y, tank_z]);
+
+        // Inner cavity – open top, extends above rim to avoid coplanar face
+        translate([-inner_x / 2, -inner_y / 2, floor])
+            cube([inner_x, inner_y, inner_z + 1]);
+
+        // Electrode wire holes through both X-end walls
+        for (side = [-1, 1]) {
+            translate([side * (tank_x / 2 + 1), 0, elec_z])
+                rotate([0, side * 90, 0])
+                    cylinder(h = wall + 2, d = elec_dia);
+        }
+    }
+
+    // Raised gel-tray platform (centred in X, full inner Y width)
+    // Added AFTER cavity subtraction so it is not carved away
+    translate([-plat_x / 2, -inner_y / 2, floor])
+        cube([plat_x, inner_y, plat_top_z - floor]);
+}
+```

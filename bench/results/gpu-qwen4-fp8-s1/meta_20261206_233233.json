@@ -1,0 +1,33 @@
+{
+ "started": "2026-12-06T23:32:32",
+ "args": {
+  "run": "gpu-qwen4-fp8-s1",
+  "models": [
+   "qwen4-35b-a3b-fp8"
+  ],
+  "tasks": [
+   "conical_rack_50ml",
+   "micropestle_1p5ml",
+   "pcr_tube_adapter",
+   "nema17_motor_bracket"
+  ],
+  "samples": 3,
+  "max_repairs": 2,
+  "feedback": "report",
+  "temperature": 0.2,
+  "prompts": null,
+  "lang": "en",
+  "system": "bench/prompts/system.md",
+  "render_timeout": 120,
+  "seed_base": 1000,
+  "num_predict": 2048,
+  "think": false,
+  "num_ctx": 8192
+ },
+ "git_commit": "",
+ "host": "enamel",
+ "cpu": "x86_64",
+ "python": "3.14.4",
+ "openscad": "OpenSCAD version 2026.10.01",
+ "ollama": "0.0.0-openai-shim-qwen4"
+}

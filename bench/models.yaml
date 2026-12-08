@@ -291,6 +291,18 @@
   coder: false
   thinking: none
   runtime: tiiny
+- id: qwen4-35b-a3b-fp8  # served by vLLM on a rented GPU (section 6.8), not a store build
+  label: Qwen4 35B-A3B (FP8)
+  family: Qwen4
+  params_b: 35
+  active_b: 3
+  params_note: 35B (3B active), plus 20B in an n-gram table
+  params_total_b: 56.8  # with the n-gram table and a 2B draft layer (not used here); fig_scale shows box and laptop only
+  size_gb: 60.2  # the FP8 checkpoint on Hugging Face (Qwen/Qwen4-35B-A3B-FP8, revision 4d35041)
+  licence: Apache-2.0
+  coder: false
+  thinking: switchable
+  runtime: vllm
 - id: claude:claude-haiku-4-5
   label: Claude Haiku 4.5 (hosted)
   family: Claude

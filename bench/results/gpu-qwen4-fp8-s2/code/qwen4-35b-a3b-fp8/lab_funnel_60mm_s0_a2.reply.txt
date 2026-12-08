@@ -1,0 +1,76 @@
+Looking at the report, I need to verify wall thickness at each slice:
+
+- **z=2.50 & z=10.00**: Spout wall = (9.99−6.79)/2 = 1.60 mm ✓
+- **z=35.00**: Cone wall = (34.98−30.99)/2 = 1.995 mm ✗ (should be 1.6)
+- **z=47.50**: Cone wall = (55.79−51.14)/2 = 2.325 mm ✗ (should be 1.6)
+
+The problem: the inner cone has a different slope than the outer cone (because `cone_ir_bot = 3.4` while `spout_or - wall = 3.4` but the outer goes from 5→30 while inner goes from 3.4→28.4). This causes the wall to thicken toward the rim. The fix is to make the inner cone parallel to the outer cone by using the same slope, offset inward by `wall` radially at every height.
+
+Outer slope: (30−5)/30 = 5/6. Inner cone must have the same slope, so `r2 - r1 = (30-5) = 25` over height 30. With `r1 = spout_or - wall = 3.4`, then `r2 = 3.4 + 25 = 28.4`. That's what I already have... Let me recheck.
+
+Wait — the inner cone goes from z=20 to z=50 (height 30), r1=3.4, r2=28.4. At z=35 (15mm up): outer r = 5 + 15*(25/30) = 17.5, inner r = 3.4 + 15*(25/30) = 15.9. Wall = 17.5−15.9 = 1.6. But the report says 1.995...
+
+The issue is the inner cone extends 1mm past the top (`cone_h + 1`), which changes the effective radius at z=50. The `+1` extension means at z=50 the inner radius is larger than intended. I need to keep the extension but adjust so the slope remains correct — or simply not extend the inner cone past the top since the outer cone already ends there.
+
+Actually, the inner cone with `h = cone_h + 1 = 31` and `r2 = 28.4` means at z=50 (30mm up from z=20), the radius is `3.4 + 30*(28.4-3.4)/31 = 3.4 + 30*25/31 = 3.4 + 24.19 = 27.59`, not 28.4. That's the bug — the extension stretches the taper.
+
+Fix: extend the inner cone downward (into the spout) instead of upward, or compute r2 for the extended height.
+
+```openscad
+// Lab Funnel – upright, wide opening at top
+
+// --- Dimensions (mm) ---
+spout_od       = 10;    // Spout outer diameter
+spout_h        = 20;    // Spout height (z = 0 to z = 20)
+cone_od        = 60;    // Cone outer diameter at rim
+cone_h         = 30;    // Cone height (z = 20 to z = 50)
+wall           = 1.6;   // Wall thickness everywhere
+bore_d         = spout_od - 2 * wall;  // Spout bore = 6.8 mm
+
+$fn = 64;
+
+// --- Derived values ---
+spout_or       = spout_od / 2;          // Spout outer radius  = 5.0
+cone_or        = cone_od / 2;           // Cone outer radius   = 30.0
+bore_r         = bore_d / 2;            // Bore radius         = 3.4
+total_h        = spout_h + cone_h;      // Total height        = 50.0
+
+// Cone inner radii (radial offset = wall thickness)
+cone_ir_top    = cone_or - wall;        // Inner radius at rim = 28.4
+cone_ir_bot    = spout_or - wall;       // Inner radius at junction = 3.4
+
+// Inner cone slope: (cone_ir_top - cone_ir_bot) / cone_h
+inner_slope    = (cone_ir_top - cone_ir_bot) / cone_h;
+
+// Extend inner cone 1 mm past top, adjusting r2 to maintain slope
+inner_ext_h    = cone_h + 1;
+inner_ext_r2   = cone_ir_bot + inner_slope * inner_ext_h;
+
+module funnel() {
+    difference() {
+        // ---- Outer solid ----
+        union() {
+            // Spout cylinder
+            cylinder(h = spout_h, r = spout_or);
+            // Cone
+            translate([0, 0, spout_h])
+                cylinder(h = cone_h, r1 = spout_or, r2 = cone_or);
+        }
+
+        // ---- Inner cavity (through-bore) ----
+        union() {
+            // Straight bore through spout (extends 1 mm past bottom)
+            translate([0, 0, -1])
+                cylinder(h = spout_h + 2, r = bore_r);
+
+            // Conical bore through cone section (extends 1 mm past top)
+            translate([0, 0, spout_h])
+                cylinder(h = inner_ext_h,
+                         r1 = cone_ir_bot,
+                         r2 = inner_ext_r2);
+        }
+    }
+}
+
+funnel();
+```

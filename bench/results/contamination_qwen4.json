@@ -1,0 +1,2186 @@
+{
+ "about": "Contamination checks for Qwen4 35B-A3B (section 6.8), made with bench/contamination.py (task-specific lines only). The public answers - the reference designs and the hosted models' saved passing designs - have been on GitHub since October 2026; Qwen4 was released on 3 December 2026, Gemma 4 in July 2026.",
+ "probe": {
+  "check": "probe",
+  "model": "Qwen/Qwen4-35B-A3B-FP8 (revision 4d35041), served as qwen4-35b-a3b-fp8",
+  "provenance": "run 2026-12-07 ~04:35 UTC against the vLLM server of section 6.8 (temperature 0, thinking off, up to 1,200 tokens; mini_gel_tank and stirrer_fan_housing were cut off at that cap); the continuations are the model's replies, scored by this file",
+  "summary": {
+   "items": 16,
+   "specific_lines_total": 196,
+   "shared_total": 0,
+   "items_with_any": 0,
+   "items_with_3_or_more": 0,
+   "shared_mean": 0,
+   "shared_median": 0.0,
+   "shared_max": 0,
+   "null_mean_share": 0.0003
+  },
+  "rows": [
+   {
+    "task": "conical_rack_50ml",
+    "specific_lines": 13,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "dshaft_knob_6mm",
+    "specific_lines": 19,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "enclosure_box_and_lid",
+    "specific_lines": 14,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "gel_comb_10well",
+    "specific_lines": 11,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "hose_barb_reducer_8_5",
+    "specific_lines": 16,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "lab_funnel_60mm",
+    "specific_lines": 9,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "micropestle_1p5ml",
+    "specific_lines": 13,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "mini_gel_tank",
+    "specific_lines": 8,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "nema17_motor_bracket",
+    "specific_lines": 21,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "pcr_tube_adapter",
+    "specific_lines": 9,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "pcr_tube_rack_sbs",
+    "specific_lines": 9,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0056,
+    "shared_lines": []
+   },
+   {
+    "task": "rod_tubing_clip",
+    "specific_lines": 13,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "seed_sowing_template",
+    "specific_lines": 12,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "slide_drying_rack",
+    "specific_lines": 8,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "stirrer_fan_housing",
+    "specific_lines": 12,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   },
+   {
+    "task": "tube_rack_1p5ml",
+    "specific_lines": 9,
+    "shared": 0,
+    "share": 0.0,
+    "null_mean_share": 0.0,
+    "shared_lines": []
+   }
+  ],
+  "continuations": {
+   "conical_rack_50ml": "```openscad\n// \u2500\u2500 Parameters \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntube_dia     = 17;    // conical-tube body diameter (mm)\ntube_clear   = 0.4;   // added to hole diameter for fit (mm)\nhole_dia     = tube_dia + tube_clear;\n\ncols         = 3;     // tubes along X\nrows         = 2;     // tubes along Y\npitch        = 22;    // centre-to-centre spacing (mm)\n\nplate_t      = 3;     // perforated-plate thickness (mm)\nwall_t       = 3;     // wall thickness (mm)\nwall_h       = 40;    // wall height above plate top (mm)\nmargin       = 5;     // plate edge beyond outermost hole centre (mm)\n\n$fn          = 64;\n\n// \u2500\u2500 Derived dimensions \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nplate_x = (cols - 1) * pitch + 2 * margin;\nplate_y = (rows - 1) * pitch + 2 * margin;\ntotal_h = plate_t + wall_h;\n\n// \u2500\u2500 Module: perforated plate \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule plate() {\n    difference() {\n        cube([plate_x, plate_y, plate_t]);\n        for (c = [0 : cols - 1], r = [0 : rows - 1])\n            translate([margin + c * pitch,\n                       margin + r * pitch,\n                       -1])\n                cylinder(h = plate_t + 2, d = hole_dia);\n    }\n}\n\n// \u2500\u2500 Module: two long walls (along X) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule walls() {\n    // front wall\n    translate([0, 0, plate_t])\n        cube([plate_x, wall_t, wall_h]);\n    // back wall\n    translate([0, plate_y - wall_t, plate_t])\n        cube([plate_x, wall_t, wall_h]);\n}\n\n// \u2500\u2500 Module: two short end walls (along Y) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule end_walls() {\n    // left end wall\n    translate([0, 0, plate_t])\n        cube([wall_t, plate_y, wall_h]);\n    // right end wall\n    translate([plate_x - wall_t, 0, plate_t])\n        cube([wall_t, plate_y, wall_h]);\n}\n\n// \u2500\u2500 Assembly \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule rack() {\n    plate();\n    walls();\n    end_walls();\n}\n\nrack();\n```",
+   "dshaft_knob_6mm": "```openscad\n// \u2500\u2500 Parameters \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nshaft_dia    = 6;      // nominal shaft diameter\nshaft_flat   = 5.2;    // distance from round side to flat (measured across D)\nshaft_depth  = 12;     // how deep the shaft goes into the knob\nfit_clear    = 0.25;   // added to shaft dimensions for a slip fit\n\nknob_dia     = 28;     // outer diameter of the knob body\nknob_h       = 20;     // total height\ntop_chamfer  = 2;      // chamfer on the top edge\nbottom_chamfer = 1;    // chamfer on the bottom edge\n\nn_grip       = 24;     // number of grip grooves around the circumference\ngrip_depth   = 1.2;    // how deep each groove is cut\ngrip_r       = 1.8;    // radius of the cylindrical cutting tool\n\npointer_len  = 10;     // length of the pointer groove on top\npointer_w    = 1.5;    // width of the pointer groove\npointer_d    = 0.8;    // depth of the pointer groove\n\n$fa = 1;\n$fs = 0.4;\n\n// \u2500\u2500 Derived values \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nbore_dia     = shaft_dia + fit_clear;\nbore_flat    = shaft_flat + fit_clear;\nknob_r       = knob_dia / 2;\n\n// \u2500\u2500 D-shaped bore (2D profile) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule d_bore_2d() {\n    intersection() {\n        circle(d = bore_dia);\n        translate([-(bore_dia/2 + 1), -bore_dia/2 - 1])\n            square([bore_dia/2 + 1 + bore_flat - bore_dia/2 + bore_dia/2,\n                    bore_dia + 2]);\n        // simpler: clip to half-circle + flat\n    }\n}\n\n// Cleaner D-profile: circle intersected with a half-plane\nmodule d_profile() {\n    intersection() {\n        circle(d = bore_dia);\n        translate([bore_flat - bore_dia, -bore_dia])\n            square([bore_dia, 2 * bore_dia]);\n    }\n}\n\n// \u2500\u2500 Grip grooves \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule grip_grooves() {\n    for (i = [0 : n_grip - 1]) {\n        rotate([0, 0, i * 360 / n_grip])\n            translate([knob_r + grip_r - grip_depth, 0, -0.5])\n                cylinder(h = knob_h + 1, r = grip_r);\n    }\n}\n\n// \u2500\u2500 Pointer groove on top \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule pointer_groove() {\n    translate([0, 0, knob_h - pointer_d])\n        linear_extrude(height = pointer_d + 0.5)\n            hull() {\n                translate([0, bore_flat - 0.5])\n                    circle(d = pointer_w);\n                translate([0, bore_flat + pointer_len])\n                    circle(d = pointer_w);\n            }\n}\n\n// \u2500\u2500 Main body with chamfers \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule knob_body() {\n    // Bottom chamfer (cone)\n    translate([0, 0, 0])\n        cylinder(h = bottom_chamfer,\n                 r1 = knob_r - bottom_chamfer,\n                 r2 = knob_r);\n    // Main cylinder\n    translate([0, 0, bottom_chamfer])\n        cylinder(h = knob_h - bottom_chamfer - top_chamfer,\n                 r = knob_r);\n    // Top chamfer (cone)\n    translate([0, 0, knob_h - top_chamfer])\n        cylinder(h = top_chamfer,\n                 r1 = knob_r,\n                 r2 = knob_r - top_chamfer);\n}\n\n// \u2500\u2500 Assembly \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule knob() {\n    difference() {\n        knob_body();\n\n        // D-shaped blind bore from the bottom\n        translate([0, 0, -0.5])\n            linear_extrude(height = shaft_depth + 0.5)\n                d_profile();\n\n        // Grip grooves\n        grip_grooves();\n\n        // Pointer groove on top\n        pointer_groove();\n    }\n}\n\nknob();\n```",
+   "enclosure_box_and_lid": "```openscad\n// --- Parameters ---\nboard_length = 60;\nboard_width  = 40;\nboard_height = 10;\nclearance    = 2;\nwall         = 2;\nfloor_t      = 2;\nlid_t        = 2;\nlip_h        = 3;\nlip_t        = 1.2;\nfit_clear    = 0.2;\ncorner_r     = 3;\n$fn          = 48;\n\n// --- Derived ---\ninner_l = board_length + 2 * clearance;\ninner_w = board_width  + 2 * clearance;\nouter_l = inner_l + 2 * wall;\nouter_w = inner_w + 2 * wall;\nbox_h   = floor_t + board_height + clearance;\n\n// --- Helpers ---\nmodule rounded_rect(l, w, r) {\n    hull()\n        for (x = [r, l - r], y = [r, w - r])\n            translate([x, y]) circle(r = r);\n}\n\nmodule rounded_prism(l, w, h, r) {\n    linear_extrude(height = h)\n        rounded_rect(l, w, r);\n}\n\n// --- Box ---\nmodule box() {\n    difference() {\n        rounded_prism(outer_l, outer_w, box_h, corner_r);\n        translate([wall, wall, floor_t])\n            rounded_prism(inner_l, inner_w, box_h, max(corner_r - wall, 0.5));\n    }\n}\n\n// --- Lid ---\nmodule lid() {\n    lip_l = inner_l - 2 * fit_clear;\n    lip_w = inner_w - 2 * fit_clear;\n    lip_r = max(corner_r - wall - fit_clear, 0.5);\n\n    union() {\n        // Flat top\n        rounded_prism(outer_l, outer_w, lid_t, corner_r);\n        // Lip that inserts into box\n        translate([wall + fit_clear, wall + fit_clear, -lip_h])\n            difference() {\n                rounded_prism(lip_l, lip_w, lip_h, lip_r);\n                translate([lip_t, lip_t, -0.1])\n                    rounded_prism(lip_l - 2 * lip_t, lip_w - 2 * lip_t,\n                                  lip_h + 0.2, max(lip_r - lip_t, 0.3));\n            }\n    }\n}\n\n// --- Place parts side by side ---\nbox();\ntranslate([0, outer_w + 10, lip_h])\n    lid();\n```",
+   "gel_comb_10well": "```openscad\n// --- Parameters ---\nwell_count   = 10;\nwell_width   = 1.5;    // slot width (mm)\nwell_depth   = 4;      // slot depth (mm)\nwell_length  = 60;     // slot length (mm)\nwell_spacing = 5;      // center-to-center spacing (mm)\nwall         = 3;      // outer wall thickness (mm)\nbase_thick   = 2;      // solid base thickness (mm)\nhandle_len   = 40;     // handle length (mm)\nhandle_wid   = 20;     // handle width (mm)\nhandle_hole  = 8;      // hanging hole diameter (mm)\n$fn          = 64;\n\n// --- Derived ---\nblock_len = (well_count - 1) * well_spacing + well_width + 2 * wall;\nblock_wid = well_length + 2 * wall;\nblock_hgt = well_depth + base_thick;\n\nmodule comb() {\n    difference() {\n        union() {\n            // Main body\n            translate([-block_len/2, -block_wid/2, 0])\n                cube([block_len, block_wid, block_hgt]);\n\n            // Handle\n            translate([-handle_wid/2, -block_wid/2 - handle_len, 0])\n                cube([handle_wid, handle_len + 1, block_hgt]);\n        }\n\n        // Wells\n        for (i = [0 : well_count - 1]) {\n            x = (i - (well_count - 1) / 2) * well_spacing;\n            translate([x - well_width/2, -well_length/2, base_thick])\n                cube([well_width, well_length, well_depth + 0.1]);\n        }\n\n        // Hanging hole in handle\n        translate([0, -block_wid/2 - handle_len/2, -0.1])\n            cylinder(d = handle_hole, h = block_hgt + 0.2);\n    }\n}\n\ncomb();\n```",
+   "hose_barb_reducer_8_5": "```openscad\n// Straight hose-barb reducer: 8 mm ID tubing <-> 5 mm ID tubing\n// Category: quick fixes. A revolved sawtooth profile (rotate_extrude) with a 3 mm bore.\n// Print: PETG, upright, 0.12 mm layers, 100 % infill. For low-pressure lines only\n// (aspiration, aquarium pumps); FDM parts can weep - test before trusting it.\n// SPDX-License-Identifier: CERN-OHL-P-2.0\n\n$fn = 96;\n\n// --- Parameters (all mm) ---------------------------------------------------\nbore_d       = 3;    // through-bore diameter\nbarb_base_d  = 7.6;  // barb crest diameter, 8 mm ID side (slip fit)\nbarb_tip_d   = 4.6;  // barb crest diameter, 5 mm ID side (slip fit)\nbarb_len     = 14;   // length of each barbed section\nbarb_count   = 3;    // number of barbs per section\ncollar_d     = 11;   // stop collar diameter\ncollar_t     = 2;    // stop collar thickness\nstem_d       = 6;    // central stem diameter\n$fa = 2;\n$fs = 0.4;\n\n// --- Derived values --------------------------------------------------------\nbore_r  = bore_d / 2;\ncollar_r = collar_d / 2;\nstem_r   = stem_d / 2;\ntotal_h  = 2 * collar_t + 2 * barb_len;\n\n// --- 2-D profile for rotate_extrude ----------------------------------------\n// The profile is drawn in the (r, z) plane; rotate_extrude sweeps it\n// around the Z axis.  Every point must have r >= bore_r.\n\nmodule barb_section(base_d, tip_d, length, count) {\n    // Generates a sawtooth barb profile as a 2-D polygon.\n    // Returns a list of [r, z] points forming one barb section.\n    seg_h = length / count;\n    base_r = base_d / 2;\n    tip_r  = tip_d  / 2;\n    pts = [];\n    for (i = [0 : count - 1]) {\n        z0 = i * seg_h;\n        // ramp up (gentle taper from base to tip)\n        pts = concat(pts, [[base_r, z0], [tip_r, z0 + seg_h * 0.85]]);\n        // sharp shoulder back to base (the gripping edge)\n        pts = concat(pts, [[base_r, z0 + seg_h]]);\n    }\n    polygon(pts);\n}\n\nmodule profile_2d() {\n    difference() {\n        union() {\n            // Bottom collar\n            translate([bore_r, 0])\n                square([collar_r - bore_r, collar_t]);\n\n            // Lower barb section (8 mm ID side) \u2014 base at collar top\n            translate([0, collar_t])\n                barb_section(barb_base_d, barb_tip_d, barb_len, barb_count);\n\n            // Fill between barbs and stem (solid core)\n            translate([bore_r, collar_t])\n                square([stem_r - bore_r, barb_len]);\n\n            // Central stem\n            translate([bore_r, collar_t + barb_len])\n                square([stem_r - bore_r, 2 * barb_len]);\n\n            // Upper barb section (5 mm ID side) \u2014 inverted\n            translate([0, collar_t + barb_len])\n                mirror([0, 1, 0])\n                    barb_section(barb_tip_d, barb_base_d, barb_len, barb_count);\n\n            // Top collar\n            translate([bore_r, total_h - collar_t])\n                square([collar_r - bore_r, collar_t]);\n        }\n        // Bore through the entire part\n        translate([0, -1])\n            square([bore_r, total_h + 2]);\n    }\n}\n\n// --- 3-D solid -------------------------------------------------------------\nmodule hose_barb_reducer() {\n    rotate_extrude(angle = 360, convexity = 10)\n        profile_2d();\n}\n\n// --- Render ----------------------------------------------------------------\nhose_barb_reducer();\n```",
+   "lab_funnel_60mm": "```openscad\n// \u2500\u2500 Parameters \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n$fa = 1;\n$fs = 0.4;\n\ntop_dia     = 60;    // outer diameter at rim (mm)\ncone_h      = 45;    // cone height (mm)\nwall        = 2.0;   // wall thickness (mm)\nspout_od    = 8;     // spout outer diameter (mm)\nspout_len   = 40;    // spout length (mm)\nrim_w       = 1.5;   // extra rim width beyond cone (mm)\nrim_h       = 2;     // rim lip height (mm)\nlip_h       = 1;     // spout tip lip height (mm)\nlip_extra   = 1;     // spout lip radial extra (mm)\n\n// \u2500\u2500 Derived values \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntop_r  = top_dia / 2;\nbot_r  = spout_od / 2;\ncone_r = top_r - wall;\n\n// \u2500\u2500 Funnel body \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule funnel() {\n    difference() {\n        union() {\n            // outer cone\n            cylinder(h = cone_h, r1 = bot_r, r2 = top_r);\n            // spout tube\n            translate([0, 0, -spout_len])\n                cylinder(h = spout_len + 0.01, r = bot_r);\n            // rim lip\n            translate([0, 0, cone_h - rim_h])\n                cylinder(h = rim_h, r = top_r + rim_w);\n            // spout tip lip\n            translate([0, 0, -spout_len])\n                cylinder(h = lip_h, r = bot_r + lip_extra);\n        }\n        // inner cone cavity\n        translate([0, 0, -0.01])\n            cylinder(h = cone_h + 0.02,\n                     r1 = bot_r - wall,\n                     r2 = cone_r);\n        // spout bore\n        translate([0, 0, -spout_len - 0.01])\n            cylinder(h = spout_len + 0.02,\n                     r  = bot_r - wall);\n    }\n}\n\nfunnel();\n```",
+   "micropestle_1p5ml": "```openscad\n// Micropestle for grinding tissue in a 1.5 mL microcentrifuge tube\n// Category: tools. Handle with grip grooves + cone matching the tube's conical tip.\n// Print: PETG or PLA, standing upright, 0.12-0.15 mm layers, 100 % infill.\n// SPDX-License-Identifier: CERN-OHL-P-2.0\n\n/* [Main Dimensions] */\n// Total length of the pestle\ntotal_length = 60;\n// Diameter of the handle\nhandle_dia = 8;\n// Diameter of the grinding tip (must fit inside tube neck)\ntip_dia = 3.5;\n// Length of the grinding tip\ntip_length = 10;\n\n/* [Grip Details] */\n// Number of grooves on the handle\ngroove_count = 6;\n// Depth of the grip grooves\ngroove_depth = 0.8;\n// Width of the grip grooves\ngroove_width = 1.5;\n\n/* [Quality] */\n// Facet count for smooth curves\n$fn = 64;\n\n// --- Internal Logic ---\n\n// Calculate tip radius\ntip_r = tip_dia / 2;\n// Calculate handle radius\nhandle_r = handle_dia / 2;\n\n// Transition zone length (taper from handle to tip)\n// We leave a small straight section at the top of the tip for stability\ntransition_len = 5;\n// Straight shaft length\nshaft_len = total_length - tip_length - transition_len;\n\n// Start Z for the transition (bottom of the handle taper)\nz_transition_start = tip_length;\n// End Z for the transition (top of the taper)\nz_transition_end = tip_length + transition_len;\n\nmodule pestle() {\n    union() {\n        // 1. Grinding Tip (Cone)\n        // A cone that matches the 60-degree angle of a standard microcentrifuge tube\n        // Height = radius / tan(30) = radius * 1.732\n        cone_h = tip_r * 1.732;\n        \n        // Ensure the cone height doesn't exceed the defined tip length\n        // If the tip length is longer than the natural cone, we add a small cylinder\n        translate([0, 0, 0]) {\n            cylinder(h = cone_h, r1 = 0, r2 = tip_r);\n            \n            if (tip_length > cone_h) {\n                translate([0, 0, cone_h]) {\n                    cylinder(h = tip_length - cone_h, r = tip_r);\n                }\n            }\n        }\n\n        // 2. Transition Taper\n        // Smoothly widens from the tip to the handle\n        translate([0, 0, z_transition_start]) {\n            cylinder(h = transition_len, r1 = tip_r, r2 = handle_r);\n        }\n\n        // 3. Handle Shaft\n        // The main body, extending up to total_length\n        // We subtract the transition length from the total height to position it correctly\n        translate([0, 0, z_transition_end]) {\n            cylinder(h = total_length - z_transition_end, r = handle_r);\n        }\n    }\n}\n\n// --- Grip Grooves (Subtractive) ---\n// We generate rings that are subtracted from the handle to create grip texture\nmodule grip_grooves() {\n    // Start the grooves slightly above the transition to ensure a solid base\n    // and end them slightly below the top of the handle\n    groove_start_z = z_transition_end + 2;\n    groove_end_z = total_length - 2;\n    \n    // Calculate spacing\n    available_len = groove_end_z - groove_start_z;\n    spacing = available_len / (groove_count + 1);\n    \n    for (i = [1 : groove_count]) {\n        z_pos = groove_start_z + (i * spacing);\n        \n        translate([0, 0, z_pos]) {\n            // Create a torus-like shape using a rotated cylinder or difference\n            // Using a simple cylinder subtraction with a larger inner radius is easier in OpenSCAD\n            // We subtract a \"ring\" shape.\n            \n            // Outer radius is larger than handle to ensure clean cut\n            // Inner radius is handle_r - groove_depth\n            difference() {\n                // The cutting tool: a cylinder with a large enough diameter\n                cylinder(h = groove_width, r = handle_r + 1);\n                \n                // The void: the part of the cylinder we want to keep (the handle core)\n                translate([0, 0, -0.1]) // -0.1 to ensure full cut through\n                    cylinder(h = groove_width + 0.2, r = handle_r - groove_depth);\n            }\n        }\n    }\n}\n\n// --- Final Assembly ---\n\n// To print standing upright, the tip is at Z=0.\n// We apply the difference to create the grooves.\ndifference() {\n    pestle();\n    grip_grooves();\n}\n\n// Optional: Add a chamfer to the top edge for easier handling\n// This is done by intersecting the top part with a chamfer shape, \n// but for simplicity in this script, we leave the top flat or rounded \n// depending on user preference (slicers usually handle top edges well).\n```",
+   "mini_gel_tank": "```openscad\n// \u2500\u2500 Parameters \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n$fa = 1;\n$fs = 0.4;\n\ntank_length   = 120;   // outer length (X)\ntank_width    =  60;   // outer width  (Y)\ntank_height   =  40;   // outer height (Z)\nwall          =   3;   // wall thickness\nfloor_t       =   3;   // floor thickness\ngel_width     =  20;   // central gel platform width\ngel_height    =  10;   // gel platform height above floor\nchamber_len   = (tank_length - 2*wall - gel_width) / 2;  // each buffer chamber length\nelectrode_d   =   2;   // electrode wire hole diameter\nelectrode_z   =  20;   // electrode hole centre height\nelectrode_y   =  30;   // electrode hole Y position (centred)\nfillet_r      =   2;   // internal corner fillet radius\nlid_lip       =   2;   // lip depth for snap-fit lid\nlid_clear     = 0.3;   // lid clearance\n\n// \u2500\u2500 Modules \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\nmodule rounded_box(l, w, h, r) {\n    hull() {\n        for (x = [r, l - r], y = [r, w - r])\n            translate([x, y, 0]) cylinder(r = r, h = h);\n    }\n}\n\nmodule tank_body() {\n    difference() {\n        // outer shell\n        rounded_box(tank_length, tank_width, tank_height, fillet_r);\n\n        // inner cavity\n        translate([wall, wall, floor_t])\n            rounded_box(tank_length - 2*wall,\n                        tank_width  - 2*wall,\n                        tank_height,\n                        fillet_r);\n\n        // electrode wire holes \u2013 left wall\n        translate([-1, electrode_y, electrode_z])\n            rotate([0, 90, 0])\n                cylinder(d = electrode_d, h = wall + 2);\n\n        // electrode wire holes \u2013 right wall\n        translate([tank_length - wall - 1, electrode_y, electrode_z])\n            rotate([0, 90, 0])\n                cylinder(d = electrode_d, h = wall + 2);\n\n        // drain hole \u2013 bottom centre of each chamber\n        for (cx = [wall + chamber_len/2,\n                   tank_length - wall - chamber_len/2])\n            translate([cx, tank_width/2, -1])\n                cylinder(d = 4, h = floor_t + 2);\n    }\n}\n\nmodule gel_platform() {\n    // raised platform in the centre to hold the gel cassette\n    translate([wall + chamber_len, wall, floor_t])\n        cube([gel_width,\n              tank_width - 2*wall,\n              gel_height]);\n}\n\nmodule electrode_ridges() {\n    // small horizontal ridges inside each chamber to keep wires in place\n    ridge_h = 1.5;\n    ridge_d = 1.5;\n    for (side = [0, 1]) {\n        x_pos = side == 0 ? wall : tank_length - wall - ridge_d;\n        for (z_off = [-5, 0, 5]) {\n            translate([x_pos,\n                       electrode_y - 8,\n                       electrode_z + z_off - ridge_h/2])\n                cube([ridge_d, 16, ridge_h]);\n        }\n    }\n}\n\nmodule lid_lip_ring() {\n    // inner lip around the top edge for a snap-fit lid\n    difference() {\n        translate([wall + lid_clear,\n                   wall + lid_clear,\n                   tank_height - lid_lip])\n            rounded_box(tank_length - 2*(wall + lid_clear),\n                        tank_width  - 2*(wall + lid_clear),\n                        lid_lip,\n                        fillet_r);\n        translate([wall + lid_clear + 1.5,\n                   wall + lid_clear + 1.5,\n                   tank_height - lid_lip - 1])\n            rounded_box(tank_length - 2*(wall + lid_clear + 1.5),\n                        tank_width  - 2*(wall + lid_clear + 1.5),\n                        lid_lip + 2,\n                        fillet_r);\n    }\n}\n\nmodule lid() {\n    // separate flat lid with a plug that fits inside the lip\n    difference() {\n        union() {\n            // flat top\n            rounded_box(tank_length, tank_width, 3, fillet_r);\n            // plug\n            translate([wall + lid_clear + 0.1,\n                       wall + lid_clear + 0.1,\n                       -lid_lip])\n                rounded_box(tank_length - 2*(wall + lid_clear + 0.1),\n                            tank_width  - 2*(wall + lid_clear + 0.1),\n                            lid_lip,\n                            fillet_r);\n        }\n        // wire pass-through slots in the lid\n        for (x = [wall + chamber_len/2,\n                  tank_length - wall - chamber_len/2])\n            translate([x - ",
+   "nema17_motor_bracket": "```openscad\n// ---------------------------------------------------------------------------\n// Parameters\n// ---------------------------------------------------------------------------\n$fa = 1;\n$fs = 0.4;\n\n// NEMA 17 interface\nnema_bolt_spacing = 31;   // M3 hole pattern, square\nnema_bolt_hole    = 3.4;  // M3 clearance\nnema_pilot_dia    = 22;   // centre boss recess\nnema_pilot_depth  = 2;    // boss recess depth\nnema_shaft_dia    = 25;   // shaft / body clearance hole\n\n// Base plate\nbase_len   = 60;   // X\nbase_width = 40;   // Y\nbase_thick = 6;    // Z\nbase_hole_dia = 4.5;  // M4 clearance\nbase_hole_x   = 20;   // hole offset from centre in X\nbase_hole_y   = 12;   // hole offset from centre in Y\n\n// Vertical motor plate\nplate_thick = 6;\nplate_width = 42;   // X\nplate_height = 42;  // Z (above base top)\n\n// Gussets\ngusset_thick = 5;\ngusset_len   = 25;  // how far along the base\ngusset_height = 25; // how far up the plate\n\n// Fillet / chamfer\nedge_chamfer = 1;\n\n// ---------------------------------------------------------------------------\n// Derived\n// ---------------------------------------------------------------------------\nplate_y = -base_width/2 + plate_thick/2;  // plate sits at the -Y edge of base\nmotor_cx = 0;                              // motor centre X\nmotor_cz = base_thick + plate_height/2;   // motor centre Z\n\n// ---------------------------------------------------------------------------\n// Modules\n// ---------------------------------------------------------------------------\n\nmodule rounded_rect_2d(w, h, r) {\n    offset(r=r) offset(r=-r) square([w, h], center=true);\n}\n\nmodule base_plate() {\n    // Base plate with rounded corners\n    linear_extrude(height=base_thick)\n        translate([0, 0])\n            rounded_rect_2d(base_len, base_width, 3);\n}\n\nmodule vertical_plate() {\n    // Motor mounting plate standing at the -Y edge\n    translate([0, plate_y, base_thick])\n        linear_extrude(height=plate_height)\n            rounded_rect_2d(plate_width, plate_thick, 1);\n}\n\nmodule gusset() {\n    // Triangular gusset in the YZ plane, extruded in X\n    linear_extrude(height=gusset_thick)\n        polygon([\n            [0, 0],\n            [gusset_len, 0],\n            [0, gusset_height]\n        ]);\n}\n\nmodule gussets() {\n    // Two gussets on either side of the motor plate\n    // Left gusset\n    translate([-plate_width/2 + 2, plate_y + plate_thick/2, base_thick])\n        rotate([0, 0, 0])\n            gusset();\n    // Right gusset\n    translate([plate_width/2 - 2 - gusset_thick, plate_y + plate_thick/2, base_thick])\n        gusset();\n}\n\nmodule base_holes() {\n    // Four M4 mounting holes in the base\n    for (sx = [-1, 1], sy = [-1, 1]) {\n        translate([sx * base_hole_x, sy * base_hole_y, -1])\n            cylinder(h=base_thick + 2, d=base_hole_dia);\n    }\n}\n\nmodule motor_holes() {\n    // Holes through the vertical plate for the NEMA 17 interface\n    // The plate is oriented in XZ, holes go through in Y\n    translate([motor_cx, plate_y - plate_thick, motor_cz])\n        rotate([-90, 0, 0]) {\n            // Central shaft clearance\n            cylinder(h=plate_thick * 3, d=nema_shaft_dia);\n\n            // Pilot recess on the motor side (-Y face)\n            translate([0, 0, -0.1])\n                cylinder(h=nema_pilot_depth + 0.1, d=nema_pilot_dia);\n\n            // Four M3 bolt holes\n            for (sx = [-1, 1], sz = [-1, 1]) {\n                translate([sx * nema_bolt_spacing/2, sz * nema_bolt_spacing/2, -1])\n                    cylinder(h=plate_thick * 3, d=nema_bolt_hole);\n            }\n        }\n}\n\n// ---------------------------------------------------------------------------\n// Assembly\n// ---------------------------------------------------------------------------\n\nmodule l_bracket() {\n    difference() {\n        union() {\n            base_plate();\n            vertical_plate();\n            gussets();\n        }\n        base_holes();\n        motor_holes();\n    }\n}\n\n// ---------------------------------------------------------------------------\n// Render\n// ---------------------------------------------------------------------------\n\nl_bracket();\n```",
+   "pcr_tube_adapter": "```openscad\n// -----------------------------------------------------------------------------\n// Parameters\n// -----------------------------------------------------------------------------\n\n// 0.2 mL PCR tube (typical dimensions)\npcr_od       = 4.2;    // outer diameter of the tube body\npcr_flange_d = 5.6;    // diameter of the flange/skirt at the top\npcr_flange_t = 0.8;    // thickness of the flange\npcr_length   = 14;     // total tube length\n\n// 1.5 mL tube rack hole\nrack_hole_d  = 11.5;   // diameter of the hole in the rack\n\n// Adapter geometry\nwall         = 1.6;    // wall thickness around the PCR bore\ncollar_d     = rack_hole_d + 4;  // collar diameter (sits on top of rack)\ncollar_h     = 2;      // collar height\nbore_depth   = 10;     // depth of the PCR tube bore\ntaper_h      = 3;      // height of the conical transition\ntip_wall     = 1.2;    // wall thickness at the narrow tip\ntip_h        = 2;      // height of the narrow tip section\nclearance    = 0.2;    // extra diameter for print tolerance\n\n// Quality\n$fa = 2;\n$fs = 0.4;\n\n// -----------------------------------------------------------------------------\n// Derived values\n// -----------------------------------------------------------------------------\n\nbore_d       = pcr_od + clearance;\nbody_d       = bore_d + 2 * wall;\ntip_d        = bore_d - 1.0;          // narrow opening at the bottom\ntotal_h      = collar_h + taper_h + bore_depth + tip_h;\n\n// -----------------------------------------------------------------------------\n// Module: the adapter sleeve\n// -----------------------------------------------------------------------------\n\nmodule adapter() {\n    difference() {\n        union() {\n            // Collar (bottom \u2013 sits on the bed when printed upside down)\n            cylinder(d = collar_d, h = collar_h);\n\n            // Main body\n            translate([0, 0, collar_h])\n                cylinder(d = body_d, h = taper_h + bore_depth);\n\n            // Tapered transition from body to tip\n            translate([0, 0, collar_h + taper_h + bore_depth])\n                cylinder(d1 = body_d, d2 = tip_d + 2 * tip_wall, h = tip_h);\n        }\n\n        // PCR tube bore (from the top)\n        translate([0, 0, total_h - bore_depth])\n            cylinder(d = bore_d, h = bore_depth + 0.1);\n\n        // Flange recess at the top so the tube sits flush\n        translate([0, 0, total_h - pcr_flange_t])\n            cylinder(d = pcr_flange_d + clearance, h = pcr_flange_t + 0.1);\n\n        // Through-hole at the bottom for ejection / light path\n        translate([0, 0, -0.1])\n            cylinder(d = tip_d, h = total_h - bore_depth + 0.2);\n    }\n}\n\n// -----------------------------------------------------------------------------\n// Render\n// -----------------------------------------------------------------------------\n\nadapter();\n```",
+   "pcr_tube_rack_sbs": "```openscad\n// ---------------------------------------------------------------------------\n// Parameters\n// ---------------------------------------------------------------------------\ncols        = 12;    // tubes along X\nrows        = 8;     // tubes along Y\npitch       = 9;     // hole-to-hole spacing (mm)\nhole_d      = 5.6;   // through-hole diameter for a 0.2 mL tube skirt\nwall        = 2.0;   // material around each hole\nbase_t      = 2.0;   // floor thickness\ncorner_r    = 1.5;   // outer corner radius\nchamfer     = 3.0;   // cut corner that marks A1\n$fn         = 64;\n\n// ---------------------------------------------------------------------------\n// Derived values\n// ---------------------------------------------------------------------------\nplate_x = (cols - 1) * pitch + hole_d + 2 * wall;\nplate_y = (rows - 1) * pitch + hole_d + 2 * wall;\n\n// ---------------------------------------------------------------------------\n// Helpers\n// ---------------------------------------------------------------------------\nmodule rounded_rect(x, y, r) {\n    hull()\n        for (sx = [-1, 1], sy = [-1, 1])\n            translate([sx * (x / 2 - r), sy * (y / 2 - r)])\n                circle(r = r);\n}\n\nmodule plate_outline() {\n    difference() {\n        rounded_rect(plate_x, plate_y, corner_r);\n        // chamfer the front-left corner (A1)\n        translate([-plate_x / 2, plate_y / 2])\n            polygon([[0, 0], [chamfer, 0], [0, -chamfer]]);\n    }\n}\n\n// ---------------------------------------------------------------------------\n// Rack\n// ---------------------------------------------------------------------------\nmodule tube_rack() {\n    linear_extrude(height = base_t)\n        difference() {\n            plate_outline();\n            for (c = [0 : cols - 1], r = [0 : rows - 1])\n                translate([\n                    (c - (cols - 1) / 2) * pitch,\n                    (r - (rows - 1) / 2) * pitch\n                ])\n                    circle(d = hole_d);\n        }\n}\n\ntube_rack();\n```",
+   "rod_tubing_clip": "```openscad\n// --- Parameters ---\nrod_dia = 12.7;\ntube_dia = 6.0;\nwall = 2.0;\nheight = 10;\ngap_angle = 100;\n$fn = 100;\n\n// --- Derived values ---\nrod_r = rod_dia / 2;\ntube_r = tube_dia / 2;\n\nrod_or = rod_r + wall;\ntube_or = tube_r + wall;\n\n// Distance between centers to ensure a small gap between the outer walls\ncenter_dist = rod_or + tube_or + 1.0;\n\n// --- Modules ---\n\nmodule c_ring(outer_r, inner_r) {\n    difference() {\n        cylinder(h = height, r = outer_r);\n        translate([0, 0, -1])\n            cylinder(h = height + 2, r = inner_r);\n        \n        // Opening facing +X\n        rotate([0, 0, -gap_angle / 2])\n            rotate_extrude(angle = gap_angle)\n                translate([0, -1])\n                    square([outer_r * 2, height + 2]);\n    }\n}\n\nmodule bridge() {\n    // Connects the two rings along the X axis\n    // Width is slightly less than the sum of wall thicknesses to blend nicely\n    translate([0, 0, 0])\n        cube([center_dist, wall * 1.5, height], center = false);\n}\n\n// --- Main Assembly ---\n\ndifference() {\n    union() {\n        // Rod holder (Left)\n        translate([-center_dist / 2, 0, 0])\n            c_ring(rod_or, rod_r);\n            \n        // Tube holder (Right)\n        translate([center_dist / 2, 0, 0])\n            c_ring(tube_or, tube_r);\n            \n        // Connecting Bridge\n        // Positioned to span the gap between the rings\n        translate([-center_dist / 2, -wall * 0.75, 0])\n            cube([center_dist, wall * 1.5, height]);\n    }\n\n    // Cutouts to ensure the inner holes are clear and the bridge doesn't block them\n    \n    // Clear the rod hole\n    translate([-center_dist / 2, 0, -1])\n        cylinder(h = height + 2, r = rod_r);\n        \n    // Clear the tube hole\n    translate([center_dist / 2, 0, -1])\n        cylinder(h = height + 2, r = tube_r);\n}\n```",
+   "seed_sowing_template": "```openscad\n// --- Parameters ---\npetri_diameter = 90;       // Inner diameter of the Petri dish\nclearance = 0.5;           // Gap between template and dish wall\nthickness = 2.0;           // Thickness of the template\ngrid_count = 7;            // 7 x 7 grid\ngrid_spacing = 10;         // Distance between hole centers\nhole_diameter = 3.0;       // Diameter of the sowing holes\nhandle_length = 40;        // Length of the handle\nhandle_width = 15;         // Width of the handle\n$fn = 64;                  // Smooth curves\n\n// --- Derived Values ---\ndisc_diameter = petri_diameter - clearance;\ngrid_span = (grid_count - 1) * grid_spacing;\n\n// --- Modules ---\n\nmodule template_disc() {\n    cylinder(d = disc_diameter, h = thickness);\n}\n\nmodule handle() {\n    // Position the handle to extend from the edge of the disc\n    translate([0, -disc_diameter/2 - handle_length/2 + 5, 0])\n        linear_extrude(height = thickness)\n            offset(r=3) // Rounded corners for the handle\n                square([handle_width - 6, handle_length - 6], center=true);\n}\n\nmodule grid_holes() {\n    // Generate the 7x7 grid of holes\n    for (x = [0 : grid_count - 1]) {\n        for (y = [0 : grid_count - 1]) {\n            // Calculate position relative to the center\n            px = (x - (grid_count - 1) / 2) * grid_spacing;\n            py = (y - (grid_count - 1) / 2) * grid_spacing;\n            \n            translate([px, py, -1])\n                cylinder(d = hole_diameter, h = thickness + 2);\n        }\n    }\n}\n\nmodule finger_hole() {\n    // A hole in the handle for hanging or gripping\n    translate([0, -disc_diameter/2 - handle_length + 10, -1])\n        cylinder(d = 6, h = thickness + 2);\n}\n\n// --- Main Assembly ---\n\ndifference() {\n    union() {\n        template_disc();\n        handle();\n    }\n    \n    grid_holes();\n    finger_hole();\n}\n```",
+   "slide_drying_rack": "```openscad\n// Drying rack for 10 microscope slides (75 x 25 x 1 mm) standing on edge\n// Category: benchware. Block with parallel slots; prints without supports.\n// Print: PLA or PETG, 0.2 mm layers, 20 % infill. Check slot width with a real slide.\n// SPDX-License-Identifier: CERN-OHL-P-2.0\n\n/* [Slide dimensions] */\nslide_length = 75;   // mm, long edge of slide\nslide_height = 25;   // mm, short edge of slide\nslide_thickness = 1; // mm\n\n/* [Rack parameters] */\nnum_slides = 10;\nslot_width = 1.4;    // mm, slightly wider than slide for easy insertion\nslot_depth = 12;     // mm, how deep the slide sits in the slot\nend_wall = 5;        // mm, wall thickness at each end\ndivider = 3;         // mm, material between adjacent slots\nbase_height = 3;     // mm, solid base below slots\ncorner_radius = 3;   // mm, rounding on vertical corners\n\n/* [Hidden] */\n$fn = 32;\neps = 0.01;\n\n// Computed dimensions\nslot_pitch = slot_width + divider;\nblock_length = 2 * end_wall + (num_slides - 1) * slot_pitch + slot_width;\nblock_width = slide_length + 2 * end_wall;\nblock_height = base_height + slot_depth;\n\nmodule rounded_block(l, w, h, r) {\n    hull() {\n        for (x = [r, l - r], y = [r, w - r])\n            translate([x, y, 0])\n                cylinder(h = h, r = r);\n    }\n}\n\nmodule drying_rack() {\n    difference() {\n        // Main block with rounded vertical edges\n        rounded_block(block_length, block_width, block_height, corner_radius);\n\n        // Slots for slides\n        for (i = [0 : num_slides - 1]) {\n            x_pos = end_wall + i * slot_pitch;\n            translate([x_pos, end_wall, base_height])\n                cube([slot_width, slide_length + 2 * end_wall, slot_depth + eps]);\n        }\n\n        // Small chamfer on top edges of slots for easy slide insertion\n        for (i = [0 : num_slides - 1]) {\n            x_pos = end_wall + i * slot_pitch;\n            // Chamfer at front\n            hull() {\n                translate([x_pos - eps, end_wall - eps, block_height - 1])\n                    cube([slot_width + 2 * eps, eps, 1 + eps]);\n                translate([x_pos - 0.5, end_wall - 0.5, block_height])\n                    cube([slot_width + 1, eps, eps]);\n            }\n            // Chamfer at back\n            hull() {\n                translate([x_pos - eps, block_width - end_wall, block_height - 1])\n                    cube([slot_width + 2 * eps, eps, 1 + eps]);\n                translate([x_pos - 0.5, block_width - end_wall + 0.5, block_height])\n                    cube([slot_width + 1, eps, eps]);\n            }\n        }\n    }\n}\n\ndrying_rack();\n```",
+   "stirrer_fan_housing": "```openscad\n// -----------------------------------------------------------------------------\n// Parameters\n// -----------------------------------------------------------------------------\nfan_size        = 80;    // fan frame width/height (mm)\nfan_thickness   = 25;    // fan frame thickness (mm)\nfan_screw_pitch = 71.5;  // distance between diagonal mounting holes (mm)\nfan_screw_d     = 4.5;   // fan mounting screw clearance hole (mm)\nfan_screw_head  = 8.0;   // fan mounting screw head counterbore (mm)\nfan_screw_cbore = 2.0;   // counterbore depth (mm)\n\nmagnet_d        = 10;    // magnet diameter (mm)\nmagnet_h        = 3;     // magnet height (mm)\nmagnet_clear    = 0.3;   // magnet pocket clearance (mm)\nmagnet_r        = 12;    // radius from centre to magnet centre (mm)\n\ntop_t           = 3;     // top plate thickness (mm)\nwall_t          = 2.4;   // side wall thickness (mm)\nbase_t          = 2.4;   // bottom plate thickness (mm)\nbox_h           = 30;    // total height (mm)\ncorner_r        = 4;     // outer corner radius (mm)\nchamfer         = 1;     // bottom edge chamfer (mm)\n\npcb_t           = 1.6;   // controller PCB thickness (mm)\npcb_w           = 40;    // controller PCB width (mm)\npcb_d           = 25;    // controller PCB depth (mm)\npcb_hole_pitch  = 34;    // controller PCB mounting hole pitch (mm)\npcb_hole_d      = 3;     // controller PCB mounting hole (mm)\npcb_boss_d      = 7;     // controller PCB boss diameter (mm)\npcb_boss_h      = 5;     // controller PCB boss height (mm)\n\njack_w          = 12;    // DC jack cutout width (mm)\njack_h          = 11;    // DC jack cutout height (mm)\nswitch_w        = 12;    // rocker switch cutout width (mm)\nswitch_h        = 19;    // rocker switch cutout height (mm)\nvent_d          = 3;     // vent hole diameter (mm)\nvent_pitch      = 6;     // vent hole pitch (mm)\n$fn             = 64;\n\n// -----------------------------------------------------------------------------\n// Helpers\n// -----------------------------------------------------------------------------\nmodule rounded_rect(w, d, r) {\n    offset(r = r)\n        square([w - 2 * r, d - 2 * r], center = true);\n}\n\nmodule rounded_box(w, d, h, r) {\n    linear_extrude(height = h)\n        rounded_rect(w, d, r);\n}\n\n// -----------------------------------------------------------------------------\n// Main body\n// -----------------------------------------------------------------------------\nouter_w = fan_size + 2 * wall_t;\nouter_d = fan_size + 2 * wall_t;\ninner_w = fan_size + 0.4;\ninner_d = fan_size + 0.4;\n\nmodule housing() {\n    difference() {\n        union() {\n            // outer shell\n            rounded_box(outer_w, outer_d, box_h, corner_r);\n\n            // bottom chamfer (subtract later)\n        }\n\n        // inner cavity (fan + magnet space)\n        translate([0, 0, top_t])\n            rounded_box(inner_w, inner_d, box_h - top_t - base_t, corner_r - wall_t);\n\n        // fan mounting screw holes (through top plate)\n        for (sx = [-1, 1], sy = [-1, 1]) {\n            translate([sx * fan_screw_pitch / 2, sy * fan_screw_pitch / 2, -0.1])\n                cylinder(d = fan_screw_d, h = top_t + 0.2);\n            // counterbore from outside (top = bed side)\n            translate([sx * fan_screw_pitch / 2, sy * fan_screw_pitch / 2, -0.1])\n                cylinder(d = fan_screw_head, h = fan_screw_cbore + 0.1);\n        }\n\n        // magnet pockets (in the top plate, accessible from inside)\n        for (a = [0, 120, 240]) {\n            rotate([0, 0, a])\n                translate([magnet_r, 0, top_t - magnet_h - 0.1])\n                    cylinder(d = magnet_d + magnet_clear, h = magnet_h + 0.2);\n        }\n\n        // vent holes in the top plate (airflow over electronics)\n        vent_area_r = fan_size / 2 - 5;\n        for (a = [0 : 30 : 330]) {\n            rotate([0, 0, a])\n                translate([vent_area_r * 0.6, 0, -0.1])\n                    cylinder(d = vent_d, h = top_t + 0.2);\n        }\n        for (a = [15 : 30 : 345]) {\n            rotate([0, 0, a])\n                translate([vent_area_r * 0.35, ",
+   "tube_rack_1p5ml": "```openscad\n// \u2500\u2500 Parameters \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ncols        = 6;      // tubes along X\nrows        = 4;      // tubes along Y\ntube_d      = 10.5;   // tube outer diameter (mm)\ntube_h      = 44;     // tube height (mm)\nhole_depth  = 38;     // blind-hole depth (mm)\nwall        = 2.5;    // minimum wall between holes / to edge (mm)\nfloor_t     = 2.5;    // solid floor thickness (mm)\nchamfer     = 0.8;    // 45\u00b0 lead-in chamfer at hole mouth (mm)\n$fn         = 64;\n\n// \u2500\u2500 Derived dimensions \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\npitch       = tube_d + wall;\nblock_x     = cols * pitch + wall;\nblock_y     = rows * pitch + wall;\nblock_z     = floor_t + hole_depth;\n\n// \u2500\u2500 Module \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nmodule tube_rack() {\n    difference() {\n        // Solid block\n        cube([block_x, block_y, block_z]);\n\n        // Blind holes with chamfered mouths\n        for (c = [0 : cols - 1], r = [0 : rows - 1]) {\n            x = wall / 2 + tube_d / 2 + c * pitch;\n            y = wall / 2 + tube_d / 2 + r * pitch;\n\n            // Main cylindrical hole\n            translate([x, y, floor_t])\n                cylinder(h = hole_depth + 1, d = tube_d);\n\n            // 45\u00b0 lead-in chamfer at the top face\n            translate([x, y, block_z - chamfer])\n                cylinder(h = chamfer + 0.01,\n                         d1 = tube_d,\n                         d2 = tube_d + 2 * chamfer);\n        }\n    }\n}\n\n// \u2500\u2500 Render \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ntube_rack();\n```"
+  }
+ },
+ "overlap": {
+  "qwen4 vs references": {
+   "check": "overlap",
+   "runs": [
+    "gpu-qwen4-fp8-s0",
+    "gpu-qwen4-fp8-s1",
+    "gpu-qwen4-fp8-s2",
+    "gpu-qwen4-fp8-s3"
+   ],
+   "model": null,
+   "answers": [],
+   "answer_designs": 0,
+   "summary": {
+    "items": 45,
+    "specific_lines_total": 542,
+    "shared_total": 3,
+    "items_with_any": 3,
+    "items_with_3_or_more": 0,
+    "shared_mean": 0.067,
+    "shared_median": 0,
+    "shared_max": 1,
+    "null_mean_share": 0.0002
+   },
+   "rows": [
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "tube_rack_1p5ml",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "gel_comb_10well",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 11,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "stirrer_fan_housing",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "tube_rack_1p5ml",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "gel_comb_10well",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 11,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "dshaft_knob_6mm",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 19,
+     "shared": 1,
+     "share": 0.0526,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, -eps])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "stirrer_fan_housing",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "tube_rack_1p5ml",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "gel_comb_10well",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 11,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "stirrer_fan_housing",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "conical_rack_50ml",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "micropestle_1p5ml",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_adapter",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "nema17_motor_bracket",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 21,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "conical_rack_50ml",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "micropestle_1p5ml",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_adapter",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "nema17_motor_bracket",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 21,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "conical_rack_50ml",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "micropestle_1p5ml",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_adapter",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "nema17_motor_bracket",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 21,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "slide_drying_rack",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 8,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "lab_funnel_60mm",
+     "sample": 0,
+     "attempt": 2,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 16,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "enclosure_box_and_lid",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 14,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "slide_drying_rack",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 8,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "lab_funnel_60mm",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0035,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 16,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "enclosure_box_and_lid",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 14,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "slide_drying_rack",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 8,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "lab_funnel_60mm",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0035,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 16,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "enclosure_box_and_lid",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 14,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "seed_sowing_template",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "rod_tubing_clip",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "seed_sowing_template",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "rod_tubing_clip",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 13,
+     "shared": 1,
+     "share": 0.0769,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "circle(d = rod_id);"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "mini_gel_tank",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 8,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "seed_sowing_template",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "rod_tubing_clip",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 13,
+     "shared": 1,
+     "share": 0.0769,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "circle(d = rod_id);"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "mini_gel_tank",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 8,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    }
+   ]
+  },
+  "gemma-4-26B vs references": {
+   "check": "overlap",
+   "runs": [
+    "main-tiiny"
+   ],
+   "model": "tiiny/google/gemma-4-26B-A4B-it",
+   "answers": [],
+   "answer_designs": 0,
+   "summary": {
+    "items": 28,
+    "specific_lines_total": 330,
+    "shared_total": 0,
+    "items_with_any": 0,
+    "items_with_3_or_more": 0,
+    "shared_mean": 0,
+    "shared_median": 0.0,
+    "shared_max": 0,
+    "null_mean_share": 0.0
+   },
+   "rows": [
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "tube_rack_1p5ml",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 0,
+     "attempt": 2,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "gel_comb_10well",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 11,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "micropestle_1p5ml",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_adapter",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 16,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "rod_tubing_clip",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "stirrer_fan_housing",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "seed_sowing_template",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "tube_rack_1p5ml",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "conical_rack_50ml",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "gel_comb_10well",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 11,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "seed_sowing_template",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_adapter",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 16,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "enclosure_box_and_lid",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 14,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "tube_rack_1p5ml",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "slide_drying_rack",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 8,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "micropestle_1p5ml",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "seed_sowing_template",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "dshaft_knob_6mm",
+     "sample": 2,
+     "attempt": 2,
+     "specific_lines": 19,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_adapter",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 9,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 16,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "rod_tubing_clip",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 13,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "stirrer_fan_housing",
+     "sample": 2,
+     "attempt": 2,
+     "specific_lines": 12,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "enclosure_box_and_lid",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 14,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "mini_gel_tank",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 8,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    }
+   ]
+  },
+  "qwen4 vs references + hosted passing designs": {
+   "check": "overlap",
+   "runs": [
+    "gpu-qwen4-fp8-s0",
+    "gpu-qwen4-fp8-s1",
+    "gpu-qwen4-fp8-s2",
+    "gpu-qwen4-fp8-s3"
+   ],
+   "model": null,
+   "answers": [
+    "main-claude",
+    "lang-claude",
+    "ceiling-opus"
+   ],
+   "answer_designs": 57,
+   "summary": {
+    "items": 45,
+    "specific_lines_total": 4450,
+    "shared_total": 88,
+    "items_with_any": 32,
+    "items_with_3_or_more": 14,
+    "shared_mean": 1.956,
+    "shared_median": 1,
+    "shared_max": 8,
+    "null_mean_share": 0.0001
+   },
+   "rows": [
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "tube_rack_1p5ml",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 93,
+     "shared": 2,
+     "share": 0.0215,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// Build the rack",
+      "cube([block_length, block_width, block_height], center = true);"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "gel_comb_10well",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 81,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "stirrer_fan_housing",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 118,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "tube_rack_1p5ml",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 93,
+     "shared": 4,
+     "share": 0.043,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cube([block_length, block_width, block_height], center = true);",
+      "pitch_x = 16; // centre-to-centre spacing along X (mm)",
+      "pitch_y = 16; // centre-to-centre spacing along Y (mm)",
+      "rows = 4; // number of rows (along Y)"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "gel_comb_10well",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 81,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "dshaft_knob_6mm",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 131,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "stirrer_fan_housing",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 118,
+     "shared": 1,
+     "share": 0.0085,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// Outer solid box"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "tube_rack_1p5ml",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 93,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "gel_comb_10well",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 81,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s0",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "stirrer_fan_housing",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 118,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "conical_rack_50ml",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 94,
+     "shared": 2,
+     "share": 0.0213,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "plate_x = 130; // Plate length (X)",
+      "plate_y = 90; // Plate width (Y)"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "micropestle_1p5ml",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 75,
+     "shared": 1,
+     "share": 0.0133,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, handle_height])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_adapter",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 62,
+     "shared": 1,
+     "share": 0.0161,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, collar_h])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "nema17_motor_bracket",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 155,
+     "shared": 2,
+     "share": 0.0129,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "rotate([-90, 0, 0])",
+      "rotate([90, 0, 90])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "conical_rack_50ml",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 94,
+     "shared": 3,
+     "share": 0.0319,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cube([plate_x, plate_y, plate_t]);",
+      "plate_x = 130; // Plate length (X)",
+      "plate_y = 90; // Plate width (Y)"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "micropestle_1p5ml",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 75,
+     "shared": 1,
+     "share": 0.0133,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, tip_center_z])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_adapter",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 62,
+     "shared": 1,
+     "share": 0.0161,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, collar_h])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "nema17_motor_bracket",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 155,
+     "shared": 2,
+     "share": 0.0129,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "rotate([-90, 0, 0])",
+      "rotate([90, 0, 90])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "conical_rack_50ml",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 94,
+     "shared": 3,
+     "share": 0.0319,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "plate_x = 130; // Plate length (X)",
+      "plate_y = 90; // Plate width (Y)",
+      "plate_z = 4; // Plate thickness"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "micropestle_1p5ml",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 75,
+     "shared": 1,
+     "share": 0.0133,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, handle_h])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_adapter",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 62,
+     "shared": 2,
+     "share": 0.0323,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// Through-bore, open at both ends",
+      "translate([0, 0, collar_h])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s1",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "nema17_motor_bracket",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 155,
+     "shared": 2,
+     "share": 0.0129,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "rotate([-90, 0, 0])",
+      "rotate([90, 0, 90])"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "slide_drying_rack",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 88,
+     "shared": 3,
+     "share": 0.0341,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// Slot dimensions",
+      "// Slot layout",
+      "for (i = [0 : num_slots - 1]) {"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "lab_funnel_60mm",
+     "sample": 0,
+     "attempt": 2,
+     "specific_lines": 99,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 122,
+     "shared": 2,
+     "share": 0.0164,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cylinder(h = collar_h, d = collar_d);",
+      "cylinder(h = total_h + 2, d = bore_d);"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "enclosure_box_and_lid",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 120,
+     "shared": 5,
+     "share": 0.0417,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// ---- Layout ----",
+      "cube([box_x, box_y, box_z]);",
+      "cube([lid_x, lid_y, lid_t]);",
+      "module box() {",
+      "module lid() {"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "slide_drying_rack",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 88,
+     "shared": 2,
+     "share": 0.0227,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cube([base_length, base_width, base_height], center = true);",
+      "for (i = [0 : num_slots - 1]) {"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "lab_funnel_60mm",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 99,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 122,
+     "shared": 3,
+     "share": 0.0246,
+     "null_mean_share": 0.0011,
+     "shared_lines": [
+      "collar_d = 12; // collar diameter",
+      "collar_h = 5; // collar height",
+      "cylinder(h = collar_h, d = collar_d);"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "enclosure_box_and_lid",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 120,
+     "shared": 8,
+     "share": 0.0667,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cube([box_x, box_y, box_z]);",
+      "cube([lid_x, lid_y, lid_t]);",
+      "gap = 10; // gap between parts on the bed",
+      "lid_t = 2; // lid plate thickness",
+      "lid_x = 70; // lid plate length (X)",
+      "lid_y = 50; // lid plate width (Y)",
+      "module box() {",
+      "module lid() {"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "slide_drying_rack",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 88,
+     "shared": 1,
+     "share": 0.0114,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "for (i = [0 : num_slots - 1]) {"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "lab_funnel_60mm",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 99,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 122,
+     "shared": 1,
+     "share": 0.0082,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cylinder(h = collar_h, d = collar_d);"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s2",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "enclosure_box_and_lid",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 120,
+     "shared": 5,
+     "share": 0.0417,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// ---- Layout ----",
+      "cube([box_x, box_y, box_z]);",
+      "cube([lid_x, lid_y, lid_t]);",
+      "module box() {",
+      "module lid() {"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 59,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "seed_sowing_template",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 71,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "rod_tubing_clip",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 122,
+     "shared": 5,
+     "share": 0.041,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// Tubing ring",
+      "bridge_w = 6; // bridge width (Y)",
+      "circle(d = rod_od);",
+      "rod_wall = 3; // rod ring wall thickness",
+      "tube_wall = 2; // tubing ring wall thickness"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 59,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0007,
+     "shared_lines": []
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "seed_sowing_template",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 71,
+     "shared": 1,
+     "share": 0.0141,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "disc_r - notch_depth,"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "rod_tubing_clip",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 122,
+     "shared": 4,
+     "share": 0.0328,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// Tubing ring",
+      "circle(d = rod_id);",
+      "circle(d = rod_od);",
+      "module profile_2d() {"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "mini_gel_tank",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 121,
+     "shared": 4,
+     "share": 0.0331,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cube([tank_x, tank_y, tank_z]);",
+      "floor = 3; // Floor thickness",
+      "rotate([0, 90, 0])",
+      "wall = 3; // Wall thickness"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 59,
+     "shared": 4,
+     "share": 0.0678,
+     "null_mean_share": 0.0007,
+     "shared_lines": [
+      "// 96 vertical through-holes",
+      "block_x = 127.76; // block length (X)",
+      "block_y = 85.48; // block width (Y)",
+      "block_z = 20; // block height (Z)"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "seed_sowing_template",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 71,
+     "shared": 1,
+     "share": 0.0141,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "disc_r - notch_depth,"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "rod_tubing_clip",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 122,
+     "shared": 7,
+     "share": 0.0574,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "// Tubing ring",
+      "bridge_w = 6; // bridge width (Y)",
+      "circle(d = rod_id);",
+      "circle(d = rod_od);",
+      "module profile_2d() {",
+      "rod_wall = 3; // rod ring wall thickness",
+      "tube_wall = 2; // tubing ring wall thickness"
+     ]
+    },
+    {
+     "run": "gpu-qwen4-fp8-s3",
+     "model": "qwen4-35b-a3b-fp8",
+     "task": "mini_gel_tank",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 121,
+     "shared": 4,
+     "share": 0.0331,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cube([outer_x, outer_y, outer_z]);",
+      "hole_d = 2; // Hole diameter",
+      "rotate([0, 90, 0])",
+      "wall = 3; // Wall thickness"
+     ]
+    }
+   ]
+  },
+  "gemma-4-26B vs references + hosted passing designs": {
+   "check": "overlap",
+   "runs": [
+    "main-tiiny"
+   ],
+   "model": "tiiny/google/gemma-4-26B-A4B-it",
+   "answers": [
+    "main-claude",
+    "lang-claude",
+    "ceiling-opus"
+   ],
+   "answer_designs": 57,
+   "summary": {
+    "items": 28,
+    "specific_lines_total": 2628,
+    "shared_total": 27,
+    "items_with_any": 10,
+    "items_with_3_or_more": 4,
+    "shared_mean": 0.964,
+    "shared_median": 0.0,
+    "shared_max": 7,
+    "null_mean_share": 0.0
+   },
+   "rows": [
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "tube_rack_1p5ml",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 93,
+     "shared": 5,
+     "share": 0.0538,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "block_height = 30; // Z dimension",
+      "block_length = 106; // X dimension",
+      "block_width = 72; // Y dimension",
+      "holes_x = 6; // Number of holes along X",
+      "holes_y = 4; // Number of holes along Y"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 0,
+     "attempt": 2,
+     "specific_lines": 59,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "gel_comb_10well",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 81,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "micropestle_1p5ml",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 75,
+     "shared": 1,
+     "share": 0.0133,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, handle_height])"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_adapter",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 62,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 122,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "rod_tubing_clip",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 122,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "stirrer_fan_housing",
+     "sample": 0,
+     "attempt": 1,
+     "specific_lines": 118,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "seed_sowing_template",
+     "sample": 0,
+     "attempt": 0,
+     "specific_lines": 71,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "tube_rack_1p5ml",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 93,
+     "shared": 3,
+     "share": 0.0323,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "block_height = 30; // Z dimension",
+      "block_length = 106; // X dimension",
+      "block_width = 72; // Y dimension"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "conical_rack_50ml",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 94,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "gel_comb_10well",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 81,
+     "shared": 1,
+     "share": 0.0123,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "num_teeth = 10; // Number of teeth"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "seed_sowing_template",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 71,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_adapter",
+     "sample": 1,
+     "attempt": 0,
+     "specific_lines": 62,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 122,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "enclosure_box_and_lid",
+     "sample": 1,
+     "attempt": 1,
+     "specific_lines": 120,
+     "shared": 2,
+     "share": 0.0167,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "module box() {",
+      "module lid() {"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "tube_rack_1p5ml",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 93,
+     "shared": 7,
+     "share": 0.0753,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "block_height = 30; // Z dimension",
+      "block_length = 106; // X dimension",
+      "block_width = 72; // Y dimension",
+      "cube([block_length, block_width, block_height], center = true);",
+      "holes_x = 6; // Number of holes along X",
+      "holes_y = 4; // Number of holes along Y",
+      "translate([0, 0, block_height / 2]) {"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "slide_drying_rack",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 88,
+     "shared": 3,
+     "share": 0.0341,
+     "null_mean_share": 0.0007,
+     "shared_lines": [
+      "cube([slot_length, slot_width, slot_depth + 0.02], center = true);",
+      "for (i = [0 : num_slots - 1]) {",
+      "num_slots = 10; // Number of slots"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_rack_sbs",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 59,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "micropestle_1p5ml",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 75,
+     "shared": 2,
+     "share": 0.0267,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, handle_height])",
+      "translate([0, 0, tip_center_z])"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "seed_sowing_template",
+     "sample": 2,
+     "attempt": 0,
+     "specific_lines": 71,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "dshaft_knob_6mm",
+     "sample": 2,
+     "attempt": 2,
+     "specific_lines": 131,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "pcr_tube_adapter",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 62,
+     "shared": 1,
+     "share": 0.0161,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "translate([0, 0, -0.5])"
+     ]
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "hose_barb_reducer_8_5",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 122,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "rod_tubing_clip",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 122,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "stirrer_fan_housing",
+     "sample": 2,
+     "attempt": 2,
+     "specific_lines": 118,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "enclosure_box_and_lid",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 120,
+     "shared": 0,
+     "share": 0.0,
+     "null_mean_share": 0.0,
+     "shared_lines": []
+    },
+    {
+     "run": "main-tiiny",
+     "model": "tiiny/google/gemma-4-26B-A4B-it",
+     "task": "mini_gel_tank",
+     "sample": 2,
+     "attempt": 1,
+     "specific_lines": 121,
+     "shared": 2,
+     "share": 0.0165,
+     "null_mean_share": 0.0,
+     "shared_lines": [
+      "cube([outer_x, outer_y, outer_z]);",
+      "rotate([0, 90, 0])"
+     ]
+    }
+   ]
+  }
+ }
+}
