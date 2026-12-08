@@ -64,9 +64,14 @@ def normalise(mesh):
 def to_model(pts, angle, mirror, dc):
     """Map design-frame XY points into the normalised model frame for (rotation in degrees, mirror)."""
     q = np.atleast_2d(np.asarray(pts, float))[:, :2] - np.asarray(dc, float)
-    a = -math.radians(angle)
-    c, s = math.cos(a), math.sin(a)
-    p = np.stack([c * q[:, 0] - s * q[:, 1], s * q[:, 0] + c * q[:, 1]], axis=1)
+    if angle % 90 == 0:
+        # A quarter turn is a signed permutation, not a trigonometric approximation.
+        x, y = q[:, 0], q[:, 1]
+        p = np.stack(((x,y), (y,-x), (-x,-y), (-y,x))[int(angle//90)%4], axis=1)
+    else:
+        a = -math.radians(angle)
+        c, s = math.cos(a), math.sin(a)
+        p = np.stack([c * q[:, 0] - s * q[:, 1], s * q[:, 0] + c * q[:, 1]], axis=1)
     if mirror:
         p[:, 0] = -p[:, 0]
     return p
