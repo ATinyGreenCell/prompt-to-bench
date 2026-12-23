@@ -606,7 +606,8 @@ def rescore_analyze_edges():
         runs = analyze.load_runs()
         check("analyze: empty / damaged / non-record files load as empty runs",
               runs["empty"] == [] and runs["damaged"] == [] and runs["junk"] == [], str({k: len(v) for k, v in runs.items()}))
-        all_tasks = yaml.safe_load(open(os.path.join(HERE, "tasks.yaml")))
+        configured_tasks = yaml.safe_load(open(os.path.join(HERE, "tasks.yaml")))
+        all_tasks = [t for t in configured_tasks if not t.get("extension", False)]
         meta = {m["id"]: m for m in yaml.safe_load(open(os.path.join(HERE, "models.yaml")))}
         rows = analyze.summarise(runs["zero"], meta, all_tasks)
         tables = [analyze.table_main(rows), analyze.table_graded(rows), analyze.table_failures(rows),
@@ -638,6 +639,14 @@ def rescore_analyze_edges():
         ttable = analyze.table_think(analyze.summarise_box(think, meta, all_tasks), brows, len(all_tasks))
         check("analyze: thinking table next to the thinking-off samples",
               "| 3 · 2 of 2\\* | 16 |" in ttable and "| 16/16 | 900 | 16/16 |" in ttable, ttable)
+        # The old paper's assertions above intentionally retain 16 tasks.
+        # Separately test an expanded suite, including contributor extensions.
+        extended_box = [dict(rec, model="box", task=t["id"], category=t["category"], sample=0,
+                             attempts=[ok]) for t in configured_tasks]
+        extended_rows = analyze.summarise_box(extended_box, meta, configured_tasks)
+        check("analyze: expanded suite uses its selected task count",
+              len(extended_rows) == 1 and extended_rows[0]["n"] == len(configured_tasks)
+              and extended_rows[0]["pass1"] == len(configured_tasks))
         # newest record wins whatever the line order; needs_rerun records wait for their rerun
         merged = runs["merged"]
         check("analyze: newest record wins in a merged file; needs_rerun left out",
