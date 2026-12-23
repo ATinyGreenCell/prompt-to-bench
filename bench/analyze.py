@@ -821,6 +821,8 @@ def picture(name, alt):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-readme", action="store_true")
+    ap.add_argument("--include-extensions", action="store_true",
+                    help="include optional contributed tasks; defaults reproduce the published set")
     ap.add_argument("--runs", nargs="+", default=["main", "main-claude", "ft-scad", "main-bonsai"],
                     help="run folders for the main tables (e.g. your own --run name); the default gives the paper's")
     ap.add_argument("--lang-runs", nargs="+", default=["lang", "lang-claude"])
@@ -833,8 +835,12 @@ def main():
                          "--box-runs in Table 16 (section 6.8); the default is Qwen4 35B-A3B's four task shards")
     args = ap.parse_args()
     tasks = yaml.safe_load(open(os.path.join(HERE, "tasks.yaml"), encoding="utf-8"))
+    if not args.include_extensions:
+        tasks = [t for t in tasks if not t.get("extension", False)]
+    task_ids = {t["id"] for t in tasks}
     models_meta = {m["id"]: m for m in yaml.safe_load(open(os.path.join(HERE, "models.yaml"), encoding="utf-8"))}
-    runs = load_runs()
+    runs = {name: [r for r in recs if r["task"] in task_ids]
+            for name, recs in load_runs().items()}
     for run in args.runs:  # a typo must not silently empty the paper's tables
         if run not in runs:
             ap.error(f"--runs: no results for {run!r} (expected bench/results/{run}/results.jsonl; folders "

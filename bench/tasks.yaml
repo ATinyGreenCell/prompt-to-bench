@@ -1,4 +1,4 @@
-# Prompt-to-Bench task set: 16 biology-lab parts, 4 per category.
+# Prompt-to-Bench task set: 16 frozen biology-lab parts, plus opt-in contributor tasks.
 # `prompt` is exactly what the model sees (after the system prompt).
 # `checks` are hidden; coordinates are in the design frame of `reference`
 # (the part as the prompt describes it, lowest point at z = 0).
@@ -463,3 +463,50 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+# Contributor task: not part of the published Prompt-to-Bench-16 results.
+- id: optical_target_carrier
+  extension: true
+  category: hardware
+  title: Stepped circular optical calibration target carrier
+  short: optical target carrier
+  reference: bench/reference/optical_target_carrier.scad
+  skills: [counterbore, concentric stepped opening, mixed-diameter holes]
+  prompt: >-
+    Design a one-piece holder for a removable 26 mm circular optical calibration
+    target. Start with a rectangular plate 62 mm along X, 38 mm along Y and
+    12 mm tall along Z, centred about X = Y = 0 with its bottom on the print
+    bed at z = 0. Drill a circular 18 mm diameter through-hole along Z, centred
+    at (0,0). Widen that hole to 26.4 mm diameter from z = 8 to z = 12 only,
+    forming a flat annular seating ledge at z = 8 for the target. Drill two
+    further circular 4.5 mm diameter through-holes along Z, centred at
+    (-24,0) and (24,0), for mounting the plate. All three holes are open at
+    both faces, the seating recess is open at the top, and the remaining
+    material is solid. Do not add bosses, chamfers or other features.
+  checks:
+    - bbox: {size: [62, 38, 12], tol: 0.35}
+    - bodies: 1
+    - watertight: true
+    - slice: {z: 0.2, islands: 1, holes: 3, hole_centers: [[0,0], [-24,0], [24,0]],
+              hole_rects: [[18,18], [4.5,4.5], [4.5,4.5]], rect_tol: 0.22, tol: 0.3, material_area: 0.015}
+    - slice: {z: 7.7, holes: 3, hole_centers: [[0,0], [-24,0], [24,0]],
+              hole_rects: [[18,18], [4.5,4.5], [4.5,4.5]], rect_tol: 0.22, tol: 0.3, material_area: 0.015}
+    - slice: {z: 8.3, holes: 3, hole_centers: [[0,0], [-24,0], [24,0]],
+              hole_rects: [[26.4,26.4], [4.5,4.5], [4.5,4.5]], rect_tol: 0.22, tol: 0.3, material_area: 0.015}
+    - slice: {z: 11.8, islands: 1, holes: 3, hole_centers: [[0,0], [-24,0], [24,0]],
+              hole_rects: [[26.4,26.4], [4.5,4.5], [4.5,4.5]], rect_tol: 0.22, tol: 0.3, material_area: 0.015}
+    - bores: {z: [0.08, 11.92], at: [[0,0], [8,0], [-8,0], [0,8], [0,-8],
+              [-24,0], [-22.2,0], [-25.8,0], [-24,1.8], [-24,-1.8],
+              [24,0], [25.8,0], [22.2,0], [24,1.8], [24,-1.8]]}
+    - bores: {z: [8.3, 11.92], at: [[12.5,0], [-12.5,0], [0,12.5], [0,-12.5],
+              [8.8,8.8], [-8.8,8.8], [8.8,-8.8], [-8.8,-8.8]]}
+    - probes: {solid: [[11,0,7.7], [-11,0,7.7], [0,11,7.7], [0,-11,7.7],
+                       [13.5,0,10], [0,13.5,10], [30,18,6], [-30,-18,6]],
+               empty: [[11,0,8.3], [-11,0,8.3], [0,11,8.3], [0,-11,8.3]]}
+    # Diagonal probes distinguish circular openings from equal-bounds squares.
+    - probes: {solid: [[6.8,6.8,4], [-6.8,6.8,4], [6.8,-6.8,4], [-6.8,-6.8,4],
+                       [10,10,10], [-10,10,10], [10,-10,10], [-10,-10,10],
+                       [-22.05,1.95,4], [-25.95,-1.95,4], [22.05,1.95,4], [25.95,-1.95,4]],
+               empty: [[6,6,4], [-6,6,4], [9,9,10], [-9,9,10],
+                       [-22.7,1.3,4], [22.7,1.3,4]]}
+    - volume: {rel_tol: 0.015}

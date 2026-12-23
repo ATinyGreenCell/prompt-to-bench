@@ -417,7 +417,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", required=True, help="results sub-directory name")
     ap.add_argument("--models", nargs="+", required=True)
-    ap.add_argument("--tasks", nargs="*", help="task ids (default: all)")
+    ap.add_argument("--tasks", nargs="*", help="task ids (default: published set; select an extension explicitly)")
+    ap.add_argument("--include-extensions", action="store_true", help="include contributed tasks in the default task set")
     ap.add_argument("--samples", type=int, default=1)
     ap.add_argument("--max-repairs", type=int, default=2)
     ap.add_argument("--feedback", choices=["report", "generic", "checklist"], default="report")
@@ -455,6 +456,8 @@ def main():
         if unknown:
             raise SystemExit(f"unknown task id(s): {', '.join(unknown)} (see bench/tasks.yaml)")
         tasks = [t for t in tasks if t["id"] in args.tasks]
+    elif not args.include_extensions:
+        tasks = [t for t in tasks if not t.get("extension", False)]
     refs = json.load(open(os.path.join(HERE, "reference_stats.json")))
     for t in tasks:  # a broken reference would be scored as the model's failure
         if ref_problems(t, refs.get(t["id"])):
