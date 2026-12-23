@@ -2,11 +2,22 @@
 
 Sixteen biology-lab parts, described in words and numbers. A model writes OpenSCAD, OpenSCAD renders it, and hidden geometric checks decide whether the part matches the request. When it does not, the model gets feedback and another try.
 
+## Contributor tasks
+
+The published Prompt-to-Bench-16 set and its translations remain the default.
+The additional `optical_target_carrier` task is selectable with
+`--tasks optical_target_carrier` in `run_bench.py`, or together with the
+published set using `--include-extensions` (English). To generate an extended
+analysis use `analyze.py --include-extensions --no-readme` with appropriate run
+folders. `build_refs.py` validates all tasks, including extensions. This new
+task currently has geometry validation, not a physical print or model score;
+published paper results remain based on the original 16.
+
 ## Files
 
 | File | What it is |
 |---|---|
-| [`tasks.yaml`](tasks.yaml) | the 16 prompts and their hidden checks |
+| [`tasks.yaml`](tasks.yaml) | the 16 published prompts plus optional contributed prompts and their hidden checks |
 | [`prompts/system.md`](prompts/system.md) | the system prompt every model receives (also the tutorial's starter prompt) |
 | [`prompts/translations.yaml`](prompts/translations.yaml) | the same prompts in Spanish, Hindi and Swahili |
 | [`checks.py`](checks.py) | the checker (bbox, bodies, slices, probes, lines, arcs, volume; symmetry-aware) |
