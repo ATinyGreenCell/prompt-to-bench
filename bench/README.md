@@ -6,11 +6,11 @@ Sixteen biology-lab parts, described in words and numbers. A model writes OpenSC
 
 | File | What it is |
 |---|---|
-| [`tasks.yaml`](tasks.yaml) | the 16 prompts and their hidden checks |
+| [`tasks.yaml`](tasks.yaml) | the 16 prompts and their hidden checks; [contributed tasks](#contributed-tasks) at the end |
 | [`prompts/system.md`](prompts/system.md) | the system prompt every model receives (also the tutorial's starter prompt) |
 | [`prompts/translations.yaml`](prompts/translations.yaml) | the same prompts in Spanish, Hindi and Swahili |
 | [`checks.py`](checks.py) | the checker (bbox, bodies, slices, probes, lines, arcs, volume; symmetry-aware) |
-| [`reference/`](reference/) | the 16 frozen answer keys (v1); the lab-ready parts in `designs/` have since diverged |
+| [`reference/`](reference/) | the 16 frozen answer keys (v1); the lab-ready parts in `designs/` have since diverged; also the references of [contributed tasks](#contributed-tasks) |
 | [`build_refs.py`](build_refs.py) | renders the reference designs and validates the checker against them, against known-wrong parts in [`mutants/`](mutants/) (must fail) and against known-right parts in [`variants/`](variants/) (must pass) |
 | [`rescore.py`](rescore.py) | re-checks every saved attempt of a run with the current checker and reports changed verdicts |
 | [`reference_stats.json`](reference_stats.json) | reference volumes, slice areas and design-frame centres (generated) |
@@ -43,6 +43,18 @@ ollama pull qwen2.5-coder:7b
 ```
 
 You need OpenSCAD on your `PATH`. A development snapshot with the Manifold backend is strongly recommended, because CGAL renders of the 96-hole rack take minutes. You also need Ollama for local models.
+
+## Contributed tasks
+
+Tasks marked `extension: true` in [`tasks.yaml`](tasks.yaml) were contributed after the published 16-task set (`Prompt-to-Bench-16`). `build_refs.py` validates them alongside the original 16. `analyze.py`, `heldout_unblind.py` and `slice_library.py` exclude them, and `run_main_local.sh`, `run_lang.sh` and `make bench-claude` pass the 16 published IDs via [`paper_tasks.py`](paper_tasks.py) so all published tables remain byte-identical. `run_bench.py` is left untouched because it is covered by the frozen checksum lists in [`smallmodels/`](smallmodels/).
+
+| Task | Part | Dimensioned for | State |
+|---|---|---|---|
+| `optical_post_clamp` | breadboard post-holder clamp for a 12.7 mm optical post with M6 mounting slots, stepped coaxial bore, split-flexure lug, horizontal M4 socket-head counterbore (+X) and hex nut pocket (-X) | 12.7 mm (1/2 in) optical post ([Thorlabs TR-series](https://www.thorlabs.com/navigation.cfm?guide_id=2030)); 25 mm metric M6 breadboard; ISO 4762 M4 cap screw (head 7.0 x 4.0 mm) and ISO 4032 M4 hex nut (7.0 mm across flats, 3.2 mm thick) (accessed 2026-12-27) | geometry validated; not printed; no model runs yet |
+
+```bash
+.venv/bin/python bench/run_bench.py --run mytest-post-clamp --models qwen2.5-coder:7b --tasks optical_post_clamp
+```
 
 ## The held-out set and the small-model methods
 
