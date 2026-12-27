@@ -228,5 +228,21 @@
    40.0
   ],
   "material_area": {}
+ },
+ "peristaltic_pump_stator": {
+  "design_center": [
+   0.0,
+   2.0
+  ],
+  "zmin": 0.0,
+  "volume": 76101.32320215424,
+  "size": [
+   68.0,
+   72.0,
+   26.0
+  ],
+  "material_area": {
+   "18": 2391.794115550031
+  }
  }
 }
