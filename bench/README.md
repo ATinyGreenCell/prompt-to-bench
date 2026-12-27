@@ -6,11 +6,11 @@ Sixteen biology-lab parts, described in words and numbers. A model writes OpenSC
 
 | File | What it is |
 |---|---|
-| [`tasks.yaml`](tasks.yaml) | the 16 prompts and their hidden checks |
+| [`tasks.yaml`](tasks.yaml) | the 16 prompts and their hidden checks; [contributed tasks](#contributed-tasks) at the end |
 | [`prompts/system.md`](prompts/system.md) | the system prompt every model receives (also the tutorial's starter prompt) |
 | [`prompts/translations.yaml`](prompts/translations.yaml) | the same prompts in Spanish, Hindi and Swahili |
 | [`checks.py`](checks.py) | the checker (bbox, bodies, slices, probes, lines, arcs, volume; symmetry-aware) |
-| [`reference/`](reference/) | the 16 frozen answer keys (v1); the lab-ready parts in `designs/` have since diverged |
+| [`reference/`](reference/) | the 16 frozen answer keys (v1); the lab-ready parts in `designs/` have since diverged; also the references of [contributed tasks](#contributed-tasks) |
 | [`build_refs.py`](build_refs.py) | renders the reference designs and validates the checker against them, against known-wrong parts in [`mutants/`](mutants/) (must fail) and against known-right parts in [`variants/`](variants/) (must pass) |
 | [`rescore.py`](rescore.py) | re-checks every saved attempt of a run with the current checker and reports changed verdicts |
 | [`reference_stats.json`](reference_stats.json) | reference volumes, slice areas and design-frame centres (generated) |
@@ -43,6 +43,19 @@ ollama pull qwen2.5-coder:7b
 ```
 
 You need OpenSCAD on your `PATH`. A development snapshot with the Manifold backend is strongly recommended, because CGAL renders of the 96-hole rack take minutes. You also need Ollama for local models.
+
+## Contributed tasks
+
+Tasks marked `extension: true` in [`tasks.yaml`](tasks.yaml) were added after the paper and are not part of its set of 16. `build_refs.py` validates them like the others. `analyze.py`, `heldout_unblind.py` and `slice_library.py` leave them out, and `run_main_local.sh`, `run_lang.sh` and `make bench-claude` name the 16 (printed by [`paper_tasks.py`](paper_tasks.py)), so the published tables stay reproducible. `run_bench.py` is unchanged, because the `FROZEN.sha256` lists in [`smallmodels/`](smallmodels/) cover it: without `--tasks` it runs contributed tasks too, and with `--lang` it stops if a task has no translation.
+
+| Task | Part | Dimensioned for | State |
+|---|---|---|---|
+| `lm8uu_bearing_holder` | holder for a linear ball bearing on an 8 mm rod: the bearing is laid in from above with the rod in it, a cable tie straps it down, and two screws sit under it | [LM8UU](https://store-na.thk.com/Product/lm8uu) bearing, 8 x 15 x 24 mm; [M3 cap screw](https://www.mcmaster.com/product/91290A115/) (ISO 4762), head 5.5 x 3 mm; [cable tie](https://res.cloudinary.com/iwh/image/upload/q_auto,g_center/assets/1/26/HellermannTyton_111-04931_Datasheet_0526.pdf), 4.6 x 1.2 mm (all accessed 2026-12-24) | geometry validated; not printed; no model runs yet |
+
+```bash
+.venv/bin/python bench/run_bench.py --run mytest-lm8uu --models qwen2.5-coder:7b --tasks lm8uu_bearing_holder
+.venv/bin/python bench/sample_stats.py mytest-lm8uu
+```
 
 ## The held-out set and the small-model methods
 
