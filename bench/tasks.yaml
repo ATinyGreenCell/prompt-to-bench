@@ -463,3 +463,60 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: optical_post_clamp
+  extension: true
+  category: hardware
+  title: Optical breadboard post-holder clamp (12.7 mm post)
+  short: post clamp
+  reference: bench/reference/optical_post_clamp.scad
+  skills: [stepped coaxial bore, stadium slots, split-flexure lug, horizontal hex nut pocket, counterbore]
+  prompt: >-
+    Design a post-holder clamp that mounts a 12.7 mm (1/2 inch) optical post to a
+    metric optical breadboard, printed upright with its flat base on the bed
+    (z = 0) and no supports needed. Base flange: a rectangular plate 60 mm long
+    (X, x = -30 to 30), 28 mm wide (Y, y = -14 to 14) and 6 mm thick (z = 0 to 6).
+    Through the base flange, cut two stadium-shaped M6 mounting slots centred at
+    (x = -21, y = 0) and (x = 21, y = 0); each slot runs along X, is 6.4 mm wide
+    (Y) and 10.0 mm long overall (X), with semicircular ends of radius 3.2 mm.
+    Rising vertically from the bed at the origin (x = 0, y = 0) is a cylindrical
+    barrel 24.0 mm in outer diameter from z = 0 to z = 44. Cut a stepped coaxial
+    bore centred at (0, 0): an upper post bore 13.1 mm in diameter from z = 6 to
+    z = 44 (open at the top, flat bottom at z = 6) and a lower 6.4 mm through-hole
+    through the 6 mm floor (z = 0 to z = 6). On the +Y side of the barrel, add a
+    solid clamping lug block 18.0 mm wide (X, x = -9 to 9), extending from y = 0
+    to y = 24 and from z = 0 to z = 36. Cut a vertical flexure split slot 2.4 mm
+    wide in X (x = -1.2 to 1.2) through the +Y barrel wall and clamping lug (from
+    y = 0 out past y = 24), starting at z = 10 and open to the top (z = 44);
+    below z = 10 the lug and barrel remain solid. Along the horizontal X axis at
+    y = 18, z = 26, drill a 4.4 mm M4 clearance bore through both clamping jaws
+    (x = -9 to 9). Coaxial with this bore: on the +X jaw, cut a cylindrical
+    counterbore 7.6 mm in diameter and 4.0 mm deep from the outer +X face
+    (x = 5.0 to 9.0); on the -X jaw, cut a regular hexagonal M4 nut pocket
+    7.2 mm across flats and 3.5 mm deep from the outer -X face (x = -9.0 to -5.5),
+    oriented with two opposite flat faces horizontal (parallel to the XY bed) and
+    two pointed corners along the +Y and -Y directions.
+  checks:
+    - bbox: {size: [60, 38, 44], tol: 0.5}
+    - bodies: 1
+    - slice: {z: 3, islands: 1, holes: 3,
+              hole_rects: [[10.0, 6.4], [10.0, 6.4], [6.4, 6.4]], rect_tol: 0.4,
+              hole_centers: [[-21, 0], [0, 0], [21, 0]], tol: 0.4}
+    - slice: {z: 8, islands: 1, holes: 1, hole_d: [13.1, 0.3], hole_centers: [[0, 0]], tol: 0.4}
+    - slice: {z: 14, islands: 1, holes: 0, material_area: 0.04}
+    - slice: {z: 40, islands: 1, holes: 0, material_area: 0.04}
+    - line: {z: 14, from: [-11, 18], to: [11, 18], intervals: 2, length: [7.8, 0.3]}
+    - line: {z: 26, from: [-11, 18], to: [11, 18], intervals: 0}
+    - line: {z: 40, from: [-14, 9.5], to: [14, 9.5], intervals: 2}
+    - bores: {z: [0.15, 5.85], at: [[-25.4, 0], [-21, 0], [-16.6, 0], [0, 0], [16.6, 0], [21, 0], [25.4, 0]]}
+    - bores: {z: [0.15, 43.85], at: [[0, 0]]}
+    - probes:
+        solid: [[0, 18, 8], [0, 9.5, 8], [0, -9.5, 20], [-21, 5.5, 3], [21, -5.5, 3],
+                [-3.2, 20.6, 26], [3.2, 20.6, 26], [-3.2, 18, 28.6], [3.2, 18, 28.6],
+                [-7.2, 18, 29.85], [-7.2, 18, 22.15],
+                [7.2, 21.95, 26], [7.2, 14.05, 26], [7.2, 18, 30.1], [7.2, 18, 21.9]]
+        empty: [[0, 18, 12], [0, 18, 26], [0, 9.5, 40], [0, 0, 3], [0, 0, 26],
+                [-3.2, 18, 26], [3.2, 18, 26],
+                [-7.2, 21.95, 26], [-7.2, 14.05, 26], [-7.2, 18, 29.3], [-7.2, 18, 22.7],
+                [7.2, 21.5, 26], [7.2, 14.5, 26], [7.2, 18, 29.5], [7.2, 18, 22.5]]
+    - volume: {rel_tol: 0.05}
