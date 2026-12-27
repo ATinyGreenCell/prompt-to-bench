@@ -463,3 +463,69 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: dovetail_stage_pair
+  extension: true
+  category: hardware
+  title: 45-degree optical dovetail rail and sliding carriage pair
+  short: dovetail stage
+  reference: bench/reference/dovetail_stage_pair.scad
+  skills: [multi-part layout, 45-degree dovetail mating, clearance fit, counterbored holes, horizontal side bore]
+  prompt: >-
+    Design a two-part 45-degree optical dovetail linear translation stage — a fixed
+    male dovetail rail and a matching sliding female carriage — laid out side by
+    side on the print bed (z = 0) in the same file so both print together without
+    supports. Both parts run along the X axis and are separated by a 10.0 mm gap in
+    Y, with the carriage placed on the +Y side of the rail.
+    Part 1, the fixed male dovetail rail (80.0 mm long in X, x = -40 to 40; 36.0 mm
+    wide in Y, y = -18 to 18; 12.0 mm tall, z = 0 to 12): it consists of a flat base
+    flange 80.0 x 36.0 x 6.0 mm (z = 0 to 6) topped along its full 80.0 mm length
+    by a centred male 45-degree dovetail ridge from z = 6 to z = 12 whose YZ
+    cross-section is an isosceles trapezoid 16.0 mm wide at the neck (z = 6,
+    y = -8 to 8) widening linearly at 45 degrees to 28.0 mm wide at the top face
+    (z = 12, y = -14 to 14). Along the rail centreline (y = 0) at x = -25, 0 and
+    +25, drill three counterbored M4 mounting holes: each has a 4.5 mm diameter
+    through-hole through the base (z = 0 to 6) and a concentric 8.0 mm diameter
+    counterbore from z = 6 to z = 12 so the screw heads sit recessed below the top
+    sliding surface.
+    Part 2, the sliding female dovetail carriage (40.0 mm long in X, x = -20 to 20;
+    40.0 mm wide in Y, y = 28 to 68, centred at y = 48; 13.0 mm tall, z = 0 to 13),
+    printed upside down with its flat mounting deck on the bed: start from a solid
+    40.0 x 40.0 x 13.0 mm block and cut a full-length female 45-degree dovetail
+    channel along X from z = 7 to z = 13 (leaving a 7.0 mm solid deck at z = 0 to 7)
+    centred at y = 48, with 0.3 mm horizontal clearance on each side of the male
+    dovetail: the channel is 28.6 mm wide at its floor (z = 7, y = 33.7 to 62.3)
+    and narrows linearly at 45 degrees to 16.6 mm wide at its open top (z = 13,
+    y = 39.7 to 56.3). Drill four 3.4 mm diameter M3 vertical through-holes through
+    the 7.0 mm deck (z = 0 to 7) on a 20.0 mm (X) by 12.0 mm (Y) rectangle centred
+    on the carriage: at (-10, 42), (10, 42), (-10, 54) and (10, 54). Finally,
+    drill a single horizontal 3.6 mm diameter M4 locking-screw bore along Y at
+    x = 0, z = 10 passing completely through the +Y side wall of the carriage into
+    the dovetail channel while leaving the -Y side wall solid.
+  checks:
+    - bodies: 2
+    - bbox: {size: [80, 86, 13], tol: 0.5}
+    - body_sizes: {sizes: [[80, 36, 12], [40, 40, 13]], tol: 0.4}
+    - slice: {z: 3, islands: 2, island_rects: [[80, 36], [40, 40]], island_tol: 0.4,
+              holes: 7,
+              hole_rects: [[4.5, 4.5], [4.5, 4.5], [4.5, 4.5],
+                           [3.4, 3.4], [3.4, 3.4], [3.4, 3.4], [3.4, 3.4]], rect_tol: 0.35,
+              hole_centers: [[-25, 0], [0, 0], [25, 0],
+                             [-10, 42], [10, 42], [-10, 54], [10, 54]], tol: 0.4}
+    - slice: {z: 8, islands: 3, island_rects: [[80, 20.0], [40, 6.7], [40, 6.7]], island_tol: 0.2,
+              holes: 3, hole_d: [8.0, 0.3], hole_centers: [[-25, 0], [0, 0], [25, 0]], tol: 0.4}
+    - slice: {z: 10, islands: 4, island_rects: [[80, 24.0], [40, 8.7], [18.2, 8.7], [18.2, 8.7]], island_tol: 0.2,
+              holes: 3, hole_d: [8.0, 0.3], material_area: 0.04}
+    - slice: {z: 11.9, islands: 3, island_rects: [[80, 27.8], [40, 10.6], [40, 10.6]], island_tol: 0.2,
+              holes: 3, hole_d: [8.0, 0.3]}
+    - slice: {z: 12.5, islands: 2, island_rects: [[40, 11.2], [40, 11.2]], island_tol: 0.2, holes: 0}
+    - bores: {z: [0.15, 11.85], at: [[-25, 0], [0, 0], [25, 0]]}
+    - bores: {z: [0.15, 12.85], at: [[-10, 42], [10, 42], [-10, 54], [10, 54]]}
+    - probes:
+        solid: [[0, 32.5, 10], [0, 63.5, 12.2], [0, 63.5, 7.8],
+                [10, 59.6, 10], [10, 36.4, 10], [10, 56.9, 12.5], [10, 39.1, 12.5],
+                [15, 10.7, 9], [15, -10.7, 9], [15, 13.2, 11.5], [15, -13.2, 11.5]]
+        empty: [[0, 23, 3], [0, 63.5, 10], [0, 48, 10],
+                [10, 59.15, 10], [10, 36.85, 10], [10, 56.65, 12.5], [10, 39.35, 12.5],
+                [15, 11.4, 9], [15, -11.4, 9], [15, 9.4, 7], [15, -9.4, 7]]
+    - volume: {rel_tol: 0.05}

@@ -228,5 +228,21 @@
    40.0
   ],
   "material_area": {}
+ },
+ "dovetail_stage_pair": {
+  "design_center": [
+   0.0,
+   25.0
+  ],
+  "zmin": 0.0,
+  "volume": 41687.865396593246,
+  "size": [
+   80.0,
+   86.0,
+   13.0
+  ],
+  "material_area": {
+   "10": 2437.5257416340633
+  }
  }
 }
