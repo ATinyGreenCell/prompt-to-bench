@@ -12,7 +12,8 @@ if command -v systemd-inhibit >/dev/null 2>&1; then
 fi
 RUN=${1:?usage: run_lang.sh <run-name> <models...>}; shift
 [ $# -ge 1 ] || { echo "usage: run_lang.sh <run-name> <model> [<model> ...]" >&2; exit 2; }
+TASKS=$(.venv/bin/python bench/paper_tasks.py) || exit 1  # contributed tasks have no translations
 for lang in es hi sw; do
   ${INHIBIT[@]+"${INHIBIT[@]}"} .venv/bin/python bench/run_bench.py --run "$RUN" --lang "$lang" \
-      --prompts bench/prompts/translations.yaml --models "$@"
+      --prompts bench/prompts/translations.yaml --tasks $TASKS --models "$@"
 done

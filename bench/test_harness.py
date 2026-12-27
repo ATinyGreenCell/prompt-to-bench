@@ -597,7 +597,8 @@ def rescore_analyze_edges():
              "merged": json.dumps(dict(rec, attempts=passing, finished="2026-02-01T00:00:00")) + "\n"
                        + json.dumps(rec) + "\n"
                        + json.dumps(dict(rec, task="gel_comb_10well", needs_rerun=True)) + "\n",
-             "multi": json.dumps(rec) + "\n" + json.dumps(dict(rec, sample=1)) + "\n"}
+             "multi": json.dumps(rec) + "\n" + json.dumps(dict(rec, sample=1)) + "\n",
+             "contributed": json.dumps(dict(rec, task="lm8uu_bearing_holder", attempts=passing)) + "\n"}
     for name, content in files.items():
         os.makedirs(os.path.join(tmp, "results", name))
         open(os.path.join(tmp, "results", name, "results.jsonl"), "w").write(content)
@@ -606,7 +607,7 @@ def rescore_analyze_edges():
         runs = analyze.load_runs()
         check("analyze: empty / damaged / non-record files load as empty runs",
               runs["empty"] == [] and runs["damaged"] == [] and runs["junk"] == [], str({k: len(v) for k, v in runs.items()}))
-        all_tasks = yaml.safe_load(open(os.path.join(HERE, "tasks.yaml")))
+        all_tasks = [t for t in yaml.safe_load(open(os.path.join(HERE, "tasks.yaml"))) if not t.get("extension")]
         meta = {m["id"]: m for m in yaml.safe_load(open(os.path.join(HERE, "models.yaml")))}
         rows = analyze.summarise(runs["zero"], meta, all_tasks)
         tables = [analyze.table_main(rows), analyze.table_graded(rows), analyze.table_failures(rows),
@@ -670,6 +671,14 @@ def rescore_analyze_edges():
             with open(os.path.join(analyze.FIG, "print_estimates.csv"), "w") as fh:
                 fh.write("title,category,print_time,filament_g,cost_usd,hours\nA,tools,1h,10,0.2,1\nB,tools,2h,5,0.1,2\n")
             check("analyze: print total counts the parts it lists", "**All 2 parts**" in analyze.table_prints())
+            sys.argv = ["analyze.py", "--no-readme", "--runs", "contributed"]
+            try:
+                analyze.main()
+                code = 0
+            except SystemExit as e:
+                code = e.code
+            check("analyze: a contributed task (`extension: true`) stays out of the tables",
+                  str(code).startswith("no records"), str(code))
         finally:
             analyze.FIG, analyze.ROOT, sys.argv = old_fig, old_root, argv
     finally:
