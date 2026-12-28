@@ -606,7 +606,18 @@ def rescore_analyze_edges():
         runs = analyze.load_runs()
         check("analyze: empty / damaged / non-record files load as empty runs",
               runs["empty"] == [] and runs["damaged"] == [] and runs["junk"] == [], str({k: len(v) for k, v in runs.items()}))
-        all_tasks = yaml.safe_load(open(os.path.join(HERE, "tasks.yaml")))
+        all_tasks = [t for t in yaml.safe_load(open(os.path.join(HERE, "tasks.yaml")))
+                     if not t.get("extension")]
+        ext_tasks = [t for t in yaml.safe_load(open(os.path.join(HERE, "tasks.yaml")))
+                     if t.get("extension")]
+        check("extension tasks excluded from published 16-task set",
+              len(all_tasks) == 16 and len(ext_tasks) >= 1,
+              f"published={len(all_tasks)}, extensions={len(ext_tasks)}")
+        out = subprocess.run([sys.executable, os.path.join(HERE, "paper_tasks.py")],
+                             capture_output=True, text=True)
+        check("paper_tasks.py prints the 16 published task IDs",
+              out.returncode == 0 and out.stdout.split() == [t["id"] for t in all_tasks],
+              out.stdout.strip()[:120])
         meta = {m["id"]: m for m in yaml.safe_load(open(os.path.join(HERE, "models.yaml")))}
         rows = analyze.summarise(runs["zero"], meta, all_tasks)
         tables = [analyze.table_main(rows), analyze.table_graded(rows), analyze.table_failures(rows),
