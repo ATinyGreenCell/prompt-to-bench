@@ -463,3 +463,71 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: spiral_bevel_gear_pair_90deg
+  extension: true
+  category: hardware
+  title: 90-degree meshing spiral bevel gear pair (2-body, Z=16, m=2.5, 18 deg spiral)
+  short: 90-deg spiral bevel pair
+  reference: bench/reference/spiral_bevel_gear_pair_90deg.scad
+  skills: [3D spiral bevel teeth, opposite spiral hands, shared 3D pitch-cone apex, multi-station conical-helical loft, 2-body clearance]
+  prompt: >-
+    Design a 2-body 90-degree right-angle meshing SPIRAL conical miter bevel
+    gear pair in its assembled 3D meshing pose, consisting of two strictly
+    separate, non-touching watertight spiral bevel gears (Gear A and Gear B)
+    with OPPOSITE spiral hands sharing the exact same 3D pitch-cone apex
+    P = (0, 0, 32.210 mm). Each gear has Z = 16 curved spiral conical teeth,
+    pitch cone half-angle 45.0 degrees, outer transverse module m = 2.5 mm at
+    the heel (heel pitch diameter 40.0 mm, outer cone distance A0 = 20*sqrt(2)
+    = 28.284 mm), face width b = 10.0 mm measured along the 45-degree pitch
+    cone (toe cone distance Ai = A0 - 10.0 mm), 20.0-degree pressure angle,
+    heel dedendum 1.25*m = 3.125 mm, clearance-modified heel addendum 2.10 mm
+    (0.40 mm radial tip clearance), and 0.70 mm total tangential backlash at
+    the heel pitch circle (each gear tooth thinned by 0.175 mm per flank on the
+    pitch cone), truncated cleanly by the 45-degree back cone (at A0) and
+    45-degree toe cone (at Ai). Along the cone from heel (cone distance A0) to
+    toe (cone distance Ai), each tooth sweeps helically by a total spiral twist
+    angle of 18.0 degrees linearly with cone distance: phi(A) = +-18.0 *
+    (A0 - A) / (A0 - Ai) degrees. Each gear has a coaxial cylindrical rear hub
+    26.0 mm in outer diameter extending 10.0 mm axially behind its heel root
+    edge, and a 10.0 mm diameter central shaft through-bore with a DIN 6885-A
+    rectangular radial keyway 3.0 mm wide extending 1.4 mm past the bore wall
+    (to r = 6.4 mm).
+    (1) Body 1 (Vertical Gear A, Z axis): rear hub base rests flat on z = 0,
+    heel pitch circle at z = 12.210 mm, pitch-cone apex at P = (0, 0, 32.210 mm),
+    tooth 0 centred on +X at the heel, keyway along +X, and teeth curving
+    counter-clockwise (+18.0 degrees about +Z) from heel to toe.
+    (2) Body 2 (Horizontal Gear B, +X axis): rotated -90 degrees about Y around
+    the shared apex P = (0, 0, 32.210 mm) so its teeth face -X toward P and its
+    rear hub extends from x = 22.210 to 32.210 mm (keyway facing +Z); given the
+    OPPOSITE spiral hand (-18.0 degrees CW from heel to toe in its local gear
+    frame) and phase-rotated by half a tooth pitch (11.25 degrees) around its
+    axis so its curved spiral tooth spaces cleanly embrace Gear A's curved
+    spiral teeth across the entire 10.0 mm conical face width with zero contact
+    anywhere in 3D space (bodies = 2).
+  checks:
+    - watertight: true
+    - bodies: 2
+    - bbox: {size: [53.69, 42.95, 53.46], tol: 1.0}
+    - body_sizes: {sizes: [[42.95, 42.95, 20.23], [42.6, 20.23, 42.6]], tol: 1.2}
+    - slice: {z: 5.0, islands: 1, island_d: [26.0, 0.35], holes: 1, material_area: 0.04}
+    - slice: {z: 15.0, islands: 4, holes: 1, material_area: 0.08}
+    - slice: {z: 25.0, islands: 2, holes: 0, material_area: 0.08}
+    - slice: {z: 32.21, islands: 2, holes: 0, material_area: 0.08}
+    - bores: {z: [0.5, 17.5], at: [[0, 0]]}
+    - probes:
+        solid:
+          - [19.0, 0.0, 13.5]         # Gear A tooth 0 near heel on +X
+          - [-15.65, -3.33, 17.5]     # Gear A tooth 8 swept +12 deg CCW on -X side near toe
+          - [27.0, 0.0, 41.0]         # Gear B rear hub upper wall
+          - [27.0, 0.0, 23.0]         # Gear B rear hub lower wall
+          - [20.0, 0.0, 48.0]         # Gear B upper gear body
+          - [-5.8, 0.0, 5.0]          # Gear A -X solid (keyway on +X)
+        empty:
+          - [0.0, 0.0, 32.21]         # shared pitch-cone apex P is open air
+          - [27.0, 0.0, 32.21]        # Gear B coaxial horizontal 10 mm bore
+          - [5.8, 0.0, 5.0]           # Gear A +X keyway
+          - [27.0, 0.0, 38.0]         # Gear B +Z keyway (z = 32.21 + 5.8 = 38.0)
+          - [0.0, 0.0, 25.0]          # open air above Gear A toe cone
+          - [-16.0, 0.0, 17.5]        # Gear A tooth 8 swept CCW away from -X (catches straight bevel gear)
+    - volume: {rel_tol: 0.08}
