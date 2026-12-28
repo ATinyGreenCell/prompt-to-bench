@@ -64,7 +64,8 @@ def main():
     if shutil.which(OPENSCAD) is None:
         raise SystemExit(f"OpenSCAD not found ({OPENSCAD!r}) - install it (openscad.org) or set OPENSCAD=/path/to/openscad")
     setup_datadir()
-    tasks = yaml.safe_load(open(os.path.join(ROOT, "bench", "tasks.yaml")))
+    tasks = [t for t in yaml.safe_load(open(os.path.join(ROOT, "bench", "tasks.yaml")))
+             if not t.get("extension")]
     out_dir = os.path.join(ROOT, "build", "slice")
     os.makedirs(out_dir, exist_ok=True)
     rows = []

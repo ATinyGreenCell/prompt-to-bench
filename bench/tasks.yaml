@@ -463,3 +463,76 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: planetary_gear_carrier
+  extension: true
+  category: hardware
+  title: Dual-plate planetary gear carrier cage (3-planet, 44 mm pitch circle)
+  short: planetary gear carrier
+  reference: bench/reference/planetary_gear_carrier.scad
+  skills: [dual-plate cage, 3-fold planet-pin bosses, keyed shaft bore, stadium lightening pockets]
+  rotation_step: 5  # circular carrier; only relative angles between bosses, keyway and pockets are fixed
+  prompt: >-
+    Design a single-body dual-plate planetary gear carrier cage centred at the XY
+    origin with its flat bottom plate resting on the print bed (z = 0). The
+    carrier has two identical coaxial circular plates, each 68.0 mm in outer
+    diameter and 5.0 mm thick: a bottom plate from z = 0 to 5.0 and a top plate
+    from z = 19.0 to 24.0, separated by a 14.0 mm open axial gear cavity (z = 5.0
+    to 19.0). Join the two plates rigidly with three equally spaced cylindrical
+    planet-pin bosses on a 44.0 mm diameter pitch circle (r = 22.0 mm), spaced
+    120 degrees apart (for example at 0, 120 and 240 degrees from +X). Each
+    planet-pin boss is 14.0 mm in outer diameter and runs continuously from z = 0
+    to z = 26.0, protruding 2.0 mm above the top plate (z = 24.0 to 26.0) as a
+    raised thrust-washer shoulder, with a concentric 6.2 mm diameter through-bore
+    open from z = 0 to 26.0 for a 6 mm planet axle pin. Through both plates at
+    the centre (0, 0), cut a 12.0 mm diameter central sun-shaft through-bore with
+    a rectangular DIN 6885-A keyway slot 4.0 mm wide extending radially 1.8 mm
+    past the bore wall (to radial distance 7.8 mm from the Z axis), aligned
+    radially toward one of the three planet-pin bosses (e.g. along +X toward the
+    0-degree boss). Finally, cut three identical weight-reduction lightening
+    pockets through both plates, midway between the planet-pin bosses (offset by
+    60 degrees, e.g. at 60, 180 and 300 degrees): each pocket is a radial
+    stadium (capsule) through-slot 10.0 mm wide with semicircular ends centred at
+    radial distances r = 17.0 mm and r = 24.0 mm from the Z axis (overall radial
+    length 17.0 mm).
+  checks:
+    - watertight: true
+    - bodies: 1
+    - bbox: {size: [68, 68, 26], tol: 0.4}
+    - slice: {z: 2.5, islands: 1, island_d: [68.0, 0.3], holes: 7,
+              hole_rects: [[17.0, 10.0], [17.0, 10.0], [17.0, 10.0], [13.59, 12.0],
+                           [6.2, 6.2], [6.2, 6.2], [6.2, 6.2]], rect_tol: 0.35,
+              hole_centers: [[0.435, 0], [22, 0], [-11, 19.053], [-11, -19.053],
+                             [10.25, 17.754], [-20.5, 0], [10.25, -17.754]], tol: 0.4,
+              material_area: 0.03}
+    - slice: {z: 12.0, islands: 3, island_d: [14.0, 0.3], holes: 3, hole_d: [6.2, 0.3],
+              hole_centers: [[22, 0], [-11, 19.053], [-11, -19.053]], tol: 0.4,
+              material_area: 0.04}
+    - slice: {z: 21.5, islands: 1, island_d: [68.0, 0.3], holes: 7,
+              hole_rects: [[17.0, 10.0], [17.0, 10.0], [17.0, 10.0], [13.59, 12.0],
+                           [6.2, 6.2], [6.2, 6.2], [6.2, 6.2]], rect_tol: 0.35,
+              hole_centers: [[0.435, 0], [22, 0], [-11, 19.053], [-11, -19.053],
+                             [10.25, 17.754], [-20.5, 0], [10.25, -17.754]], tol: 0.4,
+              material_area: 0.03}
+    - slice: {z: 25.0, islands: 3, island_d: [14.0, 0.3], holes: 3, hole_d: [6.2, 0.3],
+              hole_centers: [[22, 0], [-11, 19.053], [-11, -19.053]], tol: 0.4,
+              material_area: 0.04}
+    - bores: {z: [0.15, 25.85], at: [[0, 0], [22, 0], [-11, 19.053], [-11, -19.053],
+                                     [10.25, 17.754], [-20.5, 0], [10.25, -17.754]]}
+    - arc: {z: 2.5, center: [0, 0], r: 20.5, gaps: 6}
+    - arc: {z: 21.5, center: [0, 0], r: 20.5, gaps: 6}
+    - probes:
+        solid: [[6.9, 2.6, 2.5], [6.9, -2.6, 2.5], [8.5, 0, 2.5],
+                [6.9, 2.6, 21.5], [6.9, -2.6, 21.5], [8.5, 0, 21.5],
+                [3.45, 5.976, 2.5], [3.45, -5.976, 2.5], [-6.9, 0, 2.5],
+                [3.45, 5.976, 21.5], [-6.9, 0, 21.5],
+                [17.0, 0, 12.0], [27.0, 0, 12.0], [17.0, 0, 25.0],
+                [-11.0, 24.053, 12.0], [-11.0, -24.053, 12.0],
+                [-11.0, 0, 2.5], [-30.5, 0, 2.5], [-11.0, 0, 21.5], [-30.5, 0, 21.5]]
+        empty: [[6.9, 0, 2.5], [6.9, 1.4, 2.5], [6.9, -1.4, 2.5],
+                [6.9, 0, 21.5], [6.9, 1.4, 21.5], [6.9, -1.4, 21.5],
+                [0, 0, 12.0], [10.0, 0, 12.0], [-20.5, 0, 12.0],
+                [-13.5, 0, 2.5], [-27.5, 0, 2.5], [-13.5, 0, 21.5], [-27.5, 0, 21.5],
+                [6.75, 11.691, 2.5], [13.75, 23.816, 2.5],
+                [6.75, -11.691, 21.5], [13.75, -23.816, 21.5]]
+    - volume: {rel_tol: 0.04}
