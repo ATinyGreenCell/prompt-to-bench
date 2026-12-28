@@ -9,3 +9,6 @@ recommended lab parts: the printable, lab-ready versions live in [`designs/`](..
 and differ where an audit found a better choice for real use (wider tube clearances,
 safer gel-tank electrodes, standoffs for the stirrer magnets, and so on; see
 `meta/audits/2026-10-06_mechanical_and_biological.md`).
+
+Contributed extension tasks (`extension: true` in `../tasks.yaml`) also store their
+reference OpenSCAD keys in this folder so `../build_refs.py` validates them directly.
