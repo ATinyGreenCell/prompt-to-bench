@@ -463,3 +463,84 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: spiral_bevel_differential_4gear
+  extension: true
+  category: hardware
+  title: 4-body asymmetric spiral bevel gear differential (Zs=18 at 56.31 deg, Zp=12 at 33.69 deg)
+  short: 4-gear spiral bevel differential
+  reference: bench/reference/spiral_bevel_differential_4gear.scad
+  skills: [4-body 3D spiral bevel meshing, asymmetric complementary pitch cones, scaled opposite-hand spiral twists, shared 3D apex, simultaneous 4-way phase closure]
+  prompt: >-
+    Design a 4-body asymmetric 90-degree SPIRAL conical bevel gear differential
+    in its assembled 3D meshing pose, consisting of four strictly separate,
+    non-touching watertight spiral bevel gears (two larger Side Gears on the Z
+    axis and two smaller Spider Pinions on the X axis) that all share the exact
+    same 3D pitch-cone apex P = (0, 0, 22.080 mm) and mesh simultaneously at
+    all four conical gear-mesh zones with zero contact anywhere (bodies = 4).
+    All four gears share outer transverse module m = 2.0 mm at the heel,
+    20.0-degree pressure angle, face width b = 7.0 mm measured along the pitch
+    cone, heel dedendum 1.25*m = 2.50 mm, clearance-modified heel addendum
+    1.65 mm (0.35 mm radial tip clearance), and 0.65 mm total tangential
+    backlash at the heel pitch circle (each gear tooth thinned by 0.1625 mm per
+    flank on the pitch cone), truncated cleanly by each gear's perpendicular
+    back cone (at outer cone distance A0 = sqrt(18^2 + 12^2) = 21.633 mm) and
+    perpendicular toe cone (at Ai = A0 - 7.0 = 14.633 mm).
+    (1) Two identical Side Spiral Bevel Gears (Body 1 Bottom on -Z, Body 2 Top
+    on +Z): Z_s = 18 teeth (heel pitch diameter 36.0 mm, pitch cone half-angle
+    gamma_s = atan(18/12) = 56.310 degrees). Along the cone from heel (A0) to
+    toe (Ai), each side-gear tooth sweeps helically counter-clockwise (+16.0
+    degrees about its local +Z tooth-facing axis) linearly with cone distance:
+    phi_s(A) = +16.0 * (A0 - A) / (A0 - Ai) degrees. Each side gear has a
+    coaxial cylindrical rear hub 20.0 mm OD extending 8.0 mm axially behind its
+    heel root edge, and an 8.0 mm central shaft through-bore with a DIN 6885-A
+    rectangular radial keyway 3.0 mm wide extending 1.4 mm past the bore wall.
+    Position Body 1 (Bottom Side Gear) with its rear hub base flat on z = 0,
+    teeth facing +Z toward P = (0, 0, 22.080 mm), and heel tooth 0 (and keyway)
+    on +X; position Body 2 (Top Side Gear) rotated 180 degrees about Y around
+    P = (0, 0, 22.080 mm) (teeth facing -Z toward P, top hub face at z = 44.160
+    mm, keyway on -X).
+    (2) Two identical Spider Pinion Spiral Bevel Gears (Body 3 Right on +X,
+    Body 4 Left on -X): Z_p = 12 teeth (heel pitch diameter 24.0 mm,
+    complementary pitch cone half-angle gamma_p = atan(12/18) = 33.690 degrees,
+    identical A0 = 21.633 mm). To match the side gears' spiral angle along the
+    mating pitch lines, each spider pinion must have the OPPOSITE spiral hand
+    (clockwise in its local tooth-facing frame) with spiral twist scaled by the
+    tooth ratio 18/12 = 1.5 to -24.0 degrees from heel to toe:
+    phi_p(A) = -24.0 * (A0 - A) / (A0 - Ai) degrees. Each spider pinion has a
+    coaxial 14.0 mm OD rear hub extending 6.0 mm behind its heel root edge and
+    a 6.0 mm axial through-bore (no keyway). Position Body 3 along +X (rotated
+    -90 degrees about Y around P, teeth facing -X toward P) and Body 4 along -X
+    (rotated +90 degrees about Y around P, teeth facing +X toward P), each
+    phase-rotated by half a pinion tooth pitch (15.0 degrees) at the heel so
+    all four spiral gears mesh cleanly in 3D with zero contact anywhere
+    (bodies = 4).
+  checks:
+    - watertight: true
+    - bodies: 4
+    - bbox: {size: [50.77, 37.51, 44.16], tol: 1.0}
+    - body_sizes: {sizes: [[26.24, 13.83, 26.24], [26.24, 13.83, 26.24],
+                           [37.82, 37.51, 14.89], [37.82, 37.51, 14.89]], tol: 1.1}
+    - slice: {z: 4.0, islands: 1, island_d: [20.0, 0.35], holes: 1, material_area: 0.04}
+    - slice: {z: 12.0, islands: 9, holes: 1, material_area: 0.08}
+    - slice: {z: 22.08, islands: 4, holes: 0, material_area: 0.08}
+    - slice: {z: 32.0, islands: 9, holes: 1, material_area: 0.08}
+    - slice: {z: 40.0, islands: 1, island_d: [20.0, 0.35], holes: 1, material_area: 0.04}
+    - bores: {z: [0.5, 43.6], at: [[0, 0]]}
+    - probes:
+        solid:
+          - [0.0, 12.0, 9.5]          # Bottom Side Gear solid root cone at +Y
+          - [0.0, 12.0, 34.5]         # Top Side Gear solid root cone at +Y
+          - [0.0, 14.5, 13.5]         # Bottom Side Gear tooth swept +10 deg CCW onto +Y (90 deg) near toe
+          - [22.0, 0.0, 27.5]         # Right Spider Pinion rear hub upper wall
+          - [-22.0, 0.0, 27.5]        # Left Spider Pinion rear hub upper wall
+          - [-4.8, 0.0, 4.0]          # Bottom Side Gear -X hub solid
+          - [4.8, 0.0, 40.0]          # Top Side Gear +X hub solid
+        empty:
+          - [0.0, 0.0, 22.08]         # shared 3D pitch-cone apex P is open air
+          - [2.518, 14.280, 13.5]     # 80 deg near toe is empty (tooth swept CCW to 90 deg; catches straight teeth!)
+          - [22.0, 0.0, 22.08]        # Right Spider Pinion coaxial 6 mm bore
+          - [-22.0, 0.0, 22.08]       # Left Spider Pinion coaxial 6 mm bore
+          - [4.8, 0.0, 4.0]           # Bottom Side Gear +X keyway
+          - [-4.8, 0.0, 40.0]         # Top Side Gear -X keyway
+    - volume: {rel_tol: 0.08}
