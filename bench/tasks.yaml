@@ -463,3 +463,124 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: epicyclic_planetary_gearbox_stage
+  extension: true
+  category: hardware
+  title: 6-body 3.375:1 involute epicyclic planetary gearbox stage (38T internal ring, 16T sun, three 11T planets, carrier with stepped journal pins & snap-ring grooves)
+  short: Epicyclic planetary gearbox
+  reference: bench/reference/epicyclic_planetary_gearbox_stage.scad
+  skills: [6-body involute planetary assembly, epicyclic pitch-circle tangency, non-trivial 3-planet phase clocking, stepped journal pins with snap-ring grooves, orthogonal D-flat and keyway bores]
+  prompt: >-
+    Design a 6-body 3.375:1 epicyclic planetary gearbox stage in its assembled
+    meshing pose, consisting of six strictly separate, non-touching watertight
+    bodies (bodies = 6) coaxial with the Z axis, centered at (0, 0), resting
+    flat on z = 0. All dimensions are in mm and angles are measured CCW from +X
+    in the XY plane. The gear train uses standard 20-degree pressure-angle
+    involute teeth of module m = 2.0 mm with sun tooth count Z_s = 16 (pitch
+    radius r_s = 16.0 mm), three equally spaced planet gears of tooth count
+    Z_p = 11 (pitch radius r_p = 11.0 mm, planet carrier orbit radius R_c =
+    r_s + r_p = 27.0 mm at theta_k = 0, 120, and 240 deg), and internal ring
+    gear tooth count Z_r = Z_s + 2*Z_p = 38 (pitch radius r_r = 38.0 mm),
+    satisfying both coaxial pitch-circle tangency and the equal-spacing
+    assembly condition (Z_r + Z_s) % 3 = 54 % 3 = 0. Every gear uses addendum
+    h_a = 0.85*m = 1.70 mm, dedendum h_d = 1.25*m = 2.50 mm (0.80 mm radial
+    tip-to-root clearance), and 0.40 mm circumferential flank backlash thinning
+    (0.20 mm removed from each flank of external sun/planet teeth and 0.20 mm
+    added to each side of internal ring tooth spaces) so all meshing flanks
+    maintain >= 0.30 mm non-interference clearance.
+    (1) Body 1 — 38-Tooth Internal Ring Gear Housing (z = 0.0 to 18.0 mm):
+    cylindrical outer diameter 98.0 mm (R = 49.0 mm) over its full height;
+    lower carrier-register bore from z = 0.0 to 4.0 mm of diameter 70.0 mm
+    (R = 35.0 mm); smooth cylindrical transition cavity from z = 4.0 to 6.0 mm
+    of diameter 82.0 mm (R = 41.0 mm); upper 38-tooth internal involute ring
+    gear from z = 6.0 to 18.0 mm (face width 12.0 mm, inward tip radius
+    36.30 mm, outward root radius 40.50 mm, with tooth-space #0 centered along
+    +X at 0 deg); and four vertical 4.4 mm diameter M4 mounting through-holes
+    on a 90.0 mm bolt circle (R = 45.0 mm) at 45, 135, 225, and 315 degrees
+    from z = 0.0 to 18.0 mm.
+    (2) Body 2 — 16-Tooth Central Sun Gear with Coaxial Input Hub (z = 6.0 to
+    26.0 mm, height 20.0 mm, 2.0 mm axial clearance above the carrier plate):
+    lower 16-tooth external involute sun gear from z = 6.0 to 18.0 mm (tip
+    radius 17.70 mm, root radius 13.50 mm, with tooth #0 centered along +X at
+    0 deg); integral coaxial upper cylindrical input hub from z = 18.0 to
+    26.0 mm of outer diameter 20.0 mm; and a continuous central 8.0 mm
+    diameter D-flat input through-bore from z = 6.0 to 26.0 mm with a vertical
+    flat chord on the +X side at x = +3.2 mm (7.2 mm across flat, leaving solid
+    material from x = +3.2 to +4.0 mm).
+    (3) Bodies 3, 4, and 5 — Three Equally-Spaced 11-Tooth Planet Gears (z =
+    6.0 to 18.0 mm, face width 12.0 mm): centered at (27.0*cos(theta_k),
+    27.0*sin(theta_k)) for theta_k = 0, 120, and 240 deg, each with 11 external
+    involute teeth (tip radius 12.70 mm, root radius 8.50 mm) and a concentric
+    10.0 mm diameter central bearing through-bore. Each planet k is clocked in
+    the world XY plane so its tooth #0 centerline lies at angle phi_k =
+    (1 + Z_s / Z_p) * theta_k = (27/11) * theta_k (so at 0 deg planet tooth #0
+    meshes cleanly into ring tooth-space #0 while its opposite space meshes
+    with sun tooth #0, and planets at 120 and 240 deg satisfy exact epicyclic
+    meshing with both sun and ring without collision).
+    (4) Body 6 — Single-Plate Planet Carrier with Stepped Journal Pins and
+    Retention Snap-Ring Grooves (z = 0.0 to 22.0 mm): flat circular carrier
+    base plate from z = 0.0 to 4.0 mm of outer diameter 68.0 mm (1.0 mm radial
+    clearance inside the 70.0 mm housing floor bore) with a central 14.0 mm
+    diameter output shaft through-bore and a single rectangular DIN 6885-A
+    keyway slot 5.0 mm wide (-2.5 <= x <= +2.5) extending 2.3 mm radially past
+    the bore wall along +Y (to y = +9.3 mm, orthogonal to the sun gear's +X
+    D-flat); and three integral stepped cylindrical journal pins rising from
+    the carrier plate at (27.0*cos(theta_k), 27.0*sin(theta_k)) for theta_k =
+    0, 120, and 240 deg, each consisting of: a lower stepped thrust shoulder
+    from z = 4.0 to 5.2 mm of diameter 13.0 mm (0.8 mm axial clearance below
+    the planet gears at z = 6.0 mm), a cylindrical bearing journal from z =
+    5.2 to 19.0 mm of diameter 9.0 mm (0.50 mm uniform radial clearance inside
+    each planet's 10.0 mm bore), a circumferential retention snap-ring groove
+    from z = 19.0 to 20.4 mm (width 1.4 mm) of root diameter 7.0 mm (1.0 mm
+    radial groove depth, starting 1.0 mm above the planet top face), and an
+    upper retention cap from z = 20.4 to 22.0 mm of diameter 9.0 mm.
+  checks:
+    - watertight: true
+    - bodies: 6
+    - bbox: {size: [98.0, 98.0, 26.0], tol: 0.6}
+    - body_sizes: {sizes: [[98.0, 98.0, 18.0], [68.0, 68.0, 22.0], [35.4, 35.4, 20.0],
+                           [25.3, 25.0, 12.0], [25.3, 25.0, 12.0], [25.3, 25.0, 12.0]], tol: 0.8}
+    - slice: {z: 2.0, islands: 2, holes: 6,
+              hole_rects: [[70.0, 70.0], [16.23, 14.0], [4.4, 4.4], [4.4, 4.4], [4.4, 4.4], [4.4, 4.4]],
+              rect_tol: 0.4, material_area: 0.04}
+    - slice: {z: 4.6, islands: 4, island_rects: [[98.0, 98.0], [13.0, 13.0], [13.0, 13.0], [13.0, 13.0]],
+              island_tol: 0.4, holes: 5, material_area: 0.04}
+    - slice: {z: 12.0, islands: 8, holes: 9, material_area: 0.05}
+    - slice: {z: 19.7, islands: 4, island_rects: [[20.0, 20.0], [7.0, 7.0], [7.0, 7.0], [7.0, 7.0]],
+              island_tol: 0.35, holes: 1, hole_rect: [8.0, 7.2, 0.25, 0.25], material_area: 0.05}
+    - slice: {z: 21.2, islands: 4, island_rects: [[20.0, 20.0], [9.0, 9.0], [9.0, 9.0], [9.0, 9.0]],
+              island_tol: 0.35, holes: 1, hole_rect: [8.0, 7.2, 0.25, 0.25], material_area: 0.05}
+    - slice: {z: 23.0, islands: 1, island_d: [20.0, 0.3], holes: 1, hole_rect: [8.0, 7.2, 0.25, 0.25], material_area: 0.05}
+    - arc: {z: 12.0, center: [0.0, 0.0], r: 13.9, gaps: 16}
+    - arc: {z: 12.0, center: [0.0, 0.0], r: 40.1, gaps: 38}
+    - arc: {z: 12.0, center: [27.0, 0.0], r: 8.9, gaps: 11}
+    - arc: {z: 12.0, center: [-13.5, 23.383], r: 8.9, gaps: 11}
+    - bores: {z: [0.5, 17.5], at: [[31.820, 31.820], [-31.820, 31.820], [-31.820, -31.820], [31.820, -31.820]]}
+    - bores: {z: [0.5, 25.5], at: [[0.0, 0.0]]}
+    - probes:
+        solid:
+          - [17.2, 0.0, 12.0]        # Sun tooth #0 tip along +X
+          - [39.2, 0.0, 12.0]        # Planet 0 tooth #0 tip engaging Ring space #0 along +X
+          - [32.5, 0.0, 4.6]         # Carrier stepped thrust shoulder (13.0 mm OD) on Planet 0 pin
+          - [-13.5, 28.883, 4.6]     # Carrier stepped thrust shoulder on Planet 1 pin
+          - [30.0, 0.0, 19.7]        # Snap-ring groove root solid (7.0 mm OD -> r = 3.5) on Planet 0 pin
+          - [31.0, 0.0, 21.2]        # Upper retention cap solid (9.0 mm OD -> r = 4.5) above groove
+          - [-13.5, 27.383, 21.2]    # Upper retention cap solid on Planet 1 pin
+          - [3.6, 0.0, 12.0]         # Solid +X D-flat land in Sun gear bore
+          - [3.6, 0.0, 23.0]         # Solid +X D-flat land in upper Sun input hub
+          - [8.2, 0.0, 2.0]          # Solid +X carrier bore wall (keyway is on +Y only)
+          - [0.0, -8.2, 2.0]         # Solid -Y carrier bore wall
+        empty:
+          - [18.1, 0.0, 12.0]        # Radial tip clearance between Sun tooth #0 (17.7) and Planet 0 root (18.5)
+          - [40.1, 0.0, 12.0]        # Radial tip clearance between Planet 0 tip (39.7) and Ring root (40.5)
+          - [31.75, 0.0, 12.0]       # 0.50 mm radial journal clearance between pin (r=4.5) and Planet 0 bore (r=5.0)
+          - [-13.5, 28.133, 12.0]    # 0.50 mm radial journal clearance on Planet 1
+          - [31.0, 0.0, 19.7]        # Open circumferential snap-ring groove relief (r = 4.0 > 3.5 groove root)
+          - [-13.5, 27.383, 19.7]    # Open snap-ring groove relief on Planet 1
+          - [27.0, 5.5, 5.6]         # 0.80 mm axial clearance between stepped thrust shoulder (z=5.2) and planet (z=6.0)
+          - [10.0, 0.0, 5.0]         # 2.0 mm axial clearance between carrier plate (z=4.0) and Sun gear (z=6.0)
+          - [34.5, 0.0, 2.0]         # 1.0 mm radial clearance between carrier plate (R=34.0) and housing floor bore (R=35.0)
+          - [-3.6, 0.0, 23.0]        # Open -X side of 8.0 mm Sun D-flat input bore
+          - [0.0, 8.2, 2.0]          # Open +Y DIN 6885-A keyway slot in carrier bore
+    - volume: {rel_tol: 0.05}

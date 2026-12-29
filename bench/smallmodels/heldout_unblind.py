@@ -75,6 +75,8 @@ def fmt(x, spec=".2f"):
 def tasks_of(path):
     out = {}
     for t in yaml.safe_load(open(path)):
+        if t.get("extension"):
+            continue
         ref = t.get("reference") or ""
         ref_path = next((p for p in (os.path.join(ROOT, ref), os.path.join(ROOT, "bench", ref)) if ref and os.path.exists(p)), None)
         out[t["id"]] = {"short": t.get("short", t["id"]), "words": len(t["prompt"].split()), "top_checks": len(t["checks"]),
