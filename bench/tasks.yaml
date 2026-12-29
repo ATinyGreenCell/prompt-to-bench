@@ -463,3 +463,126 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: oldham_flexible_shaft_coupling
+  extension: true
+  title: 3-piece Oldham flexible shaft coupling in assembled parallel-offset pose (input hub with X-tongue, floating central disc with orthogonal 90-deg slots, output hub with Y-tongue, DIN 6885-A keyway bores & radial M4 set-screw bosses)
+  short: Oldham shaft coupling
+  reference: bench/reference/oldham_flexible_shaft_coupling.scad
+  skills: [3-piece Oldham coupling kinematics, orthogonal 90-degree tongue-and-slot sliding-fit clearance, parallel shaft offset alignment, DIN 6885-A shaft keyways, radial set-screw clamping bosses]
+  prompt: >-
+    Design a 3-piece Oldham flexible shaft coupling in its assembled
+    parallel-offset working pose, consisting of three strictly separate,
+    non-touching watertight bodies (bodies = 3) resting flat on z = 0. All
+    dimensions are in mm. The coupling uses outer diameter 48.0 mm on both hub
+    flanges and the central floating disc, transverse drive tongue width 8.0 mm
+    (height 6.0 mm), orthogonal central-disc slot width 8.8 mm (exact 0.40 mm
+    sliding-fit clearance on each flank), axial clearance 0.60 mm between all
+    facing flange/disc and tongue-tip/slot-floor planes, and parallel shaft
+    misalignment dx = +2.0 mm along the lower X-tongue and dy = +2.0 mm along
+    the upper Y-slot (overall bounding box 50.0 x 50.0 x 46.0 mm, spanning X =
+    -24.0 to +26.0, Y = -24.0 to +26.0, Z = 0.0 to 46.0 mm).
+    (1) Body 1 — Lower Input Hub (centered at (0.0, 0.0), z = 0.0 to 20.0 mm):
+    a 34.0 mm OD clamping collar from z = 0.0 to 10.0 mm with an integral
+    radial set-screw boss extending along +Y (width 12.0 mm along X from -6.0
+    to +6.0, flat outer face at y = +21.0 mm, z = 0.0 to 10.0 mm); a concentric
+    48.0 mm OD flange from z = 10.0 to 14.0 mm; and an integral transverse
+    X-axis drive tongue from z = 14.0 to 20.0 mm, width 8.0 mm along Y (y =
+    -4.0 to +4.0 mm) clipped to the 48.0 mm OD cylinder. Cut a concentric
+    12.0 mm diameter shaft through-bore (z = 0.0 to 20.0 mm) with an integral
+    DIN 6885-A keyway extending along +Y (width 4.0 mm along X from -2.0 to
+    +2.0, depth 1.8 mm past the 6.0 mm bore wall to y = +7.8 mm, splitting the
+    X-tongue into symmetric -X and +X jaws), and drill a horizontal radial
+    4.2 mm diameter M4 set-screw bore centered at (0.0, y, 5.0) passing from
+    the shaft bore straight through the +Y set-screw boss outer flat.
+    (2) Body 2 — Floating Central Disc (centered at (+2.0, 0.0), translated
+    dx = +2.0 mm along the input X-tongue, z = 14.6 to 31.4 mm, total height
+    16.8 mm): a 48.0 mm OD cylinder with a lower transverse X-axis sliding slot
+    from z = 14.6 to 20.6 mm (width 8.8 mm along Y, y = -4.4 to +4.4 mm,
+    running fully across X with 0.40 mm flank clearance and 0.60 mm axial gaps
+    to the input hub), a solid 4.8 mm thick central web from z = 20.6 to
+    25.4 mm, an upper orthogonal (90-degree) Y-axis sliding slot from z = 25.4
+    to 31.4 mm (width 8.8 mm along X, x = -2.4 to +6.4 mm, running fully across
+    Y), and a concentric 14.0 mm diameter shaft-clearance relief through-bore
+    centered at (+2.0, 0.0) open from z = 14.6 to 31.4 mm.
+    (3) Body 3 — Upper Output Hub (centered at (+2.0, +2.0), translated dy =
+    +2.0 mm along the floating disc's upper Y-slot, z = 26.0 to 46.0 mm): an
+    integral descending transverse Y-axis drive tongue from z = 26.0 to 32.0 mm
+    (width 8.0 mm along X, x = -2.0 to +6.0 mm, clipped to the 48.0 mm OD
+    cylinder centered at (+2.0, +2.0), leaving 0.40 mm sliding-fit clearance on
+    both X flanks and 0.60 mm axial gaps to the floating disc); a concentric
+    48.0 mm OD flange from z = 32.0 to 36.0 mm; and a 34.0 mm OD upper clamping
+    collar from z = 36.0 to 46.0 mm with an integral radial set-screw boss
+    extending along +X (width 12.0 mm along Y from -4.0 to +8.0, flat outer
+    face at x = +23.0 mm, z = 36.0 to 46.0 mm). Cut a concentric 12.0 mm
+    diameter shaft through-bore (z = 26.0 to 46.0 mm) with an integral DIN
+    6885-A keyway extending along +X (width 4.0 mm along Y from 0.0 to +4.0,
+    depth 1.8 mm past the 6.0 mm bore wall to x = +9.8 mm, splitting the
+    Y-tongue into symmetric -Y and +Y jaws), and drill a horizontal radial
+    4.2 mm diameter M4 set-screw bore centered at (x, 2.0, 41.0) passing from
+    the output shaft bore straight through the +X set-screw boss outer flat.
+  checks:
+    - watertight: true
+    - bodies: 3
+    - bbox: {size: [50.0, 50.0, 46.0], tol: 0.5}
+    - body_sizes: {sizes: [[48.0, 48.0, 20.0], [48.0, 48.0, 20.0], [48.0, 48.0, 16.8]], tol: 0.6}
+    - slice: {z: 2.0, islands: 1, island_rects: [[37.62, 34.0]], island_tol: 0.6,
+              holes: 1, hole_rect: [13.59, 12.0, 0.4, 0.3], hole_centers: [[0.0, 0.44]], tol: 0.35,
+              material_area: 0.04}
+    - slice: {z: 5.0, islands: 1, holes: 0, material_area: 0.04}
+    - slice: {z: 12.0, islands: 1, island_d: [48.0, 0.4],
+              holes: 1, hole_rect: [13.59, 12.0, 0.4, 0.3], hole_centers: [[0.0, 0.44]], tol: 0.35,
+              material_area: 0.04}
+    - slice: {z: 17.5, islands: 4,
+              island_rects: [[47.17, 19.6], [47.17, 19.6], [19.54, 8.0], [19.54, 8.0]], island_tol: 0.6,
+              holes: 0, material_area: 0.04}
+    - slice: {z: 23.0, islands: 1, island_d: [48.0, 0.4],
+              holes: 1, hole_d: [14.0, 0.3], hole_centers: [[2.0, 0.0]], tol: 0.35,
+              material_area: 0.04}
+    - slice: {z: 28.5, islands: 4,
+              island_rects: [[47.17, 19.6], [47.17, 19.6], [19.54, 8.0], [19.54, 8.0]], island_tol: 0.6,
+              holes: 0, material_area: 0.04}
+    - slice: {z: 34.0, islands: 1, island_d: [48.0, 0.4],
+              holes: 1, hole_rect: [13.59, 12.0, 0.4, 0.3], hole_centers: [[2.44, 2.0]], tol: 0.35,
+              material_area: 0.04}
+    - slice: {z: 41.0, islands: 1, holes: 0, material_area: 0.04}
+    - slice: {z: 44.0, islands: 1, island_rects: [[37.62, 34.0]], island_tol: 0.6,
+              holes: 1, hole_rect: [13.59, 12.0, 0.4, 0.3], hole_centers: [[2.44, 2.0]], tol: 0.35,
+              material_area: 0.04}
+    - bores: {z: [0.5, 19.5], at: [[0.0, 0.0]]}
+    - bores: {z: [15.1, 30.9], at: [[2.0, 0.0]]}
+    - bores: {z: [26.5, 45.5], at: [[2.0, 2.0]]}
+    - probes:
+        solid:
+          - [0.0, 19.5, 2.0]         # Input hub +Y radial set-screw boss below M4 hole
+          - [0.0, 19.5, 8.0]         # Input hub +Y radial set-screw boss above M4 hole
+          - [14.0, 0.0, 17.5]        # Input hub +X transverse drive tongue jaw
+          - [-14.0, 0.0, 17.5]       # Input hub -X transverse drive tongue jaw
+          - [14.0, 10.0, 17.5]       # Floating disc +Y lobe outside lower X-slot
+          - [14.0, -10.0, 17.5]      # Floating disc -Y lobe outside lower X-slot
+          - [2.0, 14.0, 23.0]        # Floating disc solid 4.8 mm central web
+          - [2.0, 14.0, 28.5]        # Output hub +Y transverse drive tongue jaw
+          - [2.0, -14.0, 28.5]       # Output hub -Y transverse drive tongue jaw
+          - [12.0, 14.0, 28.5]       # Floating disc +X lobe outside upper Y-slot
+          - [-8.0, 14.0, 28.5]       # Floating disc -X lobe outside upper Y-slot
+          - [21.5, 2.0, 38.0]        # Output hub +X radial set-screw boss below M4 hole
+          - [21.5, 2.0, 44.0]        # Output hub +X radial set-screw boss above M4 hole
+        empty:
+          - [0.0, 6.9, 2.0]          # Input hub +Y DIN 6885-A keyway (collar)
+          - [0.0, 6.9, 12.0]         # Input hub +Y DIN 6885-A keyway (flange)
+          - [0.0, 14.0, 5.0]         # Input hub horizontal radial +Y M4 set-screw bore
+          - [14.0, 4.20, 17.5]       # Lower X-joint +Y sliding-fit flank clearance (0.40 mm)
+          - [14.0, -4.20, 17.5]      # Lower X-joint -Y sliding-fit flank clearance (0.40 mm)
+          - [-14.0, 4.20, 17.5]      # Lower X-joint -X/+Y sliding-fit flank clearance
+          - [14.0, 14.0, 14.3]       # Lower flange-to-disc 0.60 mm axial clearance
+          - [14.0, 0.0, 20.3]        # Lower tongue-tip-to-slot-floor 0.60 mm axial clearance
+          - [2.0, 0.0, 23.0]         # Floating disc 14.0 mm central relief bore at (+2.0, 0.0)
+          - [6.20, 14.0, 28.5]       # Upper Y-joint +X sliding-fit flank clearance (0.40 mm)
+          - [-2.20, 14.0, 28.5]      # Upper Y-joint -X sliding-fit flank clearance (0.40 mm)
+          - [6.20, -14.0, 28.5]      # Upper Y-joint -Y/+X sliding-fit flank clearance
+          - [2.0, 14.0, 25.7]        # Upper tongue-tip-to-slot-floor 0.60 mm axial clearance
+          - [14.0, 14.0, 31.7]       # Upper disc-to-flange 0.60 mm axial clearance
+          - [8.9, 2.0, 34.0]         # Output hub +X DIN 6885-A keyway (flange)
+          - [8.9, 2.0, 44.0]         # Output hub +X DIN 6885-A keyway (collar)
+          - [16.0, 2.0, 41.0]        # Output hub horizontal radial +X M4 set-screw bore
+    - volume: {rel_tol: 0.04}
