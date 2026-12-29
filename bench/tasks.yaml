@@ -463,3 +463,132 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: strain_wave_harmonic_drive
+  extension: true
+  category: hardware
+  title: 4-body 20:1 strain-wave harmonic gear reducer (42-tooth circular spline, elliptical 40-tooth flexspline cup, elliptical wave generator, keyed output pilot hub)
+  short: Strain-wave harmonic drive
+  reference: bench/reference/strain_wave_harmonic_drive.scad
+  skills: [4-body elliptical meshing assembly, conjugate 42:40 sinusoidal S-tooth splines, circular-to-elliptical lofted cup, wave-generator clearance, orthogonal D-flat and keyway phase datums]
+  prompt: >-
+    Design a 4-body 20:1 cup-style strain-wave (harmonic) gear reducer in its
+    assembled elliptical meshing pose, consisting of four strictly separate,
+    non-touching watertight bodies (bodies = 4) coaxial with the Z axis,
+    centered at (0, 0), resting flat on z = 0. All dimensions are in mm and
+    angles theta are measured CCW from +X in the XY plane. The gear pair uses
+    conjugate sinusoidal S-tooth polar profiles with Circular Spline internal
+    tooth count Z_c = 42, Flexspline external tooth count Z_f = 40 (20:1
+    reduction ratio), tooth half-height A = 0.90 mm, and radial elliptical wave
+    deflection delta = 1.60 mm with the major axis aligned along +-X (theta = 0
+    and 180 deg) and the minor axis along +-Y (theta = 90 and 270 deg).
+    (1) Body 1 — 42-Tooth Circular Spline Stator Housing (z = 0.0 to 23.0 mm):
+    cylindrical outer diameter 86.0 mm (R = 43.0 mm) over its full height;
+    solid bottom base plate from z = 0.0 to 4.0 mm with a concentric 24.0 mm
+    diameter central through-bore; smooth cylindrical lower cavity from z = 4.0
+    to 11.0 mm with inner bore diameter 72.0 mm (R = 36.0 mm); upper 42-tooth
+    internal Circular Spline ring from z = 11.0 to 23.0 mm whose inner polar
+    profile is r_c(theta) = 33.0 + 0.90 * cos(42 * theta) mm (tooth valleys at
+    33.90 mm at theta = 0 and 180 deg; inward tips at 32.10 mm); and four
+    vertical M4 mounting through-holes of diameter 4.4 mm on a 78.0 mm bolt
+    circle (R = 39.0 mm) at 45, 135, 225, and 315 degrees running straight
+    through z = 0.0 to 23.0 mm.
+    (2) Body 2 — Elliptically Deformed 40-Tooth Flexspline Cup (z = 5.0 to
+    22.0 mm, height 17.0 mm, leaving a 1.0 mm axial clearance above the stator
+    floor): lower circular output diaphragm from z = 5.0 to 8.0 mm (thickness
+    3.0 mm, OD = 58.0 mm, central concentric 16.0 mm diameter clearance bore,
+    and six vertical 3.4 mm diameter M3 output mounting through-holes on a
+    44.0 mm bolt circle at 0, 60, 120, 180, 240, and 300 degrees); smooth
+    lofted circular-to-elliptical thin-wall transition skirt from z = 8.0 to
+    11.5 mm (height 3.5 mm) whose outer contour morphs linearly with height u =
+    (z - 8.0) / 3.5 from circular R = 29.0 mm at z = 8.0 to elliptical
+    r(theta) = 29.0 + 1.60 * cos(2 * theta) mm at z = 11.5 while its inner
+    cavity morphs linearly from circular R = 26.80 mm at z = 8.0 to elliptical
+    r_in(theta) = 26.80 + 1.60 * cos(2 * theta) mm at z = 11.5 (maintaining
+    2.20 mm radial wall thickness); and an upper elliptically deformed 40-tooth
+    flexspline rim from z = 11.5 to 22.0 mm (height 10.5 mm) with outer polar
+    tooth profile r_f(theta) = 30.70 + 1.60 * cos(2 * theta) + 0.90 * cos(40 *
+    theta) mm and inner elliptical bearing raceway bore r_in(theta) = 26.80 +
+    1.60 * cos(2 * theta) mm (so flexspline tooth tips reach 33.20 mm at theta =
+    0 and 180 deg, interlocking 1.10 mm past the 32.10 mm Circular Spline tips
+    with 0.70 mm radial tip clearance to the 33.90 mm valleys and >= 0.45 mm
+    radial gap everywhere, while retracting to 30.00 mm at theta = 90 and
+    270 deg with 2.10 mm disengagement clearance).
+    (3) Body 3 — Elliptical Wave Generator Input Cam (z = 11.5 to 28.0 mm,
+    height 16.5 mm): lower elliptical cam body from z = 11.5 to 22.0 mm (height
+    10.5 mm, 3.5 mm axial clearance above the flexspline floor) with outer
+    polar contour r_wg(theta) = 26.20 + 1.60 * cos(2 * theta) mm (major
+    diameter 55.60 mm along X, minor diameter 49.20 mm along Y, leaving a
+    uniform 0.60 mm radial bearing-raceway clearance everywhere inside the
+    flexspline inner bore) and two vertical 6.0 mm diameter balance/tooling
+    through-holes on the major axis at (+18.0, 0) and (-18.0, 0) from z = 11.5
+    to 22.0 mm; integral concentric upper cylindrical input hub from z = 22.0
+    to 28.0 mm of outer diameter 18.0 mm; and a continuous central 6.0 mm
+    D-flat input through-bore from z = 11.5 to 28.0 mm centered at (0, 0) with
+    a vertical flat chord on the +X side at x = +2.5 mm (5.5 mm across flat,
+    leaving solid material from x = +2.5 to +3.0 mm aligned with the major
+    axis).
+    (4) Body 4 — Coaxial Keyed Output Pilot Hub (z = 0.0 to 9.5 mm, height
+    9.5 mm): lower concentric collar from z = 0.0 to 4.0 mm of outer diameter
+    22.0 mm (1.0 mm radial clearance inside the stator floor's 24.0 mm bore);
+    integral upper concentric pilot spigot from z = 4.0 to 9.5 mm of outer
+    diameter 14.8 mm (0.60 mm radial clearance inside the flexspline's 16.0 mm
+    bore, stopping 2.0 mm axially below the wave generator at z = 11.5 mm); and
+    a continuous concentric 8.0 mm diameter output shaft through-bore from
+    z = 0.0 to 9.5 mm with a single radial rectangular keyway slot 3.0 mm wide
+    (along X, -1.5 <= x <= +1.5) extending 1.4 mm radially past the bore wall
+    on the +Y side (to y = +5.4 mm, orthogonal to the wave generator's +X
+    D-flat and major axis).
+  checks:
+    - watertight: true
+    - bodies: 4
+    - bbox: {size: [86.0, 86.0, 28.0], tol: 0.6}
+    - body_sizes: {sizes: [[86.0, 86.0, 23.0], [66.4, 60.0, 17.0], [55.6, 49.2, 16.5], [22.0, 22.0, 9.5]], tol: 0.7}
+    - slice: {z: 2.0, islands: 2, holes: 6, material_area: 0.04}
+    - slice: {z: 6.5, islands: 3, holes: 13, material_area: 0.05}
+    - slice: {z: 10.0, islands: 2, holes: 6, material_area: 0.05}
+    - slice: {z: 17.0, islands: 3, holes: 9, material_area: 0.05}
+    - slice: {z: 25.0, islands: 1, island_d: [18.0, 0.3], holes: 1, hole_rect: [6.0, 5.5, 0.25, 0.25], material_area: 0.05}
+    - arc: {z: 6.5, center: [0.0, 0.0], r: 22.0, gaps: 6}
+    - arc: {z: 17.0, center: [0.0, 0.0], r: 33.55, gaps: 42}
+    - arc: {z: 17.0, center: [0.0, 0.0], r: 18.0, gaps: 2}
+    - bores: {z: [0.5, 22.5], at: [[27.577, 27.577], [-27.577, 27.577], [-27.577, -27.577], [27.577, -27.577]]}
+    - bores: {z: [0.5, 27.5], at: [[0.0, 0.0]]}
+    - bores: {z: [5.5, 7.5], at: [[22.0, 0.0], [11.0, 19.053], [-11.0, 19.053], [-22.0, 0.0], [-11.0, -19.053], [11.0, -19.053]]}
+    - bores: {z: [12.0, 21.5], at: [[18.0, 0.0], [-18.0, 0.0]]}
+    - probes:
+        solid:
+          - [32.80, 0.0, 17.0]      # Flexspline tooth tip interlocked at +X major pole (r_f=33.20 > r_c_tip=32.10)
+          - [-32.80, 0.0, 17.0]     # Flexspline tooth tip interlocked at -X major pole
+          - [0.0, 29.55, 17.0]      # Flexspline tooth tip at +Y minor pole (r_f=30.00 for Z_f=40 vs 28.20 for Z_f=42)
+          - [0.0, -29.55, 17.0]     # Flexspline tooth tip at -Y minor pole
+          - [27.40, 0.0, 17.0]      # Wave Generator major pole solid (+X, r_wg=27.80)
+          - [-27.40, 0.0, 17.0]     # Wave Generator major pole solid (-X)
+          - [0.0, 24.10, 17.0]      # Wave Generator minor pole solid (+Y, r_wg=24.60)
+          - [2.75, 0.0, 17.0]       # Solid D-flat land on +X side of 6.0 mm bore (cam body)
+          - [2.75, 0.0, 25.0]       # Solid D-flat land on +X side of 6.0 mm bore (upper input hub)
+          - [29.0, 0.0, 10.0]       # Mid-loft circular-to-elliptical skirt solid along +X
+          - [0.0, 27.0, 10.0]       # Mid-loft circular-to-elliptical skirt solid along +Y
+          - [9.5, 0.0, 2.0]         # Output pilot hub lower collar solid
+          - [6.0, 0.0, 6.5]         # Output pilot hub upper spigot solid
+          - [4.8, 0.0, 6.5]         # Solid +X bore wall of output hub (catches keyway cut on +X)
+          - [0.0, -4.8, 6.5]        # Solid -Y bore wall of output hub (keyway is one-sided on +Y)
+        empty:
+          - [33.55, 0.0, 17.0]      # 0.70 mm radial tip clearance at +X engagement pole
+          - [-33.55, 0.0, 17.0]     # 0.70 mm radial tip clearance at -X engagement pole
+          - [0.0, 31.05, 17.0]      # 2.10 mm disengagement clearance at +Y minor pole
+          - [0.0, -31.05, 17.0]     # 2.10 mm disengagement clearance at -Y minor pole
+          - [-2.20, 28.90, 17.0]    # Flexspline valley at 94.5 deg (empty for Z_f=40; solid for Z_f=42!)
+          - [28.10, 0.0, 17.0]      # 0.60 mm radial bearing clearance between WG and flexspline (+X)
+          - [-28.10, 0.0, 17.0]     # 0.60 mm radial bearing clearance between WG and flexspline (-X)
+          - [0.0, 24.90, 17.0]      # 0.60 mm radial bearing clearance between WG and flexspline (+Y)
+          - [0.0, -24.90, 17.0]     # 0.60 mm radial bearing clearance between WG and flexspline (-Y)
+          - [32.0, 0.0, 4.5]        # 1.0 mm axial clearance between stator floor (z=4) and flexspline (z=5)
+          - [0.0, 0.0, 10.5]        # 2.0 mm axial clearance between output pilot (z=9.5) and WG (z=11.5)
+          - [15.0, 0.0, 9.75]       # Open interior flexspline cup cavity below WG
+          - [11.5, 0.0, 2.0]        # 1.0 mm radial clearance between output collar and stator floor bore
+          - [7.7, 0.0, 6.5]         # 0.60 mm radial clearance between output pilot spigot and flexspline bore
+          - [-2.75, 0.0, 17.0]      # Open circular -X side of 6.0 mm D-flat input bore
+          - [0.0, 4.8, 6.5]         # Open +Y keyway slot in output pilot hub (z=6.5)
+          - [0.0, 4.8, 2.0]         # Open +Y keyway slot in output pilot hub (z=2.0)
+    - volume: {rel_tol: 0.05}
