@@ -463,3 +463,126 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: cycloidal_dual_helical_reducer
+  extension: true
+  category: hardware
+  title: 5-body 10:1 dual-phase helical cycloidal reducer (helical 11-pin stator, 180-deg-opposed dual helical disks, dual eccentric cam, 6-pin output carrier)
+  short: Dual helical cycloidal drive
+  reference: bench/reference/cycloidal_dual_helical_reducer.scad
+  skills: [5-body helical kinematic assembly, inward-offset curtate epitrochoid, 180-deg-opposed half-lobe phase offset, helical eccentric lofting, 6-pin output carrier clearance]
+  prompt: >-
+    Design a 5-body 10:1 dual-phase HELICAL cycloidal reducer in its assembled
+    meshing pose, consisting of five strictly separate, non-touching watertight
+    bodies (bodies = 5) sharing a continuous counter-clockwise helical twist
+    law phi(z) = +1.0 * (z - 4.0) degrees CCW about +Z above the z = 4.0 mm
+    housing floor (+18.0 degrees total CCW twist from z = 4.0 to z = 22.0 mm).
+    All dimensions are in mm.
+    (1) Body 1 — Helical 11-Pin Stator Housing (z = 0 to 22.0 mm, centered at
+    (0, 0), resting flat on z = 0): circular base plate of outer diameter
+    92.0 mm and thickness 4.0 mm (z = 0 to 4.0 mm) with a concentric 16.0 mm
+    diameter central through-bore; cylindrical outer stator wall from z = 4.0
+    to 22.0 mm with outer diameter 92.0 mm and inner bore diameter 75.0 mm
+    (R_in = 37.5 mm); four vertical M4 mounting through-holes of diameter
+    4.4 mm on an 84.0 mm bolt circle (R = 42.0 mm) at 45, 135, 225, and
+    315 degrees running straight through z = 0 to 22.0 mm; and N = 11 integral
+    helical stationary ring pins of diameter 6.0 mm (r_p = 3.0 mm) on pitch
+    radius R_p = 36.0 mm that start at angles theta_k = k * (360 / 11) degrees
+    (k = 0..10, pin 0 on +X at z = 4.0 mm) and twist helically by +18.0 degrees
+    CCW about +Z as z rises from 4.0 to 22.0 mm (merging 1.5 mm into the
+    R_in = 37.5 mm stator wall).
+    (2) Body 2 — Lower Helical 10-Lobe Cycloidal Disk A (z = 5.0 to 12.0 mm,
+    height 7.0 mm): at every height z in [5.0, 12.0], its cross-section is an
+    inward-offset curtate epitrochoid (N = 11 pins, Z = 10 lobes, R_p = 36.0 mm,
+    eccentricity e = 2.0 mm, effective offset radius r_eff = r_p + 0.45 =
+    3.45 mm for 0.45 mm radial pin clearance) centered at the helically
+    orbiting eccentric center O_A(z) = (+e * cos(phi(z)), +e * sin(phi(z)))
+    and rotated CCW by phi(z) so a lobe valley faces helical pin 0 across the
+    entire 7.0 mm thickness (sweeping from phi = +1.0 deg at z = 5.0 to
+    +8.0 deg at z = 12.0 mm). Through Disk A, cut a helically orbiting 22.0 mm
+    diameter eccentric bearing bore centered at O_A(z), and six 10.0 mm
+    diameter output-roller through-holes whose centers track
+    P_j + O_A(z) at every height z, where P_j = (20.0 * cos(60*j),
+    20.0 * sin(60*j)) for j = 0..5.
+    (3) Body 3 — Upper 180-Degree-Opposed Helical 10-Lobe Cycloidal Disk B
+    (z = 13.0 to 20.0 mm, height 7.0 mm, leaving a 1.0 mm axial gap above
+    Disk A): at every height z in [13.0, 20.0], its eccentric center is
+    strictly 180 degrees opposite Disk A at O_B(z) = (-e * cos(phi(z)),
+    -e * sin(phi(z))) (sweeping phi = +9.0 deg at z = 13.0 to +16.0 deg at
+    z = 20.0 mm). Because N = 11 pins is odd, Disk B's 10-lobe epitrochoid
+    profile carries the required half-lobe (+18.0 degree) phase offset in its
+    local disk frame before rotating by phi(z) so its lobes clear all 11
+    helical pins by 0.45 mm everywhere with zero collision. Through Disk B,
+    cut a helically orbiting 22.0 mm eccentric bearing bore centered at O_B(z),
+    and six 10.0 mm output-roller through-holes tracking P_j + O_B(z).
+    (4) Body 4 — Dual-Phase Helical Eccentric Input Cam Shaft (z = 0 to
+    27.0 mm): lower concentric journal (d = 15.0 mm, z = 0 to 5.0 mm at
+    (0, 0)), integral lower helical eccentric cam A (d = 21.0 mm centered at
+    O_A(z), z = 5.0 to 12.0 mm, 0.50 mm radial clearance inside Disk A's bore),
+    concentric middle spacer (d = 15.0 mm, z = 12.0 to 13.0 mm at (0, 0)),
+    integral upper 180-degree-opposed helical eccentric cam B (d = 21.0 mm
+    centered at O_B(z), z = 13.0 to 20.0 mm, 0.50 mm clearance inside Disk B's
+    bore), integral upper concentric shaft (d = 15.0 mm, z = 20.0 to 27.0 mm
+    at (0, 0)), and a continuous central 6.0 mm D-flat through-bore from z = 0
+    to 27.0 mm centered at (0, 0) with a flat vertical chord on the +X side at
+    x = +2.5 mm (5.5 mm across flat, leaving solid material from x = +2.5 to
+    +3.0 mm inside the +X side of the bore).
+    (5) Body 5 — Monolithic 6-Pin Output Carrier Flange (z = 5.0 to 25.5 mm):
+    an upper circular output flange (z = 21.5 to 25.5 mm, OD = 52.0 mm,
+    central concentric clearance bore ID = 16.0 mm leaving 0.50 mm clearance
+    around the 15.0 mm upper shaft and 1.5 mm axial clearance above Disk B)
+    with six integral straight vertical cylindrical output pins of diameter
+    5.0 mm descending vertically from z = 21.5 down to z = 5.0 mm at
+    P_j = (20.0 * cos(60*j), 20.0 * sin(60*j)) (j = 0..5), passing cleanly
+    through all six 10.0 mm output holes of both Disk B and Disk A with
+    0.50 mm radial clearance everywhere and zero contact with any other body.
+  checks:
+    - watertight: true
+    - bodies: 5
+    - bbox: {size: [92.0, 92.0, 27.0], tol: 0.7}
+    - body_sizes: {sizes: [[92.0, 92.0, 22.0], [69.1, 68.4, 7.0], [69.1, 68.4, 7.0], [52.0, 52.0, 20.5], [25.0, 21.8, 27.0]], tol: 1.0}
+    - slice: {z: 2.0, islands: 2, holes: 6, material_area: 0.04}
+    - slice: {z: 8.5, islands: 9, holes: 13, material_area: 0.06}
+    - slice: {z: 12.5, islands: 8, holes: 6, material_area: 0.06}
+    - slice: {z: 16.5, islands: 9, holes: 13, material_area: 0.06}
+    - slice: {z: 23.5, islands: 2, holes: 2, material_area: 0.05}
+    - slice: {z: 26.2, islands: 1, island_d: [15.0, 0.3], holes: 1, material_area: 0.05}
+    - arc: {z: 8.5, center: [0.0, 0.0], r: 36.8, gaps: 11}
+    - arc: {z: 8.5, center: [1.994, 0.157], r: 30.8, gaps: 10}
+    - arc: {z: 12.5, center: [0.0, 0.0], r: 20.0, gaps: 6}
+    - arc: {z: 16.5, center: [0.0, 0.0], r: 36.8, gaps: 11}
+    - arc: {z: 16.5, center: [-1.953, -0.433], r: 30.8, gaps: 10}
+    - bores: {z: [0.5, 21.5], at: [[29.698, 29.698], [-29.698, 29.698], [-29.698, -29.698], [29.698, -29.698]]}
+    - bores: {z: [0.5, 26.5], at: [[0.0, 0.0]]}
+    - probes:
+        solid:
+          - [35.391, 2.785, 8.5]      # helical pin 0 at z=8.5 (+4.5 deg CCW)
+          - [34.961, 6.164, 14.0]     # helical pin 0 at z=14.0 (+10.0 deg CCW; catches CW/straight)
+          - [34.038, 10.083, 20.5]    # helical pin 0 at z=20.5 (+16.5 deg CCW)
+          - [11.8, 0.9, 8.5]          # eccentric Cam A outer lobe (+X side at z=8.5)
+          - [-9.6, -0.7, 8.5]         # Disk A solid past -X eccentric bore
+          - [-11.6, -2.5, 16.5]       # eccentric Cam B outer lobe (-X 180-deg-opposed at z=16.5)
+          - [9.4, 2.0, 16.5]          # Disk B solid past +X eccentric bore
+          - [20.0, 0.0, 8.5]          # vertical output pin 0 inside Disk A hole 0
+          - [20.0, 0.0, 12.5]         # vertical output pin 0 in axial gap between disks
+          - [20.0, 0.0, 16.5]         # vertical output pin 0 inside Disk B hole 0
+          - [20.0, 0.0, 23.5]         # output carrier upper flange solid
+          - [2.75, 0.0, 8.5]          # solid D-flat land on +X side of 6 mm bore
+          - [0.0, 6.0, 26.2]          # upper concentric shaft stub
+        empty:
+          - [34.961, -6.164, 14.0]    # -10.0 deg CW side empty (catches flipped OpenSCAD twist sign!)
+          - [35.5, 0.0, 20.5]         # straight 0-deg empty at z=20.5 (catches untwisted pins)
+          - [32.679, 2.572, 8.5]      # 0.45 mm radial gap between Disk A valley and helical pin 0
+          - [12.70, 1.00, 8.5]        # 0.50 mm clearance between Cam A and Disk A bore (+side)
+          - [-8.72, -0.68, 8.5]       # 0.50 mm clearance between Cam A and Disk A bore (-side)
+          - [24.5, 0.15, 8.5]         # open clearance inside Disk A output hole 0 past pin 0
+          - [-12.45, -2.76, 16.5]     # 0.50 mm clearance between Cam B and Disk B bore (-side)
+          - [8.55, 1.89, 16.5]        # 0.50 mm clearance between Cam B and Disk B bore (+side)
+          - [15.5, -0.43, 16.5]       # open clearance inside Disk B output hole 0 on -X side of pin 0
+          - [28.0, 0.0, 4.5]          # 1.0 mm axial clearance between floor (z=4) and Disk A (z=5)
+          - [28.0, 0.0, 12.5]         # 1.0 mm axial clearance between Disk A (z=12) and Disk B (z=13)
+          - [28.0, 0.0, 20.75]        # 1.5 mm axial clearance between Disk B (z=20) and output carrier (z=21.5)
+          - [7.75, 0.0, 23.5]         # 0.50 mm radial clearance between upper shaft and output flange bore
+          - [0.0, 0.0, 8.5]           # center of 6 mm D-bore
+          - [-2.75, 0.0, 8.5]         # open circular -X side of 6 mm D-bore
+    - volume: {rel_tol: 0.06}

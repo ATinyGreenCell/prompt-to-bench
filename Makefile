@@ -37,7 +37,8 @@ bench-local:
 	bash bench/run_main_local.sh
 
 bench-claude:
-	$(PY) bench/run_bench.py --run main-claude --models claude:claude-haiku-4-5 claude:claude-sonnet-5-5
+	$(PY) bench/run_bench.py --run main-claude --models claude:claude-haiku-4-5 claude:claude-sonnet-5-5 \
+	    --tasks $$($(PY) bench/paper_tasks.py)
 
 lang:
 	bash bench/run_lang.sh lang-claude claude:claude-haiku-4-5
