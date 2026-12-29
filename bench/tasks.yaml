@@ -463,3 +463,108 @@
     - probes: {empty: [[58.5, 0.7, 30], [58.5, -0.7, 30], [58.5, 0, 30.7], [58.5, 0, 29.3], [-58.5, 0.7, 30], [-58.5, -0.7, 30]],
                solid: [[58.5, 1.3, 30], [58.5, -1.3, 30], [58.5, 0, 31.3], [58.5, 0, 28.7], [-58.5, 1.3, 30], [-58.5, -1.3, 30]]}   # wire holes 2 mm
     - volume: {rel_tol: 0.05}
+
+- id: geneva_indexing_drive_mechanism
+  extension: true
+  category: hardware
+  title: 3-body 4-slot Maltese-cross Geneva intermittent indexing drive mechanism (dual-bearing baseplate, 4-slot wheel with locking crescents, eccentric drive crank with pin & relieved locking disc)
+  short: Geneva indexing drive
+  reference: bench/reference/geneva_indexing_drive_mechanism.scad
+  skills: [3-body intermittent indexing mechanism, exact Geneva center-distance trigonometry, pin-in-slot clearance, concave locking crescent & relieved locking disc tangency, stepped dual-bearing baseplate]
+  prompt: >-
+    Design a 3-body 4-slot external Maltese-cross Geneva intermittent indexing
+    drive mechanism in its assembled mid-indexing pose, consisting of three
+    strictly separate, non-touching watertight bodies (bodies = 3) centered at
+    the XY origin (0, 0) and resting flat on z = 0. All dimensions are in mm.
+    The 4-station (90-degree indexing) drive uses crank pin radius R_crank =
+    30.0 mm and exact kinematic center distance C = R_crank / sin(pi/4) =
+    30*sqrt(2) = 42.4264 mm between the drive crank axis O1 = (-C/2, 0) =
+    (-21.2132, 0) and the driven Geneva wheel axis O2 = (+C/2, 0) = (+21.2132,
+    0).
+    (1) Body 1 — Dual-Bearing Baseplate (z = 0.0 to 18.0 mm): flat rectangular
+    baseplate 120.0 mm along X (-60 to +60) by 72.0 mm along Y (-36 to +36),
+    thickness 5.0 mm (z = 0.0 to 5.0 mm), with 6.0 mm corner fillet radii and
+    four vertical 4.4 mm diameter M4 mounting through-holes at (+-52.0, +-28.0)
+    from z = 0.0 to 5.0 mm; plus two identical integral stepped cylindrical
+    bearing bosses rising at O1 = (-21.2132, 0) and O2 = (+21.2132, 0), each
+    having a lower thrust shoulder of diameter 16.0 mm from z = 5.0 to 7.0 mm,
+    an upper bearing journal post of diameter 9.0 mm from z = 7.0 to 18.0 mm,
+    and a concentric 4.2 mm diameter M4 retention through-bore open from z =
+    0.0 to 18.0 mm.
+    (2) Body 2 — 4-Slot Maltese-Cross Driven Geneva Wheel (z = 8.0 to 16.0 mm,
+    thickness 8.0 mm, 1.0 mm axial clearance above the baseplate thrust
+    shoulders): centered at O2 = (+21.2132, 0) with outer radius R_wheel =
+    30.0 mm (OD 60.0 mm) and a concentric 10.0 mm diameter bearing through-bore
+    (0.50 mm uniform radial clearance on the 9.0 mm journal post). Cut four
+    equally spaced radial open-ended U-slots at 0, 90, 180, and 270 degrees
+    from O2, each 7.0 mm wide with its inner semicircular end centered at
+    radial distance 11.4 mm from O2 (slot inner wall at r = 7.9 mm) and opening
+    through the outer perimeter. Between adjacent slots (at 45, 135, 225, and
+    315 degrees from O2), cut four concave circular locking crescents of radius
+    R_crescent = 17.60 mm centered at distance C = 42.4264 mm from O2 along
+    those four 45-degree bisectors (leaving 0.60 mm radial tangency clearance
+    for the 17.0 mm radius locking disc during dwell).
+    (3) Body 3 — Eccentric Drive Crank with Relieved Locking Disc and Drive Pin
+    (z = 8.0 to 22.0 mm, centered on O1 = (-21.2132, 0)): a lower integral
+    locking disc from z = 8.0 to 16.0 mm (coplanar with the Geneva wheel) of
+    outer radius R_lock = 17.0 mm centered at O1 with a concave circular
+    indexing-relief cutout of radius R_relief = 30.60 mm centered at O2 =
+    (+21.2132, 0) so the locking disc clears the Geneva wheel's R = 30.0 mm
+    outer lobes by 0.60 mm radially during indexing; a concentric cylindrical
+    crank hub of diameter 18.0 mm running continuously from z = 8.0 to 22.0 mm
+    at O1; an upper eccentric crank arm from z = 17.0 to 22.0 mm (thickness
+    5.0 mm, 1.0 mm axial clearance above the Geneva wheel) formed as the convex
+    hull between the 18.0 mm hub at O1 and a 12.0 mm diameter pin boss at the
+    drive-pin center P = O1 + (30.0, 0) = (+8.7868, 0); an integral downward
+    cylindrical drive pin of diameter 6.0 mm centered at P = (+8.7868, 0)
+    extending from z = 8.5 to 17.0 mm straight down into the Geneva wheel's
+    180-degree (-X) slot (leaving 0.50 mm radial clearance on both sides of the
+    7.0 mm slot and 3.5 mm clearance above the baseplate); and a concentric
+    10.0 mm diameter bearing through-bore at O1 open from z = 8.0 to 22.0 mm
+    (0.50 mm uniform radial clearance on the left 9.0 mm journal post).
+  checks:
+    - watertight: true
+    - bodies: 3
+    - bbox: {size: [120.0, 72.0, 22.0], tol: 0.5}
+    - body_sizes: {sizes: [[120.0, 72.0, 18.0], [53.0, 34.0, 14.0], [59.6, 59.6, 8.0]], tol: 0.7}
+    - slice: {z: 2.5, islands: 1, island_rects: [[120.0, 72.0]], island_tol: 0.4,
+              holes: 6, hole_centers: [[-52.0, -28.0], [-52.0, 28.0], [52.0, -28.0], [52.0, 28.0],
+                                       [-21.213, 0.0], [21.213, 0.0]], tol: 0.4, material_area: 0.03}
+    - slice: {z: 6.0, islands: 2, island_d: [16.0, 0.3], holes: 2, hole_d: [4.2, 0.3],
+              hole_centers: [[-21.213, 0.0], [21.213, 0.0]], tol: 0.4, material_area: 0.04}
+    - slice: {z: 12.0, islands: 5, holes: 4, material_area: 0.04}
+    - slice: {z: 19.5, islands: 1, holes: 1, hole_d: [10.0, 0.3],
+              hole_centers: [[-21.213, 0.0]], tol: 0.4, material_area: 0.04}
+    - arc: {z: 12.0, center: [21.213, 0.0], r: 21.0, gaps: 4}
+    - arc: {z: 12.0, center: [21.213, 0.0], r: 27.5, gaps: 8}
+    - arc: {z: 12.0, center: [-21.213, 0.0], r: 12.4, gaps: 1}
+    - bores: {z: [0.5, 4.5], at: [[-52.0, -28.0], [-52.0, 28.0], [52.0, -28.0], [52.0, 28.0]]}
+    - bores: {z: [0.5, 21.5], at: [[-21.213, 0.0], [21.213, 0.0]]}
+    - probes:
+        solid:
+          - [8.787, 0.0, 12.0]       # 6.0 mm downward drive pin centered inside Geneva -X slot
+          - [8.787, 4.5, 12.0]       # Geneva wheel solid slot wall (+Y side)
+          - [8.787, -4.5, 12.0]      # Geneva wheel solid slot wall (-Y side)
+          - [-6.992, 7.557, 12.0]    # Geneva wheel outer lobe solid (r=29.2 at 165 deg from O2)
+          - [-8.924, 8.075, 12.0]    # Locking disc solid outside concave relief arc (r=31.2 from O2)
+          - [-36.0, 0.0, 12.0]       # Locking disc outer circular rim on -X dwell side
+          - [37.477, 16.263, 12.0]   # Geneva wheel solid web inside 45 deg locking crescent
+          - [2.0, 4.5, 19.5]         # Upper eccentric crank arm solid above Geneva wheel
+          - [27.713, 0.0, 6.0]       # Right baseplate bearing thrust shoulder (16.0 mm OD)
+          - [-27.713, 0.0, 6.0]      # Left baseplate bearing thrust shoulder (16.0 mm OD)
+        empty:
+          - [8.787, 3.25, 12.0]      # 0.50 mm pin-to-slot flank clearance (+Y side)
+          - [8.787, -3.25, 12.0]     # 0.50 mm pin-to-slot flank clearance (-Y side)
+          - [12.55, 0.0, 12.0]       # Radial pin-to-slot-bottom clearance inside -X slot
+          - [-8.054, 7.842, 12.0]    # 0.60 mm radial locking-disc relief clearance to Geneva lobe
+          - [-8.054, -7.842, 12.0]   # Symmetric 0.60 mm locking-disc relief clearance (-Y side)
+          - [39.951, 18.738, 12.0]   # Open 45-deg concave locking crescent cutout (R=17.60)
+          - [2.475, 18.738, 12.0]    # Open 135-deg concave locking crescent cutout
+          - [2.475, -18.738, 12.0]   # Open 225-deg concave locking crescent cutout
+          - [39.951, -18.738, 12.0]  # Open 315-deg concave locking crescent cutout
+          - [25.963, 0.0, 12.0]      # 0.50 mm radial clearance on right bearing journal post
+          - [-25.963, 0.0, 12.0]     # 0.50 mm radial clearance on left bearing journal post
+          - [28.213, 0.0, 7.5]       # 1.0 mm axial clearance between thrust shoulder (z=7) and wheel (z=8)
+          - [-28.213, 0.0, 7.5]      # 1.0 mm axial clearance between thrust shoulder (z=7) and crank (z=8)
+          - [2.0, 4.5, 16.5]         # 1.0 mm axial clearance between Geneva wheel (z=16) and crank arm (z=17)
+    - volume: {rel_tol: 0.04}
