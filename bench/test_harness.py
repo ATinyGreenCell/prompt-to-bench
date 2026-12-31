@@ -11,10 +11,13 @@ analyze, slicing and build-log tools on odd input.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+
+import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -107,6 +110,7 @@ def checker_cases():
 class Fake:
     """Replays scripted replies; a reply of None raises a runtime error, Fake.NULL replies None."""
     script = []
+    prompts = []
     NULL = object()
 
     def __init__(self, *a, **k):
@@ -114,6 +118,7 @@ class Fake:
         self.opts = {}
 
     def chat(self, system, user):
+        Fake.prompts.append(user)
         reply = Fake.script.pop(0)
         if reply is None:
             raise run_bench.InfraError("server went away")
@@ -131,6 +136,7 @@ REAL_BACKEND = run_bench.make_backend
 
 def run(args, script):
     Fake.script = list(script)
+    Fake.prompts = []
     run_bench.make_backend = lambda *a, **k: Fake()
     run_bench.ollama_ready = lambda m, wait_s=0: None
     run_bench.OLLAMA = "http://127.0.0.1:9"  # the meta lookup must never reach a real server (or the bridge)
@@ -214,6 +220,18 @@ def harness_cases():
     files = os.listdir(os.path.join(run_dir, "code", "fake_1"))
     check("language runs keep their own code files",
           "tube_rack_1p5ml_s0_a0.scad" in files and "tube_rack_1p5ml_s0_es_a0.scad" in files, str(sorted(files))[:200])
+    # New matched languages: a fake backend sees the translated prompt, not
+    # the English prompt, and the existing geometry checker still runs.
+    translations_path = os.path.join(HERE, "prompts", "translations.yaml")
+    with open(translations_path, encoding="utf-8") as fh:
+        languages = yaml.safe_load(fh)
+    for lang in ("fr", "ar"):
+        code = run(["--run", "_selftest", "--models", "fake:1", "--tasks", "tube_rack_1p5ml",
+                    "--lang", lang, "--prompts", translations_path], [good])
+        check(f"language {lang}: exact translated prompt reaches the backend",
+              code == 0 and Fake.prompts == [languages[lang]["tube_rack_1p5ml"]])
+        check(f"language {lang}: disjoint output path",
+              os.path.exists(os.path.join(run_dir, "code", "fake_1", f"tube_rack_1p5ml_s0_{lang}_a0.scad")))
     # 5: a missing translation is an error, never a silent English fallback
     tmp_yaml = os.path.join(run_dir, "t.yaml")
     open(tmp_yaml, "w").write("xx:\n  tube_rack_1p5ml: hola\n")
@@ -421,7 +439,7 @@ def harness_edges():
             ("--samples 0", ["--tasks", "tube_rack_1p5ml", "--samples", "0"], 2),
             ("--run with a path", ["--run", "../escape"], 2),
             ("missing --system file", ["--system", "/nonexistent/system.md"], 2),
-            ("--prompts without that language", ["--lang", "fr", "--prompts", os.path.join(HERE, "prompts", "translations.yaml")], "no 'fr' section")):
+            ("--prompts without that language", ["--lang", "zz", "--prompts", os.path.join(HERE, "prompts", "translations.yaml")], "no 'zz' section")):
         code = run(base + extra, [])
         check(f"harness: {name} refused", code == want if isinstance(want, int) else isinstance(code, str) and want in code, str(code))
     which = run_bench.shutil.which
@@ -774,9 +792,29 @@ def tool_edges():
     check("build_log: MCP tool inputs are not logged", line == "`mcp__mail__search`", line)
 
 
+def multilingual_parity():
+    with open(os.path.join(HERE, "tasks.yaml"), encoding="utf-8") as fh:
+        tasks = {t["id"]: t["prompt"] for t in yaml.safe_load(fh)}
+    with open(os.path.join(HERE, "prompts", "translations.yaml"), encoding="utf-8") as fh:
+        translations = yaml.safe_load(fh)
+    patterns = {
+        "numerical values and signs": r"(?<![A-Za-z])[-+]?\d+(?:\.\d+)?(?:/\d+)?",
+        "coordinate axes": r"(?<![A-Za-z0-9])[-+]?[XYZxyz]+(?![A-Za-z0-9])",
+        "physical units": r"\b(?:mm|mL)\b",
+        "coordinate comparators": r"[<>=]",
+    }
+    for lang in ("fr", "ar"):
+        check(f"{lang}: exactly the source task IDs", list(translations[lang]) == list(tasks))
+        for name, pattern in patterns.items():
+            mismatched = [task for task, text in tasks.items()
+                          if re.findall(pattern, text) != re.findall(pattern, translations[lang][task])]
+            check(f"{lang}: {name} in exact source order", not mismatched, str(mismatched))
+
+
 if __name__ == "__main__":
     if not shutil.which(os.environ.get("OPENSCAD", "openscad")):
         sys.exit("OpenSCAD is needed for these tests")
+    multilingual_parity()
     scad_outcomes()
     checker_cases()
     harness_cases()

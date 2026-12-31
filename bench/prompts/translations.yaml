@@ -451,3 +451,277 @@ sw:
     vyumba viwili vya bafa, kimoja kila mwisho, vinavyounganika juu ya jukwaa. Kupitia
     kila ukuta wa mwisho (kuta zilizo kwenye ncha mbili za X), toboa tundu la mlalo
     lenye kipenyo cha 2 mm kufuata X kwenye y = 0, z = 30 kwa ajili ya waya za elektrodi.
+
+# AI-assisted French and Modern Standard Arabic translations; native technical review
+# confirmed by Anas Bedraoui on 2026-12-31 (reviewed commit a34e8b9604a8991286555d408be568667f4b4a7e).
+
+fr:
+  tube_rack_1p5ml: >-
+    Conçois un portoir de paillasse pour des tubes de microcentrifugeuse de 1.5 mL. Il s'agit
+    d'un bloc rectangulaire plein de 106 mm de longueur (X), 72 mm de largeur (Y) et 30 mm de
+    hauteur (Z). Il comporte 24 trous verticaux répartis en 4 rangées (selon Y) de 6 trous
+    (selon X), espacés de 16 mm d'axe à axe dans les deux directions, avec la grille de trous
+    centrée sur le bloc. Chaque trou mesure 11.2 mm de diamètre et 25 mm de profondeur, est
+    ouvert en haut et fermé en bas, laissant un fond plein de 5 mm.
+  conical_rack_50ml: >-
+    Conçois un portoir pour six tubes coniques de 50 mL (type Falcon). Il s'imprime à l'envers
+    et se retourne après l'impression. Dans l'orientation d'impression : une plaque plane de
+    130 mm (X) sur 90 mm (Y) et de 4 mm d'épaisseur repose sur le plateau (z = 0 à 4). La
+    plaque comporte six trous traversants de 30.5 mm de diamètre, disposés en 2 rangées (selon
+    Y) de 3 (selon X), espacés de 40 mm d'axe à axe dans les deux directions, centrés sur la
+    plaque. Deux parois pleines longent les deux grands côtés de la plaque : chaque paroi
+    mesure 130 mm de longueur (X) et 4 mm d'épaisseur (Y), affleure le grand côté de la plaque
+    et s'élève depuis celle-ci jusqu'à z = 70. Les deux petits côtés restent ouverts. Après
+    retournement, le portoir repose sur les deux parois et les tubes traversent les trous.
+  slide_drying_rack: >-
+    Conçois un portoir de séchage qui maintient 10 lames de microscope (75 x 25 x 1 mm) debout
+    sur leur grand côté. Il s'agit d'un bloc de base plein de 90 mm de longueur (X), 45 mm de
+    largeur (Y) et 20 mm de hauteur (Z). Découpe 10 fentes parallèles dans la face supérieure
+    : chaque fente s'étend selon X, mesure 77 mm de longueur, 1.6 mm de largeur (Y) et 10 mm
+    de profondeur, et est ouverte en haut. Les fentes sont espacées de 3.5 mm d'axe à axe
+    (selon Y) et le groupe de fentes est centré sur le bloc en X et Y.
+  pcr_tube_rack_sbs: >-
+    Conçois un portoir pour 96 tubes PCR (0.2 mL) ayant les dimensions au sol d'une
+    microplaque standard (ANSI/SLAS) : un bloc de 127.76 mm de longueur (X), 85.48 mm de
+    largeur (Y) et 20 mm de hauteur (Z). Il comporte 96 trous verticaux traversants de 6.2 mm
+    de diamètre, disposés en 8 rangées (selon Y) et 12 colonnes (selon X), avec un espacement
+    de 9.0 mm d'axe à axe. Le centre du premier trou (A1) se trouve à 14.38 mm du bord gauche
+    et à 11.24 mm du bord arrière, de sorte que la grille est centrée sur le bloc. Réalise un
+    chanfrein à 45 degrés, avec des côtés de 5 mm, sur l'arête verticale du coin A1 pour
+    servir de repère d'orientation.
+  gel_comb_10well: >-
+    Conçois un peigne à 10 puits pour le moulage de gels d'agarose, à imprimer à plat. Le
+    peigne entier est une plaque plane de 1.5 mm d'épaisseur (Z) reposant sur le plateau. Vue
+    de dessus, elle possède une barre dorsale droite de 70 mm de longueur (X) et 12 mm de
+    largeur (Y), et 10 dents rectangulaires qui s'étendent depuis l'un des grands côtés de la
+    barre dans la direction -Y. Chaque dent mesure 5.0 mm de largeur (X) et 12 mm de longueur
+    (Y). Les espaces entre les dents voisines mesurent 1.5 mm et la rangée de dents est
+    centrée sur la barre en X.
+  micropestle_1p5ml: >-
+    Conçois un pilon pour broyer des tissus à l'intérieur d'un tube de microcentrifugeuse de
+    1.5 mL, à imprimer debout. De bas en haut : (1) un manche cylindrique de 8 mm de diamètre,
+    de z = 0 à z = 45 ; (2) un cône qui se rétrécit de 8 mm de diamètre à z = 45 à 3 mm de
+    diamètre à z = 62 ; (3) une pointe arrondie, formée d'une sphère de 3 mm de diamètre
+    centrée à z = 62. Pour faciliter la prise en main, creuse quatre rainures circulaires dans
+    le manche, chacune de 2 mm de largeur (en Z) et de 1 mm de profondeur, centrées à z = 10,
+    15, 20 et 25.
+  lab_funnel_60mm: >-
+    Conçois un petit entonnoir de laboratoire, à imprimer debout avec la grande ouverture en
+    haut. Un bec droit (tube) de 10 mm de diamètre extérieur s'étend de z = 0 à z = 20.
+    Au-dessus, un cône s'élargit de 10 mm de diamètre extérieur à z = 20 à 60 mm de diamètre
+    extérieur au bord, à z = 50. La paroi mesure 1.6 mm d'épaisseur partout (le diamètre
+    intérieur du bec est donc de 6.8 mm), et l'entonnoir est ouvert en haut et en bas pour que
+    le liquide le traverse directement.
+  seed_sowing_template: >-
+    Conçois un gabarit de semis qui s'insère dans une boîte de Petri de 90 mm : un disque plat
+    de 85 mm de diamètre et 2 mm d'épaisseur, reposant sur le plateau. Il comporte une grille
+    de 7 x 7 trous traversants de 3 mm de diamètre, espacés de 9 mm d'axe à axe et centrés sur
+    le disque. Découpe une encoche d'orientation rectangulaire dans le bord du côté +Y,
+    centrée sur l'axe Y : 10 mm de largeur (X) et 4 mm de profondeur (Y, mesurée depuis le
+    bord vers l'intérieur).
+  dshaft_knob_6mm: >-
+    Conçois un bouton de remplacement pour un agitateur chauffant muni d'un axe en D de 6 mm.
+    Le bouton est un cylindre de 30 mm de diamètre et 15 mm de hauteur. Il est imprimé avec la
+    face tournée vers la plaque chauffante posée sur le plateau (z = 0). Depuis cette face
+    inférieure, un alésage borgne en D pénètre de 12 mm dans le bouton : un cercle de 6.2 mm
+    de diamètre dont un côté est aplati, de sorte que la distance du méplat au côté opposé du
+    cercle est de 4.7 mm. Sur le pourtour, creuse 18 rainures verticales de préhension
+    uniformément espacées sur toute la hauteur ; chaque rainure est un demi-cylindre de 2 mm
+    de diamètre centré sur la surface extérieure. Sur la face supérieure, creuse une rainure
+    de repérage de 1.5 mm de largeur et 1 mm de profondeur allant du centre au bord extérieur,
+    du même côté que le méplat du D.
+  pcr_tube_adapter: >-
+    Conçois une douille adaptatrice permettant à un tube PCR de 0.2 mL de tenir dans un trou
+    de portoir prévu pour des tubes de 1.5 mL. Imprime-la à l'envers : une collerette de 13 mm
+    de diamètre et 1.5 mm d'épaisseur repose sur le plateau (z = 0 à 1.5), et le corps de la
+    douille, de 10.8 mm de diamètre extérieur, s'élève depuis la collerette jusqu'à z = 21.5.
+    Un alésage droit de 6.2 mm de diamètre traverse toute la hauteur, ouvert aux deux
+    extrémités.
+  hose_barb_reducer_8_5: >-
+    Conçois un réducteur droit à embouts cannelés qui relie un tuyau en silicone de 8 mm de
+    diamètre intérieur à un tuyau de 5 mm de diamètre intérieur. Imprime-le debout selon Z. Il
+    est rond (à symétrie de révolution autour de l'axe Z) et un alésage de 3 mm traverse
+    directement toute sa longueur. De z = 0 à z = 20 : deux cannelures identiques empilées
+    pour le tuyau de 8 mm ; chacune mesure 10 mm de hauteur et son diamètre extérieur croît
+    linéairement de 7.5 mm à sa base à 9.5 mm à son sommet, puis revient brusquement à 7.5 mm
+    (profil en dents de scie). De z = 20 à z = 25 : un collet cylindrique de 12 mm de
+    diamètre. De z = 25 à z = 41 : deux cannelures identiques empilées pour le tuyau de 5 mm ;
+    chacune mesure 8 mm de hauteur et son diamètre extérieur décroît linéairement de 6.5 mm à
+    sa base à 5.0 mm à son sommet, puis revient brusquement vers l'extérieur à 6.5 mm.
+  rod_tubing_clip: >-
+    Conçois un clip encliquetable pour maintenir un tuyau à côté d'une tige de support de
+    laboratoire de 12.7 mm (1/2 pouce). Imprime-le à plat : une extrusion de 10 mm de hauteur
+    (Z) d'un profil 2-D dans le plan XY. Le profil comprend : (1) un anneau pour la tige de
+    12.7 mm de diamètre intérieur et 3 mm de paroi (18.7 mm de diamètre extérieur), centré à
+    l'origine, avec une ouverture de 10 mm de largeur découpée du côté -X (tout ce qui vérifie
+    x < 0 et -5 < y < 5 est retiré de cet anneau) pour pouvoir l'encliqueter sur la tige ; (2)
+    un anneau pour le tuyau de 6 mm de diamètre intérieur et 2 mm de paroi, centré à x = 15, y
+    = 0, avec une ouverture de 4.5 mm de largeur découpée du côté +X (x > 15 et -2.25 < y <
+    2.25) ; (3) un pont plein de 6 mm de largeur (Y) entre x = 8 et x = 12 reliant les deux
+    anneaux sans obturer le trou d'aucun des deux.
+  stirrer_fan_housing: >-
+    Conçois le boîtier d'un agitateur magnétique artisanal à partir d'un ventilateur de
+    boîtier PC de 80 mm. En utilisation, c'est une boîte ouverte retournée qui recouvre le
+    ventilateur, et sa face supérieure fermée sert de surface d'agitation. Modélise-le dans
+    l'orientation d'impression, c'est-à-dire à l'envers : la plaque supérieure de 2 mm
+    d'épaisseur repose sur le plateau (z = 0 à 2) et quatre parois de 2.5 mm d'épaisseur
+    s'élèvent depuis celle-ci jusqu'à z = 40, où la boîte est ouverte. Les dimensions
+    extérieures sont de 90 x 90 mm (X x Y). Perce quatre trous de 4.5 mm pour des vis M4 à
+    travers la plaque supérieure, selon un motif carré de 71.5 mm de côté centré sur la plaque
+    (trous de fixation du ventilateur). Dans une paroi, découpe une encoche pour le câble
+    d'alimentation : 12 mm de largeur, centrée le long de la paroi, s'étendant sur 8 mm vers
+    le bas à partir du bord ouvert (de z = 32 à z = 40).
+  nema17_motor_bracket: >-
+    Conçois une équerre de fixation en L pour un moteur pas à pas NEMA 17, par exemple pour
+    une pompe à seringue. Orientation d'impression : la plaque de base repose sur le plateau.
+    Plaque de base : x de -25 à 25, y de 0 à 45, z de 0 à 5, avec deux trous verticaux
+    traversants de 4.5 mm (M4) en (x = -17, y = 30) et (x = 17, y = 30). Plaque verticale du
+    moteur : x de -25 à 25, y de 0 à 5, z de 0 à 50, dressée sur le bord arrière de la base. À
+    travers la plaque du moteur (selon Y), découpe un trou de 23 mm pour le bossage de
+    centrage du moteur, centré à x = 0, z = 28, et quatre trous de 3.4 mm pour des vis M3
+    suivant un motif carré de 31 mm de côté centré sur le trou du bossage. Ajoute deux
+    goussets triangulaires de 5 mm d'épaisseur, affleurant les bords gauche et droit (x = -25
+    à -20 et x = 20 à 25) : chacun est un triangle rectangle dans le plan YZ avec des côtés de
+    20 mm selon +Y et 20 mm selon +Z, son angle droit étant à y = 5, z = 5 (là où les plaques
+    se rejoignent).
+  enclosure_box_and_lid: >-
+    Conçois un boîtier en deux parties pour une petite carte électronique (par exemple un
+    enregistreur de température à base d'Arduino). Place les deux parties dans le même
+    fichier, côte à côte sur le plateau, avec un espace de 10 mm entre elles, pour les
+    imprimer ensemble. Partie 1, la boîte : dimensions extérieures 70 x 50 x 30 mm (X x Y x
+    Z), parois de 2 mm, fond de 2 mm, dessus ouvert. Partie 2, le couvercle, imprimé à
+    l'envers : une plaque de 70 x 50 x 2 mm reposant sur le plateau, surmontée d'un rebord
+    rectangulaire — une paroi de 1.5 mm d'épaisseur et 4 mm de hauteur, dont les dimensions
+    extérieures sont 65.6 x 45.6 mm, centrée sur la plaque, afin de s'insérer dans l'ouverture
+    de la boîte avec un jeu de 0.2 mm de chaque côté. Place le couvercle du côté +X de la
+    boîte.
+  mini_gel_tank: >-
+    Conçois la cuve de tampon d'un appareil miniature d'électrophorèse sur gel horizontal.
+    C'est une cuve rectangulaire ouverte en haut, de dimensions extérieures 120 mm (X) x 70 mm
+    (Y) x 40 mm (Z), avec des parois de 3 mm et un fond de 3 mm. Au milieu de la cuve, une
+    plateforme pleine surélevée destinée au support de gel couvre toute la largeur intérieure
+    (Y) de la cuve, mesure 60 mm de longueur en X (centrée), et sa face supérieure se trouve à
+    10 mm au-dessus du fond intérieur (à z = 13). La plateforme divise le fond de la cuve en
+    deux compartiments de tampon, un à chaque extrémité, qui communiquent au-dessus de la
+    plateforme. Dans chaque paroi d'extrémité (les parois aux deux extrémités X), perce un
+    trou horizontal de 2 mm de diamètre selon X à y = 0, z = 30 pour les fils des électrodes.
+
+ar:
+  tube_rack_1p5ml: >-
+    صمّم حاملًا مخبريًا لأنابيب الطرد المركزي الدقيقة ذات سعة 1.5 mL. يتكوّن من كتلة مستطيلة
+    مصمتة طولها 106 mm (X)، وعرضها 72 mm (Y)، وارتفاعها 30 mm (Z). تحتوي على 24 ثقبًا رأسيًا
+    موزعة على 4 صفوف (على امتداد Y) في كل منها 6 ثقوب (على امتداد X)، والمسافة بين مراكز
+    الثقوب 16 mm في الاتجاهين، مع تمركز شبكة الثقوب على الكتلة. قطر كل ثقب 11.2 mm وعمقه 25
+    mm، وهو مفتوح من الأعلى ومغلق من الأسفل، بحيث تبقى قاعدة مصمتة بسماكة 5 mm.
+  conical_rack_50ml: >-
+    صمّم حاملًا لستة أنابيب مخروطية سعة 50 mL (من نوع Falcon). يُطبع مقلوبًا ثم يُقلب بعد
+    الطباعة. في وضعية الطباعة: ترتكز على منصة الطباعة صفيحة مسطحة بطول 130 mm (X) وعرض 90 mm
+    (Y) وسماكة 4 mm ‏(z = 0 إلى 4). تحتوي الصفيحة على ستة ثقوب نافذة قطر كل منها 30.5 mm،
+    موزعة على 2 من الصفوف (على امتداد Y) في كل منها 3 ثقوب (على امتداد X)، والمسافة بين المراكز 40
+    mm في الاتجاهين، مع تمركز الثقوب على الصفيحة. يمتد جداران مصمتان على طول الحافتين
+    الطويلتين للصفيحة: طول كل جدار 130 mm (X) وسماكته 4 mm (Y)، وهو بمحاذاة الحافة الطويلة
+    للصفيحة ويرتفع منها حتى z = 70. يبقى الطرفان القصيران مفتوحين. بعد القلب، يستند الحامل إلى
+    الجدارين وتمر الأنابيب عبر الثقوب.
+  slide_drying_rack: >-
+    صمّم حامل تجفيف يثبّت 10 شرائح مجهرية (75 x 25 x 1 mm) بشكل رأسي على حافتها الطويلة.
+    يتكوّن من كتلة قاعدة مصمتة طولها 90 mm (X)، وعرضها 45 mm (Y)، وارتفاعها 20 mm (Z). اقطع 10
+    شقوق متوازية في الوجه العلوي: يمتد كل شق على طول X، وطوله 77 mm، وعرضه 1.6 mm (Y)، وعمقه
+    10 mm، وهو مفتوح من الأعلى. تفصل بين مراكز الشقوق مسافة 3.5 mm (على امتداد Y)، وتتمركز
+    مجموعة الشقوق على الكتلة في الاتجاهين X وY.
+  pcr_tube_rack_sbs: >-
+    صمّم حاملًا لـ 96 أنبوب PCR (سعة 0.2 mL) بأبعاد قاعدة صفيحة الآبار الدقيقة القياسية
+    (ANSI/SLAS): كتلة طولها 127.76 mm (X)، وعرضها 85.48 mm (Y)، وارتفاعها 20 mm (Z). تحتوي على
+    96 ثقبًا رأسيًا نافذًا قطر كل منها 6.2 mm، موزعة على 8 صفوف (على امتداد Y) و12 عمودًا (على
+    امتداد X)، بمسافة 9.0 mm بين المراكز. يبعد مركز الثقب الأول (A1) مسافة 14.38 mm عن الحافة
+    اليسرى و11.24 mm عن الحافة الخلفية، بحيث تتمركز الشبكة على الكتلة. اقطع شطفًا بزاوية 45
+    درجة، بضلعين طول كل منهما 5 mm، من الحافة الرأسية عند زاوية A1 ليكون علامة اتجاه.
+  gel_comb_10well: >-
+    صمّم مشطًا ذا 10 آبار لصب هلام الأجاروز، يُطبع بوضعية مسطحة. المشط بأكمله صفيحة مسطحة
+    بسماكة 1.5 mm (Z) تستند إلى منصة الطباعة. عند النظر من الأعلى، يحتوي على عارضة خلفية
+    مستقيمة طولها 70 mm (X) وعرضها 12 mm (Y)، و10 أسنان مستطيلة تمتد من إحدى الحافتين
+    الطويلتين للعارضة في اتجاه -Y. عرض كل سن 5.0 mm (X) وطوله 12 mm (Y). الفراغات بين الأسنان
+    المتجاورة بعرض 1.5 mm، وصف الأسنان متمركز على العارضة على امتداد X.
+  micropestle_1p5ml: >-
+    صمّم مدقّة لطحن الأنسجة داخل أنبوب طرد مركزي دقيق سعة 1.5 mL، تُطبع بشكل رأسي. من الأسفل
+    إلى الأعلى: (1) مقبض أسطواني قطره 8 mm يمتد من z = 0 إلى z = 45؛ (2) مخروط يتناقص قطره من
+    8 mm عند z = 45 إلى 3 mm عند z = 62؛ (3) طرف مستدير يتكوّن من كرة قطرها 3 mm ومركزها عند z
+    = 62. لتحسين الإمساك، اقطع أربعة أخاديد محيطية في المقبض، عرض كل منها 2 mm (في اتجاه Z)
+    وعمقها 1 mm، ومراكزها عند z = 10 و15 و20 و25.
+  lab_funnel_60mm: >-
+    صمّم قمعًا مخبريًا صغيرًا، يُطبع بشكل رأسي والفتحة الواسعة في الأعلى. يمتد عنق مستقيم
+    (أنبوب) بقطر خارجي 10 mm من z = 0 إلى z = 20. فوقه مخروط يتسع من قطر خارجي 10 mm عند z =
+    20 إلى قطر خارجي 60 mm عند الحافة عند z = 50. سماكة الجدار 1.6 mm في كل موضع (لذا فإن
+    القطر الداخلي للعنق 6.8 mm)، والقمع مفتوح من الأعلى ومن الأسفل بحيث يمر السائل مباشرة
+    عبره.
+  seed_sowing_template: >-
+    صمّم قالبًا لبذر البذور يوضع داخل طبق بتري بقطر 90 mm: قرص مسطح قطره 85 mm وسماكته 2 mm،
+    يستند إلى منصة الطباعة. يحتوي على شبكة 7 x 7 من الثقوب النافذة قطر كل منها 3 mm والمسافة
+    بين مراكزها 9 mm، وتتمركز الشبكة على القرص. اقطع ثلمة مستطيلة لتحديد الاتجاه في الحافة من
+    جهة +Y، متمركزة على المحور Y: عرضها 10 mm (X) وعمقها 4 mm (Y، مقاسًا من الحافة نحو
+    الداخل).
+  dshaft_knob_6mm: >-
+    صمّم مقبضًا بديلًا لمحرّك تحريك مزوّد بصفيحة تسخين، ذي محور على شكل D بقطر 6 mm. المقبض
+    أسطوانة قطرها 30 mm وارتفاعها 15 mm. يُطبع بحيث يكون الوجه المواجه لصفيحة التسخين إلى
+    الأسفل على منصة الطباعة (z = 0). من ذلك الوجه السفلي، يمتد تجويف غير نافذ على شكل D إلى
+    داخل المقبض بعمق 12 mm: دائرة قطرها 6.2 mm قُطع أحد جوانبها ليصبح مسطحًا، بحيث تكون
+    المسافة من الجانب المسطح إلى الجانب المقابل للدائرة 4.7 mm. على المحيط الخارجي، اقطع 18
+    أخدودًا رأسيًا للإمساك موزعة بالتساوي على كامل الارتفاع؛ كل أخدود نصف أسطوانة قطرها 2 mm
+    ومركزها على السطح الخارجي. في الوجه العلوي، اقطع أخدودًا يشير إلى الاتجاه، عرضه 1.5 mm
+    وعمقه 1 mm، ويمتد من المركز إلى الحافة الخارجية في نفس جهة الجانب المسطح من شكل D.
+  pcr_tube_adapter: >-
+    صمّم جلبة مهايئة تسمح بوضع أنبوب PCR سعة 0.2 mL في ثقب حامل مخصص لأنابيب سعة 1.5 mL.
+    اطبعها مقلوبة: حلقة ذات حافة بارزة قطرها 13 mm وسماكتها 1.5 mm تستند إلى منصة الطباعة (z =
+    0 إلى 1.5)، ويعلوها جسم الجلبة بقطر خارجي 10.8 mm حتى z = 21.5. يمتد تجويف مستقيم قطره 6.2
+    mm عبر كامل الارتفاع، وهو مفتوح عند الطرفين.
+  hose_barb_reducer_8_5: >-
+    صمّم وصلة تخفيض مستقيمة ذات نتوءات تثبيت لربط أنبوب سيليكون بقطر داخلي 8 mm بأنبوب قطره
+    الداخلي 5 mm. اطبعها بشكل رأسي على امتداد Z. شكلها دائري (تناظر دوراني حول المحور Z)، ويمر
+    تجويف قطره 3 mm عبر كامل طولها دون انقطاع. من z = 0 إلى z = 20: نتوءان متماثلان ومتراكبان
+    للأنبوب ذي قطر 8 mm؛ ارتفاع كل نتوء 10 mm ويزداد قطره الخارجي خطيًا من 7.5 mm عند أسفله
+    إلى 9.5 mm عند أعلاه، ثم يعود فجأة إلى 7.5 mm (مقطع يشبه أسنان المنشار). من z = 20 إلى z =
+    25: طوق أسطواني قطره 12 mm. من z = 25 إلى z = 41: نتوءان متماثلان ومتراكبان للأنبوب ذي قطر
+    5 mm؛ ارتفاع كل نتوء 8 mm ويتناقص قطره الخارجي خطيًا من 6.5 mm عند أسفله إلى 5.0 mm عند
+    أعلاه، ثم يعود فجأة نحو الخارج إلى 6.5 mm.
+  rod_tubing_clip: >-
+    صمّم مشبكًا للتثبيت بالضغط يمسك قطعة أنبوب بجانب قضيب حامل مخبري قطره 12.7 mm (1/2 بوصة).
+    يُطبع مسطحًا: بثق بارتفاع 10 mm (Z) لمقطع 2-D في المستوى XY. يتكوّن المقطع من: (1) حلقة
+    للقضيب بقطر داخلي 12.7 mm وسماكة جدار 3 mm (قطر خارجي 18.7 mm)، مركزها عند نقطة الأصل، مع
+    فتحة عرضها 10 mm مقطوعة من جهة -X (يُزال من هذه الحلقة كل ما يحقق x < 0 و-5 < y < 5)
+    لتُثبّت بالضغط على القضيب؛ (2) حلقة للأنبوب بقطر داخلي 6 mm وسماكة جدار 2 mm، مركزها عند x
+    = 15, y = 0، مع فتحة عرضها 4.5 mm مقطوعة من جهة +X ‏(x > 15 و-2.25 < y < 2.25)؛ (3) جسر
+    مصمت عرضه 6 mm (Y) بين x = 8 وx = 12 يربط الحلقتين دون سد ثقب أي منهما.
+  stirrer_fan_housing: >-
+    صمّم غلافًا لجهاز تحريك مغناطيسي منزلي الصنع مبني من مروحة لصندوق حاسوب مقاس 80 mm. في الاستخدام، يكون الغلاف صندوقًا مفتوحًا مقلوبًا يغطي المروحة، ويكون سطحه العلوي
+    المغلق سطح التحريك. نمذجه في وضعية الطباعة، أي مقلوبًا: تستند الصفيحة العلوية بسماكة 2 mm
+    إلى منصة الطباعة (z = 0 إلى 2) وترتفع منها أربعة جدران بسماكة 2.5 mm حتى z = 40، حيث يكون
+    الصندوق مفتوحًا. الأبعاد الخارجية 90 x 90 mm (X x Y). اثقب أربعة ثقوب نافذة قطرها 4.5 mm
+    لبراغي M4 عبر الصفيحة العلوية وفق نمط مربع طول ضلعه 71.5 mm ومتمركز على الصفيحة (ثقوب
+    تثبيت المروحة). اقطع ثلمة في أحد الجدران لكابل الطاقة: عرضها 12 mm، ومتمركزة على امتداد
+    الجدار، وتمتد 8 mm نزولًا من الحافة المفتوحة (من z = 32 إلى z = 40).
+  nema17_motor_bracket: >-
+    صمّم دعامة تثبيت على شكل L لمحرك خطوي NEMA 17، مثلًا لمضخة محقنة. وضعية الطباعة: تستند
+    صفيحة القاعدة إلى منصة الطباعة. صفيحة القاعدة: x من -25 إلى 25، y من 0 إلى 45، z من 0 إلى
+    5، مع ثقبين رأسيين نافذين قطر كل منهما 4.5 mm (M4) عند (x = -17, y = 30) و(x = 17, y =
+    30). صفيحة المحرك الرأسية: x من -25 إلى 25، y من 0 إلى 5، z من 0 إلى 50، وتنتصب على الحافة
+    الخلفية للقاعدة. عبر صفيحة المحرك (على امتداد Y)، اقطع ثقبًا قطره 23 mm لنتوء تمركز المحرك
+    مركزه عند x = 0, z = 28، وأربعة ثقوب قطر كل منها 3.4 mm لبراغي M3 وفق نمط مربع طول ضلعه 31
+    mm ومتمركز على ثقب النتوء. أضف دعامتين مثلثتين بسماكة 5 mm، بمحاذاة الحافتين اليسرى
+    واليمنى (x = -25 إلى -20 وx = 20 إلى 25): كل منهما مثلث قائم الزاوية في المستوى YZ، بطول
+    ضلع 20 mm على امتداد +Y وطول ضلع 20 mm على امتداد +Z، وزاويته القائمة عند y = 5, z = 5
+    (موضع التقاء الصفيحتين).
+  enclosure_box_and_lid: >-
+    صمّم غلافًا من جزأين للوحة إلكترونية صغيرة (مثل مسجل حرارة يعتمد على Arduino). ضع الجزأين
+    في الملف نفسه، جنبًا إلى جنب على منصة الطباعة، مع فراغ 10 mm بينهما ليُطبعا معًا. الجزء 1،
+    الصندوق: الأبعاد الخارجية 70 x 50 x 30 mm (X x Y x Z)، سماكة الجدران 2 mm، سماكة القاعدة 2
+    mm، والجزء العلوي مفتوح. الجزء 2، الغطاء، يُطبع مقلوبًا: صفيحة أبعادها 70 x 50 x 2 mm
+    تستند إلى منصة الطباعة، تعلوها حافة مستطيلة — جدار بسماكة 1.5 mm وارتفاع 4 mm، أبعاده
+    الخارجية 65.6 x 45.6 mm، ومتمركز على الصفيحة بحيث ينزلق داخل فتحة الصندوق مع خلوص 0.2 mm
+    في كل جانب. ضع الغطاء على جهة +X من الصندوق.
+  mini_gel_tank: >-
+    صمّم حوض المحلول المنظّم لجهاز رحلان كهربائي هلامي أفقي مصغر. هو حوض مستطيل مفتوح من
+    الأعلى، أبعاده الخارجية 120 mm (X) x 70 mm (Y) x 40 mm (Z)، مع جدران سماكتها 3 mm وقاعدة
+    سماكتها 3 mm. في وسط الحوض، توجد منصة مصمتة مرتفعة لحامل الهلام تمتد عبر كامل العرض
+    الداخلي (Y) للحوض، ويبلغ طولها 60 mm في اتجاه X (متمركزة)، ويعلو سطحها القاعدة الداخلية
+    بمقدار 10 mm (عند z = 13). تقسم المنصة قاع الحوض إلى حجرتين للمحلول المنظّم، واحدة عند كل
+    طرف، وتتصلان فوق المنصة. عبر كل جدار طرفي (الجداران عند طرفي X)، اثقب ثقبًا أفقيًا قطره 2
+    mm على امتداد X عند y = 0, z = 30 لأسلاك الأقطاب الكهربائية.
