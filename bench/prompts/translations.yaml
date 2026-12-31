@@ -452,7 +452,8 @@ sw:
     kila ukuta wa mwisho (kuta zilizo kwenye ncha mbili za X), toboa tundu la mlalo
     lenye kipenyo cha 2 mm kufuata X kwenye y = 0, z = 30 kwa ajili ya waya za elektrodi.
 
-# AI-assisted French and Modern Standard Arabic drafts; native technical review pending.
+# AI-assisted French and Modern Standard Arabic translations; native technical review
+# confirmed by Anas Bedraoui on 2026-12-31 (reviewed commit a34e8b9604a8991286555d408be568667f4b4a7e).
 
 fr:
   tube_rack_1p5ml: >-
